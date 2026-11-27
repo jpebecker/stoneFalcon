@@ -51,6 +51,7 @@ class Bloco(BaseModel):
     entrada: dict[str, Any] = Field(default_factory=dict)
     regra: Regra | None = None                        # tipo "condicao"
     texto: str = Field(default="", max_length=2000)   # tipo "saida" sem ferramenta: a resposta final
+    substitui: list[str] = Field(default_factory=list)   # ids dos passos do AS IS que o bloco automatiza ou encurta
 
 
 class ProcessoBlueprint(BaseModel):
@@ -100,7 +101,18 @@ class ProcessoBlueprint(BaseModel):
                 if b.ramo.condicao not in b.depende_de:
                     raise ValueError("O bloco “%s” precisa vir depois da condição em que se apoia." % b.titulo)
         self.niveis()   # dispara erro se houver ciclo
+        self._liga_as_is()
         return self
+
+    def _liga_as_is(self) -> None:
+        from ..roteiros.catalogo import ROTEIROS   # import tardio: o catálogo de roteiros também monta processos
+        r = ROTEIROS.get(self.roteiro_id or "")
+        ids = {p["id"] for p in r.as_is["passos"]} if r else set()
+        for b in self.blocos:
+            if not set(b.substitui) <= ids:
+                raise ValueError("O bloco “%s” substitui um passo que não está no AS IS ligado." % b.titulo)
+        if r and r.as_is["minutos"]:   # Lucas e Helena não têm tempo no AS IS: vale o digitado
+            self.minutos_manual = r.as_is["minutos"]
 
     def bloco(self, bloco_id: str) -> Bloco:
         return next(b for b in self.blocos if b.id == bloco_id)

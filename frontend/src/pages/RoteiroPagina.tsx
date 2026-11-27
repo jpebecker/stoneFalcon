@@ -188,7 +188,7 @@ export default function RoteiroPagina({ pessoa }: { pessoa: Persona }) {
                 <h2 className="text-lg">AS IS · como é hoje</h2>
                 {r.as_is.minutos > 0 && <span className="selo bg-alerta-fundo text-alerta">≈ {r.as_is.minutos} min · hipótese</span>}
               </div>
-              <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm">{r.as_is.passos.map((p) => <li key={p}>{p}</li>)}</ol>
+              <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm">{r.as_is.passos.map((p) => <li key={p.id}>{p.titulo}</li>)}</ol>
               <h3 className="mt-4 text-sm font-semibold">Erros típicos</h3>
               <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-tinta-2">{r.as_is.erros.map((e) => <li key={e}>{e}</li>)}</ul>
             </section>

@@ -56,7 +56,7 @@ class Roteiro:
     titulo: str
     processo: str
     resumo: str
-    as_is: dict            # {minutos, passos[], dor, erros[], hipotese}
+    as_is: dict            # {minutos, passos[{id, titulo, quem, sistema, minutos, origem}], dor, erros[], hipotese}; montado por `_as_is`
     to_be: dict            # {passos[], conferencia_min, nota}
     valor: list[str]       # o que será medido
     passos: tuple[Passo, ...]
@@ -71,6 +71,15 @@ class Roteiro:
                 "resumo": self.resumo, "as_is": self.as_is, "to_be": self.to_be, "valor": self.valor,
                 "agente_nome": self.agente_nome, "duracao_min": self.duracao_min,
                 "passos": [p.publico() for p in self.passos]}
+
+
+ORIGENS = ("declarado", "medido", "hipotese")
+
+
+def _as_is(dor: str, erros: list[str], passos: list[tuple]) -> dict:
+    """AS IS estruturado: cada passo é (id, título, quem, sistema, minutos). O total é a soma dos passos, nunca digitado."""
+    lista = [{"id": i, "titulo": t, "quem": q, "sistema": s, "minutos": m, "origem": "hipotese"} for i, t, q, s, m in passos]
+    return {"minutos": sum(p["minutos"] for p in lista), "hipotese": True, "dor": dor, "passos": lista, "erros": erros}
 
 
 def _min(v: float) -> str:
@@ -97,10 +106,12 @@ LUCAS = Roteiro(
     id="lucas", persona="lucas", titulo="Lucas governa sem headcount para cada time",
     processo="Governança do catálogo e dos agentes", agente_nome=None, sem=frozenset(), preparar="versao_em_revisao",
     resumo="Revisão de segurança (quatro olhos), sistema fora do ar, alerta, pausa de emergência e normalização.",
-    as_is={"minutos": 0, "hipotese": True,
-           "dor": "Cada time pede um agente e a Engenharia constrói: semanas de fila e shadow IT quando trava.",
-           "passos": ["O time pede um agente", "A Engenharia constrói", "Semanas de fila", "Shadow IT quando a fila trava"],
-           "erros": ["Agente sem revisão rodando fora do radar"]},
+    as_is=_as_is("Cada time pede um agente e a Engenharia constrói: semanas de fila e shadow IT quando trava.",
+                 ["Agente sem revisão rodando fora do radar"],
+                 [("pedir", "O time pede um agente", "Área de negócio", "E-mail", 0),
+                  ("construir", "A Engenharia constrói", "Engenharia", "Código", 0),
+                  ("fila", "Semanas de fila", "Engenharia", "Fila de pedidos", 0),
+                  ("shadow", "Shadow IT quando a fila trava", "Área de negócio", "Ferramentas por fora", 0)]),
     to_be={"conferencia_min": 0,
            "passos": ["Mantém o catálogo de ferramentas uma vez", "Revisa só os processos e agentes de risco alto",
                       "Recebe o alerta quando um sistema cai", "Pausa um agente com um clique"],
@@ -135,10 +146,11 @@ HELENA = Roteiro(
     id="helena", persona="helena", titulo="Helena prova o retorno e controla o custo da IA",
     processo="Gestão do CoE de IA", agente_nome=None, sem=frozenset(),
     resumo="Painel com os 5 critérios da banca, economia do roteador, orçamento e a calculadora ligada aos processos.",
-    as_is={"minutos": 0, "hipotese": True,
-           "dor": "Não sabe quanto a IA custa nem quanto devolve; cada time usa uma ferramenta diferente.",
-           "passos": ["Pergunta custo a cada time", "Soma planilhas", "Não consegue provar o retorno"],
-           "erros": ["Custo de IA invisível", "Ferramentas duplicadas"]},
+    as_is=_as_is("Não sabe quanto a IA custa nem quanto devolve; cada time usa uma ferramenta diferente.",
+                 ["Custo de IA invisível", "Ferramentas duplicadas"],
+                 [("perguntar", "Pergunta custo a cada time", "CoE de IA", "E-mail", 0),
+                  ("somar", "Soma planilhas", "CoE de IA", "Planilha", 0),
+                  ("provar", "Não consegue provar o retorno", "CoE de IA", "Apresentação", 0)]),
     to_be={"conferencia_min": 0,
            "passos": ["Painel com os 5 critérios da banca", "AS IS × TO BE por processo", "Economia do roteador",
                       "Orçamento com corte", "Calculadora de ROI"],

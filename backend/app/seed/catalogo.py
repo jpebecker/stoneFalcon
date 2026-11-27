@@ -141,25 +141,25 @@ def processo(chave: str, agente: str, slack: bool = False, por_nome: bool = Fals
                 "campos": [LOJISTA, {"id": "pergunta", "rotulo": "Dúvida do lojista", "tipo": "texto_longo",
                                      "exemplo": "Em quanto tempo o estorno cai para o cliente?", "ajuda": "Cole o texto do chamado ou selecione-o na página (extensão)."}],
                 "blocos": [
-                    _b("cadastro", "dados", "Consultar cadastro do lojista", ferramenta="consultar_lojista", entrada={"lojista_id": "{{entrada.lojista_id}}"}),
+                    _b("cadastro", "dados", "Consultar cadastro do lojista", ferramenta="consultar_lojista", entrada={"lojista_id": "{{entrada.lojista_id}}"}, substitui=["cadastro"]),
                     _b("politica", "dados", "Buscar a política aplicável", ferramenta="buscar_politica",
-                       entrada={"area": "atendimento", "consulta": "{{entrada.pergunta}}"}),
-                    _b("resposta", "agente", "Redigir a resposta ao lojista", ["cadastro", "politica"], **chave_agente)]}
+                       entrada={"area": "atendimento", "consulta": "{{entrada.pergunta}}"}, substitui=["politica"]),
+                    _b("resposta", "agente", "Redigir a resposta ao lojista", ["cadastro", "politica"], **chave_agente, substitui=["redigir", "revisar"])]}
     if chave == "triagem":
         return {**base, "objetivo": "Analisar lojistas com contestações recentes, avaliar o risco e propor a ação adequada.", "minutos_manual": 25,
                 "campos": [LOJISTA],
                 "blocos": [
-                    _b("cadastro", "dados", "Consultar cadastro do lojista", ferramenta="consultar_lojista", entrada={"lojista_id": "{{entrada.lojista_id}}"}),
+                    _b("cadastro", "dados", "Consultar cadastro do lojista", ferramenta="consultar_lojista", entrada={"lojista_id": "{{entrada.lojista_id}}"}, substitui=["cruzar"]),
                     _b("contestacoes", "dados", "Levantar contestações da semana", ferramenta="listar_chargebacks",
-                       entrada={"lojista_id": "{{entrada.lojista_id}}", "dias": 7}),
-                    _b("analise", "agente", "Avaliar o risco do caso", ["cadastro", "contestacoes"], **chave_agente),
+                       entrada={"lojista_id": "{{entrada.lojista_id}}", "dias": 7}, substitui=["exportar"]),
+                    _b("analise", "agente", "Avaliar o risco do caso", ["cadastro", "contestacoes"], **chave_agente, substitui=["politica", "decidir"]),
                     _b("risco_alto", "condicao", "O risco é alto?", ["analise"],
                        regra={"fonte": "passos.analise.saida", "operador": "contem", "valor": "Risco ALTO"}),
                     _b("chamado", "plugin", "Abrir chamado na fila de risco", ["risco_alto"], ferramenta="abrir_chamado",
                        ramo={"condicao": "risco_alto", "valor": "sim"},
-                       entrada={"fila": "risco", "titulo": "Triagem de chargebacks: {{passos.cadastro.saida.nome}}", "descricao": "{{passos.analise.saida}}"}),
+                       entrada={"fila": "risco", "titulo": "Triagem de chargebacks: {{passos.cadastro.saida.nome}}", "descricao": "{{passos.analise.saida}}"}, substitui=["chamado"]),
                     _b("retencao", "plugin", "Reter os repasses (pede a sua confirmação)", ["chamado"], ferramenta="bloquear_repasse",
-                       entrada={"lojista_id": "{{entrada.lojista_id}}", "motivo": "{{passos.analise.saida}}"}),
+                       entrada={"lojista_id": "{{entrada.lojista_id}}", "motivo": "{{passos.analise.saida}}"}, substitui=["bloqueio"]),
                     _b("sem_risco", "saida", "Sem risco alto: seguir o acompanhamento", ["risco_alto"], ramo={"condicao": "risco_alto", "valor": "nao"},
                        texto="Sem sinais de risco alto neste lojista: nenhuma retenção de repasse. Segue o acompanhamento de rotina.")]}
     if chave == "ferias":
@@ -167,9 +167,9 @@ def processo(chave: str, agente: str, slack: bool = False, por_nome: bool = Fals
                 "campos": [{"id": "colaborador_id", "rotulo": "Colaborador", "tipo": "colaborador", "ajuda": "Você mesmo, ou outra pessoa se o seu perfil permitir."},
                            {"id": "pergunta", "rotulo": "Dúvida sobre férias ou benefícios", "tipo": "texto_longo", "exemplo": "Quantos dias de férias eu tenho e como peço?"}],
                 "blocos": [
-                    _b("ficha", "dados", "Consultar ficha do colaborador", ferramenta="consultar_colaborador", entrada={"colaborador_id": "{{entrada.colaborador_id}}"}),
-                    _b("politica", "dados", "Buscar a política de RH", ferramenta="buscar_politica", entrada={"area": "rh", "consulta": "{{entrada.pergunta}}"}),
-                    _b("resposta", "agente", "Responder ao colaborador", ["ficha", "politica"], **chave_agente)]}
+                    _b("ficha", "dados", "Consultar ficha do colaborador", ferramenta="consultar_colaborador", entrada={"colaborador_id": "{{entrada.colaborador_id}}"}, substitui=["ficha"]),
+                    _b("politica", "dados", "Buscar a política de RH", ferramenta="buscar_politica", entrada={"area": "rh", "consulta": "{{entrada.pergunta}}"}, substitui=["politica"]),
+                    _b("resposta", "agente", "Responder ao colaborador", ["ficha", "politica"], **chave_agente, substitui=["responder"])]}
     if chave == "incidente":
         return {**base, "objetivo": "Conferir o registro de incidentes e o estado dos sistemas, avaliar se o incidente é crítico e, se for, abrir chamado na fila da Engenharia.",
                 "minutos_manual": 15,
@@ -208,21 +208,21 @@ def processo(chave: str, agente: str, slack: bool = False, por_nome: bool = Fals
                     _b("dentro", "saida", "Dentro do orçamento: nada a fazer", ["acima"], ramo={"condicao": "acima", "valor": "nao"},
                        texto="O custo de IA está dentro do orçamento do mês: nenhum aviso. Segue a revisão do próximo mês.")]}
     aviso = (_b("canal", "plugin", "Avisar o canal da logística no Slack", ["chamado"], ferramenta="slack_enviar_mensagem",
-                entrada={"canal": "#logistica", "mensagem": "Troca de {{entrada.modelo}}: {{passos.analise.saida}}"}) if slack else
+                entrada={"canal": "#logistica", "mensagem": "Troca de {{entrada.modelo}}: {{passos.analise.saida}}"}, substitui=["avisar_canal"]) if slack else
              _b("canal", "saida", "Avisar o canal da logística", ["chamado"], ferramenta="enviar_notificacao",
-                entrada={"canal": "slack", "destino": "#logistica", "mensagem": "Troca de {{entrada.modelo}}: {{passos.analise.saida}}"}))
+                entrada={"canal": "slack", "destino": "#logistica", "mensagem": "Troca de {{entrada.modelo}}: {{passos.analise.saida}}"}, substitui=["avisar_canal"]))
     return {**base, "objetivo": "Conferir cadastro, regra de troca e estoque do modelo em paralelo, abrir o chamado na logística e avisar o canal.", "minutos_manual": 12,
             "campos": [LOJISTA, {"id": "modelo", "rotulo": "Modelo da maquininha", "tipo": "opcao",
                                  "opcoes": ["Maquininha Mini", "Maquininha Pro", "Maquininha Smart"], "exemplo": "Maquininha Smart"},
                        {"id": "relato", "rotulo": "Relato do defeito", "tipo": "texto_longo", "exemplo": "A tela ficou preta e a maquininha não liga mais."}],
             "blocos": [
-                _b("cadastro", "dados", "Consultar cadastro do lojista", ferramenta="consultar_lojista", entrada={"lojista_id": "{{entrada.lojista_id}}"}),
+                _b("cadastro", "dados", "Consultar cadastro do lojista", ferramenta="consultar_lojista", entrada={"lojista_id": "{{entrada.lojista_id}}"}, substitui=["cadastro"]),
                 _b("regra", "dados", "Buscar a regra de troca", ferramenta="buscar_politica",
-                   entrada={"area": "logistica", "consulta": "Qual a regra para trocar a maquininha com defeito?"}),
-                _b("estoque", "dados", "Conferir o estoque do modelo", ferramenta="consultar_estoque", entrada={"modelo": "{{entrada.modelo}}"}),
+                   entrada={"area": "logistica", "consulta": "Qual a regra para trocar a maquininha com defeito?"}, substitui=["regra"]),
+                _b("estoque", "dados", "Conferir o estoque do modelo", ferramenta="consultar_estoque", entrada={"modelo": "{{entrada.modelo}}"}, substitui=["estoque"]),
                 _b("analise", "agente", "Resumir o pedido de troca", ["cadastro", "regra", "estoque"], **chave_agente),
                 _b("chamado", "plugin", "Abrir chamado na logística", ["analise"], ferramenta="abrir_chamado",
-                   entrada={"fila": "logistica", "titulo": "Troca de {{entrada.modelo}}", "descricao": "{{passos.analise.saida}}"}),
+                   entrada={"fila": "logistica", "titulo": "Troca de {{entrada.modelo}}", "descricao": "{{passos.analise.saida}}"}, substitui=["chamado"]),
                 aviso]}
 
 

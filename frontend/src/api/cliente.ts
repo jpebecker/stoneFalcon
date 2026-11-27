@@ -202,6 +202,8 @@ export type Regra = { fonte: string; operador: "igual" | "contem" | "maior"; val
 export type Bloco = {
   id: string; tipo: TipoBloco; titulo: string; depende_de: string[]; ramo: { condicao: string; valor: "sim" | "nao" } | null;
   agente_id: string | null; ferramenta: string | null; entrada: Record<string, unknown>; regra: Regra | null; texto: string;
+  /** ids dos passos do AS IS que o bloco automatiza ou encurta */
+  substitui?: string[];
 };
 export type ProcessoBlueprint = {
   nome: string; objetivo: string; area: string; campos: Campo[]; blocos: Bloco[];
@@ -301,7 +303,8 @@ export type PassoRoteiro = {
   alvo?: string | null;
 };
 
-export type AsIs = { minutos: number; hipotese: boolean; dor: string; passos: string[]; erros: string[] };
+export type PassoAsIs = { id: string; titulo: string; quem: string; sistema: string; minutos: number; origem: "declarado" | "medido" | "hipotese" };
+export type AsIs = { minutos: number; hipotese: boolean; dor: string; passos: PassoAsIs[]; erros: string[] };
 export type ToBe = { conferencia_min: number; passos: string[]; nota: string };
 
 export type Roteiro = {

@@ -5,7 +5,7 @@ Importado ao fim de `catalogo.py` (como `criadores.py`); a Helena é quem aprese
 """
 from __future__ import annotations
 
-from .catalogo import Passo, Roteiro, _ctx, _medir, _min
+from .catalogo import Passo, Roteiro, _as_is, _ctx, _medir, _min
 
 _PLANILHA = "local:pedidos-troca"
 _PROCESSO_PLANILHA = "{processo:Troca de maquininha pela planilha}"
@@ -24,11 +24,14 @@ PITCH = Roteiro(
     preparar="pitch", apresentacao=True,
     resumo="A Helena abre o seletor, o Thiago cria um agente e um processo que usam o plugin Arquivos e Planilhas (de verdade), pede um plugin "
            "novo que a Helena e a Segurança aprovam, e o CoE enxerga tudo no Mapa de IA e em Finanças por processo.",
-    as_is={"minutos": 12, "hipotese": True,
-           "dor": "Os pedidos de troca chegam numa planilha; alguém copia cada linha para cadastro, regra, estoque, chamado e aviso.",
-           "passos": ["Abre a planilha de pedidos", "Copia o lojista e o modelo da linha", "Confere cadastro, regra e estoque",
-                      "Abre o chamado na logística", "Avisa o lojista e o canal", "Repete toda segunda-feira"],
-           "erros": ["Linha esquecida na planilha", "Troca fora da regra", "Modelo sem estoque descoberto tarde"]},
+    as_is=_as_is("Os pedidos de troca chegam numa planilha; alguém copia cada linha para cadastro, regra, estoque, chamado e aviso.",
+                 ["Linha esquecida na planilha", "Troca fora da regra", "Modelo sem estoque descoberto tarde"],
+                 [("planilha", "Abre a planilha de pedidos", "Analista de logística", "Planilha", 1),
+                  ("copiar", "Copia o lojista e o modelo da linha", "Analista de logística", "Planilha", 2),
+                  ("conferir", "Confere cadastro, regra e estoque", "Analista de logística", "Backoffice, wiki e estoque", 4),
+                  ("chamado", "Abre o chamado na logística", "Analista de logística", "Central de chamados", 3),
+                  ("avisar", "Avisa o lojista e o canal", "Analista de logística", "E-mail e Slack", 2),
+                  ("repetir", "Repete toda segunda-feira", "Analista de logística", "Planilha", 0)]),
     to_be={"conferencia_min": 1.9,
            "passos": ["Um agente trabalhador lê e resume o pedido", "Um processo de blocos confere em paralelo, abre o chamado e avisa o canal",
                       "O plugin Arquivos e Planilhas lê e marca a planilha", "A rotina roda toda segunda às 9h, em nome do Thiago"],

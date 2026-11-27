@@ -4,7 +4,8 @@ from typing import Any
 _TOPO = {"nome": "nome", "objetivo": "objetivo", "campos": "campos de entrada", "minutos_manual": "tempo manual de referência",
          "limites": "limites de custo", "roteiro_id": "processo AS IS ligado"}
 _BLOCO = {"titulo": "título", "tipo": "tipo", "agente_id": "agente", "ferramenta": "ferramenta", "entrada": "entrada",
-          "depende_de": "dependências", "regra": "regra", "ramo": "ramo", "texto": "texto"}
+          "depende_de": "dependências", "regra": "regra", "ramo": "ramo", "texto": "texto",
+          "substitui": "passos do AS IS substituídos"}
 
 
 def _norm(bp: dict | None) -> dict | None:

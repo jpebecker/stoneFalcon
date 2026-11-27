@@ -132,7 +132,7 @@ def agentes_disponiveis(pessoa: Persona = Depends(usuario_atual), s: Session = D
 @rotas.get("/processos/as-is")
 def opcoes_as_is(pessoa: Persona = Depends(usuario_atual)):
     """Processos AS IS -> TO BE a que o criador pode ligar o fluxo: o do roteiro dele (o CoE vê todos)."""
-    return [{"roteiro_id": r.id, "processo": r.processo, "persona": r.persona}
+    return [{"roteiro_id": r.id, "processo": r.processo, "persona": r.persona, "minutos": r.as_is["minutos"]}
             for r in ROTEIROS.values() if not r.apresentacao and (r.persona == pessoa.id or pessoa.tem(GESTOR_IA))]
 
 

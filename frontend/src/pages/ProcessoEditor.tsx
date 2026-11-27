@@ -53,7 +53,7 @@ export default function ProcessoEditor({ pessoa }: { pessoa: Persona }) {
   const saude = useQuery({ queryKey: ["saude"], queryFn: () => api<Saude>("/saude") });
   const agentes = useQuery({ queryKey: ["processos", "agentes-disponiveis"], queryFn: () => api<AgenteDisponivel[]>("/processos/agentes-disponiveis") });
   const cat = useQuery({ queryKey: ["ferramentas"], queryFn: () => api<{ ferramentas: Ferramenta[] }>("/ferramentas") });
-  const asIs = useQuery({ queryKey: ["processos", "as-is"], queryFn: () => api<{ roteiro_id: string; processo: string }[]>("/processos/as-is") });
+  const asIs = useQuery({ queryKey: ["processos", "as-is"], queryFn: () => api<{ roteiro_id: string; processo: string; minutos: number }[]>("/processos/as-is") });
 
   // roteiro guiado: "montar" traz os blocos do processo (o agente vem pelo nome: troca pelo id do que a pessoa acabou de criar)
   const pre = usePreenche(["montar", "testar"]);
@@ -107,6 +107,7 @@ export default function ProcessoEditor({ pessoa }: { pessoa: Persona }) {
     },
   });
 
+  const minutosAsIs = asIs.data?.find((r) => r.roteiro_id === bp?.roteiro_id)?.minutos || 0;   // o back manda no tempo quando há AS IS
   const valido = val?.valido ? val : null;
   const subtitulos = useMemo(() => {
     const s: Record<string, string> = {};
@@ -169,7 +170,7 @@ export default function ProcessoEditor({ pessoa }: { pessoa: Persona }) {
       <section className="caixa grid gap-4 p-4 md:grid-cols-2">
         <label className="block">
           <span className="rotulo">Processo AS IS → TO BE que ele realiza</span>
-          <select className="campo" value={bp.roteiro_id ?? ""} onChange={(e) => setBp({ ...bp, roteiro_id: e.target.value || null })} aria-label="Processo AS IS ligado">
+          <select className="campo" value={bp.roteiro_id ?? ""} onChange={(e) => setBp({ ...bp, roteiro_id: e.target.value || null, blocos: bp.blocos.map((b) => ({ ...b, substitui: [] })) })} aria-label="Processo AS IS ligado">
             <option value="">Nenhum</option>
             {asIs.data?.map((r) => <option key={r.roteiro_id} value={r.roteiro_id}>{r.processo}</option>)}
           </select>
@@ -177,8 +178,8 @@ export default function ProcessoEditor({ pessoa }: { pessoa: Persona }) {
         </label>
         <label className="block">
           <span className="rotulo">Tempo do processo feito à mão (min)</span>
-          <input type="number" min={0} className="campo w-28" value={bp.minutos_manual} onChange={(e) => setBp({ ...bp, minutos_manual: Number(e.target.value) || 0 })} />
-          <span className="mt-1 block text-xs text-tinta-3">Base para medir o retorno do processo.</span>
+          <input type="number" min={0} className="campo w-28" value={minutosAsIs || bp.minutos_manual} disabled={!!minutosAsIs} onChange={(e) => setBp({ ...bp, minutos_manual: Number(e.target.value) || 0 })} />
+          <span className="mt-1 block text-xs text-tinta-3">{minutosAsIs ? "Soma dos passos do AS IS ligado (hipótese)." : "Base para medir o retorno do processo."}</span>
         </label>
         <div className="md:col-span-2">
           <span className="rotulo">Entradas: o que quem roda o processo preenche</span>
