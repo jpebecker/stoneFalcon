@@ -2,10 +2,13 @@
 import pytest
 from pydantic import ValidationError
 
+from app.finance.premissas import Premissas
 from app.processos.blueprint import ProcessoBlueprint
 from app.processos.diff import comparar
+from app.roteiros import linha_de_base
 from app.roteiros.catalogo import ORIGENS, ROTEIROS
 from app.seed.catalogo import processo
+from tests.conftest import como
 
 TOTAIS = {"marina": 8, "rafael": 25, "carla": 10, "thiago": 12, "lucas": 0, "helena": 0, "pitch": 12}
 
@@ -56,6 +59,54 @@ def test_fluxograma_dos_quatro_processos(api, rid):
 
 def test_sem_tempo_no_as_is_nao_ha_fluxograma(api):
     assert api.get("/api/v1/roteiros/lucas/resultado", headers={"X-Usuario": "lucas"}).json()["fluxo"] is None
+
+
+def _medir(sessao, minutos: dict):
+    for passo, m in minutos.items():
+        linha_de_base.registrar(sessao, "marina", passo, m, 5)
+
+
+def test_sem_medicao_vale_o_declarado(sessao):
+    base = linha_de_base.as_is(sessao, ROTEIROS["marina"])
+    assert (base["minutos"], base["minutos_declarado"], base["origem"]) == (8, 8, "hipótese")
+
+
+def test_total_so_e_medido_com_todos_os_passos(sessao):
+    _medir(sessao, {"politica": 1})
+    base = linha_de_base.as_is(sessao, ROTEIROS["marina"])
+    assert (base["minutos"], base["minutos_declarado"]) == (7, 8)
+    assert base["origem"] == "hipótese + 1 de 6 passos medidos"
+    _medir(sessao, {p["id"]: 1 for p in ROTEIROS["marina"].as_is["passos"]})
+    base = linha_de_base.as_is(sessao, ROTEIROS["marina"])
+    assert (base["minutos"], base["origem"]) == (6, "medido")
+
+
+@pytest.mark.parametrize("args", [("marina", "nao_existe", 1, 5), ("ninguem", "ler", 1, 5), ("marina", "ler", 0, 5),
+                                  ("marina", "ler", float("nan"), 5), ("marina", "ler", 1, 0)])
+def test_medicao_invalida_e_recusada(sessao, args):
+    with pytest.raises(ValueError):
+        linha_de_base.registrar(sessao, *args)
+
+
+def test_medido_menor_reduz_horas_e_retorno_na_proporcao(api, sessao):
+    assert api.post("/api/v1/demo/reiniciar", headers=como("helena")).status_code == 200
+    ler = lambda rota: api.get("/api/v1" + rota, headers=como("helena")).json()   # noqa: E731
+    linha = lambda: next(x for x in ler("/financas/resumo")["por_agente"] if x["nome"] == "Resposta a dúvidas de lojistas")   # noqa: E731
+    antes = linha()
+    assert antes["minutos_manual"] == 8 and antes["origem_medicao"] is None and antes["concluidas"] > 0
+
+    _medir(sessao, {"politica": 1, "redigir": 1})   # 8 min declarados -> 6 min
+    depois = linha()
+    pr = Premissas()
+    razao = (6 - pr.minutos_revisao_humana) / (8 - pr.minutos_revisao_humana)
+    assert (depois["minutos_manual"], depois["minutos_declarado"]) == (6, 8)
+    assert depois["horas_liberadas"] == pytest.approx(antes["horas_liberadas"] * razao, abs=0.1)
+    assert depois["ganho_brl"] == pytest.approx(antes["ganho_brl"] * razao, abs=0.02)
+    assert depois["roi"] < antes["roi"]
+    cartao = ler("/roteiros/marina/resultado")
+    assert (cartao["fluxo"]["as_is_min"], cartao["fluxo"]["as_is_declarado_min"]) == (6, 8)
+    assert cartao["linhas"][0]["as_is"] == 6
+    assert next(p for p in ler("/roteiros/consolidado")["processos"] if p["roteiro"] == "marina")["calculadora"]["minutos_por_tarefa"] == 6
 
 
 def test_substitui_entra_no_diff():

@@ -256,6 +256,7 @@ export type SaudeConector = {
 
 export type FinancasAgente = {
   id: string; tipo: "agente" | "processo"; agentes?: { id: string; nome: string; execucoes: number; custo_brl: number }[]; nome: string; area: string; estado: string; minutos_manual: number; execucoes: number; concluidas: number;
+  minutos_declarado: number; origem_medicao: string | null;
   custo_brl: number; ganho_brl: number; horas_liberadas: number; roi: number | null; custo_medio_brl: number;
   orcamento_mensal_brl: number; gasto_mes_brl: number; uso_orcamento: number | null;
 };
@@ -303,7 +304,9 @@ export type PassoRoteiro = {
   alvo?: string | null;
 };
 
-export type PassoAsIs = { id: string; titulo: string; quem: string; sistema: string; minutos: number; origem: "declarado" | "medido" | "hipotese" };
+export type PassoAsIs = { id: string; titulo: string; quem: string; sistema: string; minutos: number; origem: "declarado" | "medido" | "hipotese";
+  /** só nas respostas com linha de base: a amostra cronometrada do passo, quando houver */
+  minutos_medido?: number | null; amostras?: number };
 export type AsIs = { minutos: number; hipotese: boolean; dor: string; passos: PassoAsIs[]; erros: string[] };
 export type ToBe = { conferencia_min: number; passos: string[]; nota: string };
 
@@ -322,7 +325,7 @@ export type LinhaResultado = {
 /** Dados do fluxograma AS IS × TO BE (components/FluxoAntesDepois). */
 export type Fluxo = {
   passos: PassoAsIs[]; blocos: { id: string; tipo: TipoBloco; titulo: string; substitui: string[] }[];
-  as_is_min: number; to_be_min: number; delta_min: number; delta_pct: number; origem_as_is: string; origem_to_be: string;
+  as_is_min: number; as_is_declarado_min: number; to_be_min: number; delta_min: number; delta_pct: number; origem_as_is: string; origem_to_be: string;
 };
 
 export type ResultadoRoteiro = {
@@ -337,7 +340,7 @@ export type ResultadoRoteiro = {
 export type Consolidado = {
   processos: {
     roteiro: string; persona: string; processo: string; as_is_min: number; to_be_min: number; reducao_pct: number | null;
-    custo_tokens_brl: number; ganho_por_tarefa_brl: number; origem_to_be: string; origem_as_is: string;
+    custo_tokens_brl: number; ganho_por_tarefa_brl: number; origem_to_be: string; origem_as_is: string; as_is_declarado_min: number;
     calculadora: { minutos_por_tarefa: number; minutos_revisao_humana: number; custo_por_execucao: number };
   }[];
   totais: { as_is_min: number; to_be_min: number; reducao_pct: number | null; ganho_por_rodada_brl: number };

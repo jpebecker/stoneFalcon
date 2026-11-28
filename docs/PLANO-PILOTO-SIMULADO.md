@@ -66,7 +66,7 @@ no plano dos slides.
 | **Sistema** | | | |
 | S01 | AS IS estruturado por passo (modelo de dados) | — | done |
 | S02 | Fluxograma AS IS × TO BE na interface | S01 | done |
-| S03 | Linha de base declarada × medida | S01 | todo |
+| S03 | Linha de base declarada × medida | S01 | done |
 | S04 | Recibo de decisão da execução | — | todo |
 | S05 | Qualidade dos retornos: avaliação, amostra e nota | — | todo |
 | S06 | Uso e adoção por pessoa e por área | — | todo |
@@ -132,12 +132,12 @@ medido quando houver (`finance/resumo.py`, `api/financas.py`).
 
 **Bloqueado por:** S01
 
-**Status:** todo
+**Status:** done
 
-- [ ] Campo `minutos_medido` opcional + `amostras` (n) por passo; origem do total vira *medido* só se todos os passos tiverem medição.
-- [ ] Finanças e o cartão AS IS × TO BE mostram "declarado × medido" lado a lado quando diferem.
-- [ ] Teste: processo com medido < declarado reduz `horas_liberadas` e o ROI na proporção certa.
-- [ ] Sem medição, nada muda (regressão dos 808+ testes).
+- [x] Campo `minutos_medido` opcional + `amostras` (n) por passo; origem do total vira *medido* só se todos os passos tiverem medição.
+- [x] Finanças e o cartão AS IS × TO BE mostram "declarado × medido" lado a lado quando diferem.
+- [x] Teste: processo com medido < declarado reduz `horas_liberadas` e o ROI na proporção certa.
+- [x] Sem medição, nada muda (regressão dos 808+ testes).
 
 # S04: Recibo de decisão da execução
 

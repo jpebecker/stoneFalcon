@@ -5,6 +5,7 @@ import { api, type Comparativo, type Persona, type ResumoFinancas } from "../api
 import SeloSimulado from "../components/SeloSimulado";
 import { BarrasEmpilhadas } from "../components/Graficos";
 import { num, pct, reais, reaisCurto } from "../components/formato";
+import { correcao } from "../components/FluxoAntesDepois";
 
 function Tile({ rotulo, valor, nota }: { rotulo: string; valor: string; nota?: string }) {
   return (
@@ -183,7 +184,8 @@ export default function Financas({ pessoa }: { pessoa: Persona }) {
                 {r.por_agente.map((a) => (
                   <tr key={a.id}>
                     <td className="px-4 py-2.5"><Link to={(a.tipo === "processo" ? "/processos/" : "/agentes/") + a.id} className="font-medium hover:text-pedra-forte">{a.nome}</Link>
-                      <div className="text-xs text-tinta-3">{a.tipo === "processo" ? "processo" : "agente"} · {a.area} · {a.minutos_manual} min à mão</div>
+                      <div className="text-xs text-tinta-3">{a.tipo === "processo" ? "processo" : "agente"} · {a.area} · {num(a.minutos_manual)} min à mão</div>
+                      {a.origem_medicao && <div className="text-xs text-alerta">{correcao(a.minutos_declarado, a.minutos_manual, a.origem_medicao)}</div>}
                       {a.agentes && a.agentes.length > 0 && (
                         <details className="mt-1 text-xs text-tinta-2">
                           <summary className="cursor-pointer text-pedra-forte">Agentes dentro do processo</summary>

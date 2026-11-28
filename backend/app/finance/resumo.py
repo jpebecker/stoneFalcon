@@ -19,6 +19,8 @@ from ..core.identidade import GESTOR_IA, Persona
 from ..core.relogio import agora
 from ..llm import precos, registro
 from ..processos import modelos as pm
+from ..roteiros import linha_de_base
+from ..roteiros.catalogo import ROTEIROS
 from ..observability import metricas
 from ..runtime import modelos as rm
 from .calculadora import projetar
@@ -115,10 +117,18 @@ def _tipo_do(d) -> str:
     return "processo" if isinstance(d, pm.Processo) else "agente"
 
 
-def _minutos(s: Session, a) -> float:
+def _minutos(s: Session, a) -> tuple[float, float, str | None]:
+    """(minutos que valem, minutos declarados, origem da medição ou None). O medido do AS IS ligado vence o declarado."""
     n = a.versao_publicada or a.ultima_versao
     v = s.get(pm.VersaoProcesso if isinstance(a, pm.Processo) else am.VersaoAgente, "%s-v%d" % (a.id, n))
-    return float((v.blueprint if v else {}).get("minutos_manual", 0))
+    bp = v.blueprint if v else {}
+    declarado = float(bp.get("minutos_manual", 0))
+    r = ROTEIROS.get(bp.get("roteiro_id") or "")
+    if r and r.as_is["minutos"]:
+        base = linha_de_base.as_is(s, r)
+        if any(p["minutos_medido"] is not None for p in base["passos"]):
+            return float(base["minutos"]), declarado, base["origem"]
+    return declarado, declarado, None
 
 
 def _agentes_do_processo(s: Session, meus: list[rm.Execucao]) -> list[dict]:
@@ -149,7 +159,7 @@ def resumo(s: Session, p: Persona, dias: int = 30, premissas: Premissas | None =
     por_modelo: dict[str, dict] = {}
     custo = tudo_forte = ganho = 0.0
     for a in agentes.values():
-        minutos = _minutos(s, a)
+        minutos, declarado, origem_medicao = _minutos(s, a)
         meus = [e for e in execs if _dono_da(e) == a.id]
         concl = [e for e in meus if e.status == rm.CONCLUIDA]
         c = brl(sum(e.custo_usd for e in meus))
@@ -157,6 +167,7 @@ def resumo(s: Session, p: Persona, dias: int = 30, premissas: Premissas | None =
         mes = gasto_no_mes(s, a.id, _tipo_do(a))
         por_agente[a.id] = {
             "id": a.id, "tipo": _tipo_do(a), "nome": a.nome, "area": a.area, "estado": a.estado, "minutos_manual": minutos,
+            "minutos_declarado": declarado, "origem_medicao": origem_medicao,
             "execucoes": len(meus), "concluidas": len(concl), "custo_brl": round(c, 4), "ganho_brl": round(g, 2),
             "horas_liberadas": round(len(concl) * max(minutos - pr.minutos_revisao_humana, 0) / 60, 1),
             "roi": round((g - c) / c, 2) if c else None,
@@ -213,7 +224,7 @@ def indicadores(s: Session, p: Persona, dias: int = 30) -> dict:
     agentes = _agentes_visiveis(s, p)
     execs = [e for e in metricas.execucoes(s, horas=24 * dias) if _dono_da(e) in agentes and e.status != rm.AGUARDANDO]
     concl = [e for e in execs if e.status == rm.CONCLUIDA]
-    minutos = {aid: _minutos(s, a) for aid, a in agentes.items()}
+    minutos = {aid: _minutos(s, a)[0] for aid, a in agentes.items()}
     tempo_manual = (sum(minutos[_dono_da(e)] for e in concl) / len(concl)) if concl else 0.0
     # tempo com agente = execução + a conferência humana do resultado (premissa)
     tempo_agente_min = ((metricas.percentil([e.duracao_estimada_ms for e in concl], 0.5) / 60_000) + pr.minutos_revisao_humana)         if concl else 0.0

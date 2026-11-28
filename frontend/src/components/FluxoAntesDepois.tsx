@@ -12,6 +12,13 @@ export function Origem({ texto }: { texto: string }) {
   return <span className={"selo whitespace-normal text-left font-medium " + cor}>{texto}</span>;
 }
 
+/** A correção da linha de base, quando o medido difere do declarado. */
+export function correcao(declarado: number, vale: number, origem: string) {
+  if (declarado === vale) return null;
+  const medido = origem === "medido" ? "medido" : "com medição parcial";
+  return `declarado ${num(declarado)} min → ${medido} ${num(vale)} min: ROI recalculado para ${vale < declarado ? "baixo" : "cima"}`;
+}
+
 // Cada raia divide a mesma altura em partes iguais: o centro do item i de n fica em (i + 0,5) / n, sem medir a tela.
 const centro = (i: number, n: number) => ((i + 0.5) / n) * 100;
 const ITEM = "flex min-h-0 flex-1 basis-0 py-1";
@@ -28,6 +35,7 @@ export default function FluxoAntesDepois({ fluxo }: { fluxo: Fluxo }) {
     onMouseEnter: () => setFoco(chave), onMouseLeave: () => setFoco(null),
   });
   const economiza = fluxo.delta_min >= 0;
+  const ajuste = correcao(fluxo.as_is_declarado_min, fluxo.as_is_min, fluxo.origem_as_is);
   const delta = `${num(Math.abs(fluxo.delta_min))} min por tarefa ${economiza ? "a menos" : "a mais"} · ` +
     `${Math.abs(Math.round(fluxo.delta_pct * 100))}% do tempo ${economiza ? "liberado" : "acrescentado"}`;
 
@@ -39,17 +47,23 @@ export default function FluxoAntesDepois({ fluxo }: { fluxo: Fluxo }) {
           <div />
           <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-pedra-forte">TO BE: {num(fluxo.to_be_min)} min <Origem texto={fluxo.origem_to_be} /></div>
         </div>
+        {ajuste && <p className="mb-1 text-sm font-medium text-alerta" role="status">{ajuste}</p>}
         <div className="grid grid-cols-[1fr_5rem_1fr]" style={altura}>
           <ol className="flex min-h-0 flex-col" aria-label="AS IS: passos de hoje">
             {passos.map((p) => {
               const para = ligacoes.filter((l) => l.pid === p.id).map((l) => blocos[l.j].titulo);
+              const medido = p.minutos_medido ?? null;
+              const origem = medido === null ? NOME_ORIGEM[p.origem] : NOME_ORIGEM.medido;
+              const tempo = medido === null ? `${num(p.minutos)} min`
+                : medido === p.minutos ? `${num(medido)} min` : `declarado ${num(p.minutos)} → ${num(medido)} min`;
+              const amostra = medido === null ? "" : ` · amostra de ${p.amostras}`;
               return (
                 <li key={p.id} className={ITEM}>
-                  <div {...realce("p:" + p.id)} title={`${p.titulo} · ${p.quem} · ${p.sistema}`} className={CARTAO + " border-linha bg-papel"}
-                    aria-label={`${p.titulo}, ${num(p.minutos)} min (${NOME_ORIGEM[p.origem]}), ${para.length ? "substituído por: " + para.join(", ") : "continua humano"}`}>
+                  <div {...realce("p:" + p.id)} title={`${p.titulo} · ${p.quem} · ${p.sistema}${amostra}`} className={CARTAO + " border-linha bg-papel"}
+                    aria-label={`${p.titulo}, ${tempo} (${origem}${amostra}), ${para.length ? "substituído por: " + para.join(", ") : "continua humano"}`}>
                     <span className="line-clamp-2 text-sm font-medium leading-tight">{p.titulo}</span>
                     <span className="mt-1 flex items-center gap-1.5 whitespace-nowrap text-xs text-tinta-2">
-                      {num(p.minutos)} min <Origem texto={NOME_ORIGEM[p.origem]} />
+                      {tempo} <Origem texto={origem} />
                       {!para.length && <span className="selo bg-papel text-tinta-2 ring-1 ring-linha">continua humano</span>}
                     </span>
                   </div>

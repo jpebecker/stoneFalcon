@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { api, type Consolidado, type LinhaResultado, type Persona, type ResultadoRoteiro, type Roteiro } from "../api/cliente";
 import Avatar from "../components/Avatar";
-import FluxoAntesDepois, { Origem } from "../components/FluxoAntesDepois";
+import FluxoAntesDepois, { Origem, correcao } from "../components/FluxoAntesDepois";
 import { num, reais } from "../components/formato";
 import { useControle } from "../roteiro/Controle";
 import { useEstadoRoteiro } from "../roteiro/estado";
@@ -160,7 +160,8 @@ function ConsolidadoHelena() {
             {processos.map((p) => (
               <tr key={p.roteiro} className="border-b border-linha align-top">
                 <td className="py-3 pr-3"><Link to={"/roteiro/" + p.roteiro} className="font-medium hover:text-pedra-forte">{p.processo}</Link></td>
-                <td className="pr-3"><b>{num(p.as_is_min)} min</b><div><Origem texto="hipótese" /></div></td>
+                <td className="pr-3"><b>{num(p.as_is_min)} min</b><div><Origem texto={p.origem_as_is} /></div>
+                  <div className="text-xs text-alerta">{correcao(p.as_is_declarado_min, p.as_is_min, p.origem_as_is)}</div></td>
                 <td className="pr-3"><b className="text-pedra-forte">{num(p.to_be_min)} min</b><div><Origem texto={p.origem_to_be === "medido" ? "medido + conferência (hipótese)" : "estimado + conferência (hipótese)"} /></div></td>
                 <td className="pr-3 font-semibold">{p.reducao_pct == null ? "—" : Math.round(p.reducao_pct * 100) + "%"}</td>
                 <td className="pr-3">{reais(p.custo_tokens_brl)}</td>
