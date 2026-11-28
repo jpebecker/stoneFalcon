@@ -9,7 +9,7 @@ from ..core.identidade import GESTOR_IA, Persona, exigir, exigir_aba, usuario_at
 from ..finance import calculadora, resumo
 from ..finance.premissas import Premissas
 from ..llm import registro
-from ..observability import avaliar_seguro
+from ..observability import avaliar_seguro, uso
 from ..seed import historico
 
 rotas = APIRouter(prefix="/api/v1", tags=["financas"])
@@ -18,6 +18,11 @@ rotas = APIRouter(prefix="/api/v1", tags=["financas"])
 @rotas.get("/financas/resumo")
 def financas_resumo(dias: int = 30, pessoa: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
     return resumo.resumo(s, pessoa, min(max(dias, 1), 365))
+
+
+@rotas.get("/financas/uso")
+def financas_uso(dias: int = 30, pessoa: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
+    return uso.resumo(s, pessoa, min(max(dias, 1), 365))
 
 
 @rotas.post("/financas/exportar-planilha")

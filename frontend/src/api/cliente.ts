@@ -281,6 +281,18 @@ export type FinancasAgente = {
   orcamento_mensal_brl: number; gasto_mes_brl: number; uso_orcamento: number | null;
 };
 
+export type UsoArea = {
+  area: string; nome: string; elegiveis: number; ativos: number; adocao: number | null;
+  semanas: { fim: string; ativos: number; adocao: number | null }[];
+  execucoes: number; custo_brl: number; cota_brl: number; gasto_mes_brl: number;
+};
+export type ResumoUso = {
+  dias: number; escopo: "empresa" | "area" | "proprio"; tem_demo: boolean; meta: number; equilibrio: number;
+  areas: UsoArea[]; criadores: string[];
+  pessoas: { id: string; nome: string; area: string; execucoes: number; custo_brl: number }[];
+  top: { id: string; tipo: "agente" | "processo"; nome: string; area: string; execucoes: number; custo_brl: number }[];
+};
+
 export type ResumoFinancas = {
   dias: number; tem_demo: boolean; execucoes: number; custo_brl: number; custo_sem_roteador_brl: number;
   economia_roteador_pct: number | null; ganho_brl: number; roi_variavel: number | null;

@@ -69,7 +69,7 @@ no plano dos slides.
 | S03 | Linha de base declarada × medida | S01 | done |
 | S04 | Recibo de decisão da execução | — | done |
 | S05 | Qualidade dos retornos: avaliação, amostra e nota | — | done |
-| S06 | Uso e adoção por pessoa e por área | — | todo |
+| S06 | Uso e adoção por pessoa e por área | — | done |
 | S07 | Escada de integração para sistemas fora do catálogo | — | todo |
 | S08 | Onboarding guiado na interface | S05 | todo |
 | S09 | Gerador do piloto simulado com atrito | S03, S04, S05, S06, S07 | todo |
@@ -186,12 +186,12 @@ por **versão** e entra na nota de Saúde (`observability/alertas.py: score`). N
 
 **Bloqueado por:** nenhum.
 
-**Status:** todo
+**Status:** done
 
-- [ ] Número de elegíveis por área vem do cadastro (`api/cadastros.py`/seed), não digitado na tela.
-- [ ] Adoção semanal com a linha da meta (25%) e do equilíbrio (15%), cores conforme S10.
-- [ ] Visibilidade respeita `runtime/visibilidade.py` (pessoa comum vê só o próprio uso; CoE vê tudo).
-- [ ] Teste da agregação semanal com histórico sintético.
+- [x] Número de elegíveis por área vem do cadastro (`api/cadastros.py`/seed), não digitado na tela.
+- [x] Adoção semanal com a linha da meta (25%) e do equilíbrio (15%), cores conforme S10.
+- [x] Visibilidade respeita `runtime/visibilidade.py` (pessoa comum vê só o próprio uso; CoE vê tudo).
+- [x] Teste da agregação semanal com histórico sintético.
 
 # S07: Escada de integração para sistemas fora do catálogo
 

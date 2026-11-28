@@ -1,8 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { api, type Comparativo, type Persona, type ResumoFinancas } from "../api/cliente";
 import SeloSimulado from "../components/SeloSimulado";
+import Uso from "../components/Uso";
 import { BarrasEmpilhadas } from "../components/Graficos";
 import { num, pct, reais, reaisCurto } from "../components/formato";
 import { correcao } from "../components/FluxoAntesDepois";
@@ -77,6 +78,8 @@ function Orcamento({ uso, gasto, limite, editavel, aoMudar }: {
 export default function Financas({ pessoa }: { pessoa: Persona }) {
   const qc = useQueryClient();
   const [dias, setDias] = useState(30);
+  const [busca, setBusca] = useSearchParams();
+  const aba = busca.get("aba") === "uso" ? "uso" : "custos";
   const [exportado, setExportado] = useState<string | null>(null);
   const q = useQuery({ queryKey: ["financas", dias], queryFn: () => api<ResumoFinancas>("/financas/resumo?dias=" + dias) });
   const gestor = pessoa.papeis.includes("gestor_ia");
@@ -129,7 +132,16 @@ export default function Financas({ pessoa }: { pessoa: Persona }) {
         <button className="botao-claro" onClick={() => gerar.mutate()}>Gerar histórico de demonstração</button>
       )}
 
-      {r && (
+      <div className="flex gap-2" role="tablist" aria-label="Seções de Finanças">
+        {([["custos", "Custos e retorno"], ["uso", "Uso"]] as const).map(([chave, rotulo]) => (
+          <button key={chave} type="button" role="tab" aria-selected={aba === chave} onClick={() => setBusca(chave === "uso" ? { aba: chave } : {}, { replace: true })}
+            className={aba === chave ? "botao-pedra" : "botao-claro"}>{rotulo}</button>
+        ))}
+      </div>
+
+      {aba === "uso" && <Uso dias={dias} />}
+
+      {r && aba === "custos" && (
         <>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <Tile rotulo="Execuções" valor={num(r.execucoes)} nota={`últimos ${r.dias} dias`} />
