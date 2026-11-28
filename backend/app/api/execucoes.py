@@ -18,7 +18,7 @@ from ..rotinas import marcar as marcar_rotina
 from ..observability import avaliar_seguro
 from ..runtime import modelos as m
 from ..runtime import visibilidade
-from ..runtime import motor
+from ..runtime import motor, recibo
 
 rotas = APIRouter(prefix="/api/v1", tags=["execucoes"])
 
@@ -78,6 +78,16 @@ def detalhe(execucao_id: str, pessoa: Persona = Depends(usuario_atual), s: Sessi
         raise HTTPException(status_code=404, detail="Execução não encontrada.")
     _pode_ver(s, pessoa, exe)
     return marcar_rotina(s, [_publico(exe)])[0]
+
+
+@rotas.get("/execucoes/{execucao_id}/recibo")
+def ver_recibo(execucao_id: str, pessoa: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
+    """Em que a execução se baseou, só com marcadores. Quem vê é quem vê a execução."""
+    exe = s.get(m.Execucao, execucao_id)
+    if exe is None:
+        raise HTTPException(status_code=404, detail="Execução não encontrada.")
+    _pode_ver(s, pessoa, exe)
+    return recibo.montar(s, exe)
 
 
 class PedidoDecisao(BaseModel):

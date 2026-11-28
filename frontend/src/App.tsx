@@ -180,7 +180,7 @@ function AppInterno() {
   return (
     <ProvedorRoteiro trocar={trocar}>
       <div className="flex min-h-full">
-        <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col gap-6 bg-tinta px-4 py-6 text-white">
+        <aside className="print:hidden sticky top-0 flex h-screen w-60 shrink-0 flex-col gap-6 bg-tinta px-4 py-6 text-white">
           <div className="relative">
             <Marca claro />
             <Poleiro className="absolute -right-1 -top-1" />
@@ -193,7 +193,7 @@ function AppInterno() {
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-20 flex items-center justify-end gap-4 border-b border-linha bg-folha/90 px-8 py-3 backdrop-blur">
+          <header className="print:hidden sticky top-0 z-20 flex items-center justify-end gap-4 border-b border-linha bg-folha/90 px-8 py-3 backdrop-blur">
             {saude.data && (
               <span title={saude.data.modo === "real" ? "Chamando os modelos de verdade" : "Sem chave da API: respostas de exemplo, custos estimados"}
                 className={"selo " + (saude.data.modo === "real" ? "bg-pedra-fundo text-pedra-forte" : "bg-alerta-fundo text-alerta")}>

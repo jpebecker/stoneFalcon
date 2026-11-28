@@ -154,3 +154,6 @@ h1, h2, h3 { @apply font-titulo font-semibold tracking-tight; }
 @media (prefers-reduced-motion: reduce) { .falcao-balao { animation: none; } }
 
 .falcao-destaque { background-color: rgb(var(--pedra-fundo)) !important; color: rgb(var(--pedra-forte)) !important; box-shadow: 0 0 0 3px rgb(var(--pedra) / .35); transition: background-color .2s ease; }
+
+/* Impressão (recibo de decisão): sem balões nem barras flutuantes. */
+@media print { .fixed { display: none !important; } }

@@ -67,7 +67,7 @@ no plano dos slides.
 | S01 | AS IS estruturado por passo (modelo de dados) | — | done |
 | S02 | Fluxograma AS IS × TO BE na interface | S01 | done |
 | S03 | Linha de base declarada × medida | S01 | done |
-| S04 | Recibo de decisão da execução | — | todo |
+| S04 | Recibo de decisão da execução | — | done |
 | S05 | Qualidade dos retornos: avaliação, amostra e nota | — | todo |
 | S06 | Uso e adoção por pessoa e por área | — | todo |
 | S07 | Escada de integração para sistemas fora do catálogo | — | todo |
@@ -151,13 +151,13 @@ entra no evento de conclusão da trilha, então alterar o recibo quebra a cadeia
 
 **Bloqueado por:** nenhum.
 
-**Status:** todo
+**Status:** done
 
-- [ ] Recibo derivado (sem duplicar dados no banco), exceto o hash gravado na trilha.
-- [ ] Nenhum dado pessoal no recibo: só marcadores (teste com CPF/cartão na entrada).
-- [ ] `trilha.verificar` acusa recibo adulterado (teste).
-- [ ] Execução de processo com condição e aprovação mostra a regra avaliada e quem aprovou.
-- [ ] Exportar o recibo (JSON e versão imprimível) para auditoria externa.
+- [x] Recibo derivado (sem duplicar dados no banco), exceto o hash gravado na trilha.
+- [x] Nenhum dado pessoal no recibo: só marcadores (teste com CPF/cartão na entrada).
+- [x] `trilha.verificar` acusa recibo adulterado (teste).
+- [x] Execução de processo com condição e aprovação mostra a regra avaliada e quem aprovou.
+- [x] Exportar o recibo (JSON e versão imprimível) para auditoria externa.
 
 # S05: Qualidade dos retornos: avaliação, amostra e nota
 

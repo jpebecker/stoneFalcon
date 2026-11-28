@@ -202,7 +202,8 @@ def _registro(passo: Passo, status: str, **campos) -> dict:
 
 def _resumo_ferramenta(res: executor.Resultado) -> dict:
     return {"conector": res.conector_id, "ok": res.ok, "erro": res.erro, "tipo_erro": res.tipo_erro,
-            "latencia_ms": res.latencia_ms, "mascarados": res.mascarados, "suspeitas": res.suspeitas}
+            "latencia_ms": res.latencia_ms, "mascarados": res.mascarados, "suspeitas": res.suspeitas,
+            "permissao": res.permissao}
 
 
 def _passo_ferramenta(s: Session, amb: _Ambiente, passo: Passo) -> dict:
@@ -464,8 +465,14 @@ def _fechar(s: Session, amb: _Ambiente, inicio: float) -> m.Execucao:
         s.add(exe)
         s.commit()
         s.refresh(exe)
+    selo = {}
+    if exe.status != m.AGUARDANDO:   # só a conclusão leva o hash do recibo: uma execução pausada ainda vai mudar
+        from . import recibo
+        s.refresh(exe)   # o hash sai do registro como ele ficou no banco
+        selo = {"recibo_hash": recibo.calcular(exe, [e for e in recibo.eventos_da(s, exe.id) if e.tipo in recibo.APROVACOES])}
+        s.refresh(exe)
     trilha.registrar(s, _EVENTO[exe.status], amb.pessoa.id, agente_id=amb.dono.id or None, dono_tipo=amb.dono.tipo, dados={
-        "execucao": exe.id, "versao": exe.versao, "motivo": exe.motivo, "custo_usd": exe.custo_usd,
+        **selo, "execucao": exe.id, "versao": exe.versao, "motivo": exe.motivo, "custo_usd": exe.custo_usd,
         "chamadas_modelo": exe.chamadas_modelo, "pendencia": exe.pendencia,
         "passos": {pid: r["status"] for pid, r in exe.passos.items()},
     })

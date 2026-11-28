@@ -111,6 +111,21 @@ export type Pendencia = { passo: string; tipo: "ferramenta" | "aprovacao"; conec
 /** O `agente_id`/`dono_id` das execuções de teste do Estúdio (o "Testar" de um rascunho). */
 export const SANDBOX = "sandbox";
 
+export type PassoRecibo = {
+  numero: number; id: string; titulo: string; tipo: string; status: string; motivo: string | null;
+  agente: { id: string; nome: string; versao: number } | null; modelo: string | null; motivos_modelo: string[];
+  ferramentas: { conector: string; ok: boolean; erro: string | null; marcadores: number; suspeitas: number;
+    permissao: { pessoa: string; area: string; nivel: string; classificacao: string } | null }[];
+  condicao: { fonte: string; operador: string; esperado: string; visto: unknown; resultado: string } | null;
+  aprovacoes: { quem: string; quando: string; decisao: string }[]; marcadores: number; dados_removidos: number; saida: unknown;
+};
+export type Recibo = {
+  execucao: string; inicio: string; fim: string | null; status: string; motivo: string | null; simulado: boolean; disparada_por: string;
+  dono: { tipo: string; id: string | null; nome: string; versao: number | null }; hash_blueprint: string;
+  entrada: Record<string, unknown>; marcadores_na_entrada: number; passos: PassoRecibo[]; resultado: string | null;
+  hash: string; hash_na_trilha: string | null; integro: boolean | null;
+};
+
 export type Execucao = {
   id: string; agente_id: string | null; dono_tipo?: "agente" | "processo"; dono_id?: string | null; versao?: number | null; agente_nome: string; area: string; persona: string; status: string;
   motivo: string | null; entrada: Record<string, unknown>; blueprint: Blueprint; passos: Record<string, RegistroPasso>;
