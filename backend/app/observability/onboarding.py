@@ -37,7 +37,8 @@ PASSOS = (
 def _eventos(s: Session, tipos: tuple[str, ...]) -> list[trilha.EventoAuditoria]:
     q = (select(trilha.EventoAuditoria).where(trilha.EventoAuditoria.seq > selo.base(s))
          .where(trilha.EventoAuditoria.tipo.in_(tipos)).order_by(trilha.EventoAuditoria.seq))
-    return list(s.exec(q))
+    sim = selo.piloto(s)   # o que o gerador do piloto fez em nome das personas não é ação delas
+    return [e for e in s.exec(q) if not (sim and sim["de"] < e.seq <= sim["ate"])]
 
 
 def publicacoes(s: Session) -> dict[str, trilha.EventoAuditoria]:

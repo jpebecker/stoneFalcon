@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { api, type ResumoUso, type UsoArea } from "../api/cliente";
 import { Origem } from "./FluxoAntesDepois";
+import { usePiloto } from "./Piloto";
 import { num, pct, reais } from "./formato";
 
 /** Cor e texto pela distância da meta: vermelho só abaixo do equilíbrio, que é o que pede ação. */
@@ -43,9 +44,10 @@ function Adocao({ a, meta, equilibrio }: { a: UsoArea; meta: number; equilibrio:
 export default function Uso({ dias }: { dias: number }) {
   const q = useQuery({ queryKey: ["uso", dias], queryFn: () => api<ResumoUso>("/financas/uso?dias=" + dias) });
   const u = q.data;
+  const piloto = usePiloto();
   if (q.isError) return <p className="text-sm text-erro" role="alert">{(q.error as Error).message}</p>;
-  if (!u) return null;
-  const origem = u.tem_demo ? "simulado · histórico de demonstração" : "medido";
+  if (!u) return <p className="text-sm text-tinta-3" role="status">Somando o uso…</p>;
+  const origem = piloto ? "simulado · piloto" : u.tem_demo ? "simulado · histórico de demonstração" : "medido";
   return (
     <div className="space-y-6">
       {u.areas.length > 0 && (

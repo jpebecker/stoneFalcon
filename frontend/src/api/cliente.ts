@@ -290,6 +290,8 @@ export type PrimeirosPassos = {
   feitos: number; total: number; guia: string | null;
 };
 
+export type Piloto = { quando: string; recibos: { v1: string; v2: string }; plugin: string; execucoes: number };
+
 export type UsoArea = {
   area: string; nome: string; elegiveis: number; ativos: number; adocao: number | null;
   semanas: { fim: string; ativos: number; adocao: number | null }[];
@@ -347,7 +349,7 @@ export type PassoRoteiro = {
 
 export type PassoAsIs = { id: string; titulo: string; quem: string; sistema: string; minutos: number; origem: "declarado" | "medido" | "hipotese";
   /** só nas respostas com linha de base: a amostra cronometrada do passo, quando houver */
-  minutos_medido?: number | null; amostras?: number };
+  minutos_medido?: number | null; origem_medida?: string | null; amostras?: number };
 export type AsIs = { minutos: number; hipotese: boolean; dor: string; passos: PassoAsIs[]; erros: string[] };
 export type ToBe = { conferencia_min: number; passos: string[]; nota: string };
 

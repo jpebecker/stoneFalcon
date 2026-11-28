@@ -1,3 +1,4 @@
+import { SeloPiloto } from "./components/Piloto";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Navigate, Route, Routes, useNavigate } from "react-router-dom";
@@ -212,6 +213,7 @@ function AppInterno() {
             {pessoa && <MenuPessoa pessoa={pessoa} aoTrocar={entrarNoInicio} aoSair={() => trocar(null)} />}
           </header>
           <main className={"mx-auto w-full max-w-[1400px] flex-1 px-8 py-8 " + (roteiroAtivo ? "pb-32" : "")}>
+            {pessoa && <SeloPiloto pessoa={pessoa} />}
             {pessoa && (
               <Routes>
                 <Route path="/" element={<Inicio pessoa={pessoa} />} />

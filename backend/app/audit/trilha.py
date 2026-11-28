@@ -50,6 +50,11 @@ def calcular_hash(e: EventoAuditoria) -> str:
     return hashlib.sha256(bruto.encode("utf-8")).hexdigest()
 
 
+def ultimo_seq(s: Session) -> int:
+    e = s.exec(select(EventoAuditoria).order_by(EventoAuditoria.seq.desc()).limit(1)).first()
+    return e.seq if e else 0
+
+
 def registrar(s: Session, tipo: str, ator: str, agente_id: str | None = None,
               dados: dict[str, Any] | None = None, quando: str | None = None, dono_tipo: str = "agente") -> EventoAuditoria:
     """Grava um evento no fim da cadeia. Os dados já devem chegar mascarados."""

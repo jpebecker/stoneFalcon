@@ -72,7 +72,7 @@ no plano dos slides.
 | S06 | Uso e adoção por pessoa e por área | — | done |
 | S07 | Escada de integração para sistemas fora do catálogo | — | done |
 | S08 | Onboarding guiado na interface | S05 | done |
-| S09 | Gerador do piloto simulado com atrito | S03, S04, S05, S06, S07 | todo |
+| S09 | Gerador do piloto simulado com atrito | S03, S04, S05, S06, S07 | done |
 | S10 | Tela de decisão do mês 9 (C-Level, storytelling com dados) | S02, S09 | todo |
 | S11 | Roteiros, pitch e versão 8.4.0 | S08, S10 | todo |
 | **Documentação** | | | |
@@ -249,12 +249,12 @@ Ativado por um botão do CoE ("Simular os 3 meses do piloto") e desfeito por "Re
 
 **Bloqueado por:** S03, S04, S05, S06, S07
 
-**Status:** todo
+**Status:** done
 
-- [ ] Mesma semente → mesmos números (teste de determinismo).
-- [ ] Cada atrito tem teste que confere o estado final (alerta fechado, v2 publicada, degrau 3, adoção por área).
-- [ ] Nenhum número sem origem; selo visível nas telas afetadas.
-- [ ] Reinício volta ao estado da 8.3.1 (teste de reinício existente continua verde).
+- [x] Mesma semente → mesmos números (teste de determinismo).
+- [x] Cada atrito tem teste que confere o estado final (alerta fechado, v2 publicada, degrau 3, adoção por área).
+- [x] Nenhum número sem origem; selo visível nas telas afetadas.
+- [x] Reinício volta ao estado da 8.3.1 (teste de reinício existente continua verde).
 
 # S10: Tela de decisão do mês 9 (C-Level, storytelling com dados)
 

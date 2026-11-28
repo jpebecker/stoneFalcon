@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, type Comparativo, type Persona, type ResumoFinancas } from "../api/cliente";
 import SeloSimulado from "../components/SeloSimulado";
 import Uso from "../components/Uso";
+import { usePiloto } from "../components/Piloto";
 import Vazio from "../components/falcao/Vazio";
 import { BarrasEmpilhadas } from "../components/Graficos";
 import { num, pct, reais, reaisCurto } from "../components/formato";
@@ -84,6 +85,7 @@ export default function Financas({ pessoa }: { pessoa: Persona }) {
   const [exportado, setExportado] = useState<string | null>(null);
   const q = useQuery({ queryKey: ["financas", dias], queryFn: () => api<ResumoFinancas>("/financas/resumo?dias=" + dias) });
   const gestor = pessoa.papeis.includes("gestor_ia");
+  const piloto = usePiloto();
   const orcamento = useMutation({
     mutationFn: ({ id, valor, tipo }: { id: string; valor: number; tipo: string }) => api(`/${tipo === "processo" ? "processos" : "agentes"}/${id}/orcamento`, { valor_brl: valor }, "PUT"),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["financas"] }),
@@ -125,7 +127,7 @@ export default function Financas({ pessoa }: { pessoa: Persona }) {
 
       {r?.tem_demo && (
         <p className="rounded-caixa border border-alerta/40 bg-alerta-fundo/60 px-4 py-2 text-sm">
-          Inclui <b>histórico de demonstração</b> (cenário gerado, não é medição). {gestor && (
+          Inclui <b>histórico de demonstração</b> (cenário gerado, não é medição). {gestor && !piloto && (
             <button className="font-semibold underline" onClick={() => gerar.mutate()}>Gerar de novo</button>)}
         </p>
       )}

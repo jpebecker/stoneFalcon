@@ -6,7 +6,8 @@ import { BLOCOS, num } from "./formato";
 const NOME_ORIGEM: Record<PassoAsIs["origem"], string> = { declarado: "declarado", medido: "medido", hipotese: "hipótese" };
 
 export function Origem({ texto }: { texto: string }) {
-  const cor = texto.startsWith("medido") ? "bg-pedra-fundo text-pedra-forte"
+  const cor = texto.startsWith("simulado") ? "bg-alerta-fundo text-alerta"
+    : texto.startsWith("medido") ? "bg-pedra-fundo text-pedra-forte"
     : texto.startsWith("estimado") ? "bg-info-fundo text-info"
     : texto.startsWith("hipótese") ? "bg-alerta-fundo text-alerta" : "bg-papel text-tinta-2";
   return <span className={"selo whitespace-normal text-left font-medium " + cor}>{texto}</span>;
@@ -15,7 +16,7 @@ export function Origem({ texto }: { texto: string }) {
 /** A correção da linha de base, quando o medido difere do declarado. */
 export function correcao(declarado: number, vale: number, origem: string) {
   if (declarado === vale) return null;
-  const medido = origem === "medido" ? "medido" : "com medição parcial";
+  const medido = origem === "medido" || origem === "simulado" ? origem : "com medição parcial";
   return `declarado ${num(declarado)} min → ${medido} ${num(vale)} min: ROI recalculado para ${vale < declarado ? "baixo" : "cima"}`;
 }
 
@@ -53,7 +54,7 @@ export default function FluxoAntesDepois({ fluxo }: { fluxo: Fluxo }) {
             {passos.map((p) => {
               const para = ligacoes.filter((l) => l.pid === p.id).map((l) => blocos[l.j].titulo);
               const medido = p.minutos_medido ?? null;
-              const origem = medido === null ? NOME_ORIGEM[p.origem] : NOME_ORIGEM.medido;
+              const origem = medido === null ? NOME_ORIGEM[p.origem] : p.origem_medida ?? NOME_ORIGEM.medido;
               const tempo = medido === null ? `${num(p.minutos)} min`
                 : medido === p.minutos ? `${num(medido)} min` : `declarado ${num(p.minutos)} → ${num(medido)} min`;
               const amostra = medido === null ? "" : ` · amostra de ${p.amostras}`;

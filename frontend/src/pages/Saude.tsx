@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api, type AmostraQualidade, type SaudeAgente, type SaudeConector } from "../api/cliente";
 import PainelBalanceador from "../components/PainelBalanceador";
 import { Origem } from "../components/FluxoAntesDepois";
+import { usePiloto } from "../components/Piloto";
 import { COR_SAUDE, NOME_SAUDE, ms, pct, quando, reais } from "../components/formato";
 
 function Medidor({ nota, status }: { nota: number; status: string }) {
@@ -41,6 +42,7 @@ function Amostra() {
 }
 
 export default function Saude() {
+  const piloto = usePiloto();
   const ag = useQuery({ queryKey: ["saude-agentes"], queryFn: () => api<SaudeAgente[]>("/saude/agentes"), refetchInterval: 15000 });
   const con = useQuery({ queryKey: ["saude-conectores"], queryFn: () => api<SaudeConector[]>("/saude/conectores"), refetchInterval: 15000 });
   return (
@@ -78,7 +80,7 @@ export default function Saude() {
                 {s.qualidade.por_versao.length > 0 && (
                   <p className="mt-2 text-xs text-tinta-2">
                     {s.qualidade.frase ?? "versão publicada ainda sem avaliação"}{" "}
-                    <Origem texto="medido · revisão do dono pesa 2× (premissa)" />
+                    <Origem texto={(piloto ? "simulado" : "medido") + " · revisão do dono pesa 2× (premissa)"} />
                     {s.qualidade.por_versao.length > 1 && <span className="block text-tinta-3">por versão: {s.qualidade.por_versao.map((v) => `v${v.versao} ${v.nota}/100`).join(" → ")}</span>}
                   </p>
                 )}

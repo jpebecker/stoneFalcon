@@ -42,7 +42,8 @@ def semanas(execs: list[rm.Execucao], agendadas: set[str], area: str, elegiveis:
     saida = []
     for i in range(n - 1, -1, -1):
         fim, comeco = ate - timedelta(days=7 * i), ate - timedelta(days=7 * (i + 1))
-        ativos = {e.persona for e in execs if comeco.isoformat() < e.inicio <= fim.isoformat()
+        de, a = comeco.isoformat(), fim.isoformat()
+        ativos = {e.persona for e in execs if de < e.inicio <= a
                   and e.id not in agendadas and _area_da_pessoa(e) == area}
         saida.append({"fim": fim.date().isoformat(), "ativos": len(ativos),
                       "adocao": round(len(ativos) / elegiveis, 4) if elegiveis else None})
@@ -61,6 +62,12 @@ def _tem_cota(s: Session, d) -> bool:
         return True
     v = s.get(am.VersaoAgente, "%s-v%d" % (d.id, d.versao_publicada))
     return not eh_trabalhador(Blueprint.model_validate(v.blueprint))
+
+
+def _nome(pessoa: str) -> str:
+    if pessoa in PERSONAS:
+        return PERSONAS[pessoa].nome
+    return "Pessoa fictícia %s (piloto)" % pessoa.rsplit("-", 1)[-1] if pessoa.startswith("piloto-") else pessoa
 
 
 def _custo(execs) -> float:
@@ -100,7 +107,7 @@ def resumo(s: Session, p: Persona, dias: int = 30) -> dict:
     for e in usos:
         por_pessoa.setdefault(e.persona, []).append(e)
         por_dono.setdefault(e.dono_id or e.agente_id, []).append(e)
-    pessoas = [{"id": i, "nome": PERSONAS[i].nome if i in PERSONAS else i, "area": nome_da_area(_area_da_pessoa(es[0])),
+    pessoas = [{"id": i, "nome": _nome(i), "area": nome_da_area(_area_da_pessoa(es[0])),
                 "execucoes": len(es), "custo_brl": _custo(es)} for i, es in por_pessoa.items()]
     top = [{"id": i, "tipo": "processo" if isinstance(donos[i], pm.Processo) else "agente", "nome": donos[i].nome,
             "area": nome_da_area(donos[i].area), "execucoes": len(es), "custo_brl": _custo(es)} for i, es in por_dono.items()]
