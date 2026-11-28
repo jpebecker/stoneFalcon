@@ -68,7 +68,7 @@ no plano dos slides.
 | S02 | Fluxograma AS IS × TO BE na interface | S01 | done |
 | S03 | Linha de base declarada × medida | S01 | done |
 | S04 | Recibo de decisão da execução | — | done |
-| S05 | Qualidade dos retornos: avaliação, amostra e nota | — | todo |
+| S05 | Qualidade dos retornos: avaliação, amostra e nota | — | done |
 | S06 | Uso e adoção por pessoa e por área | — | todo |
 | S07 | Escada de integração para sistemas fora do catálogo | — | todo |
 | S08 | Onboarding guiado na interface | S05 | todo |
@@ -169,13 +169,13 @@ por **versão** e entra na nota de Saúde (`observability/alertas.py: score`). N
 
 **Bloqueado por:** nenhum.
 
-**Status:** todo
+**Status:** done
 
-- [ ] Modelo `Avaliacao` (execução, pessoa, nota, motivo, quando) e evento na trilha.
-- [ ] Só quem executou (ou o dono, na amostra) avalia; uma avaliação por pessoa por execução.
-- [ ] Nota por versão: mostrar que a v2 corrigiu a v1 (usado em S09).
-- [ ] Regra `qualidade_baixa` com teste de abrir e fechar; ação de tratamento "Abrir no Estúdio para corrigir" (padrão de `observability/tratamento.py`).
-- [ ] Saúde explica a nota em uma linha ("qualidade 62/100: 7 de 20 avaliações negativas, motivo mais comum: *errado*").
+- [x] Modelo `Avaliacao` (execução, pessoa, nota, motivo, quando) e evento na trilha.
+- [x] Só quem executou (ou o dono, na amostra) avalia; uma avaliação por pessoa por execução.
+- [x] Nota por versão: mostrar que a v2 corrigiu a v1 (usado em S09).
+- [x] Regra `qualidade_baixa` com teste de abrir e fechar; ação de tratamento "Abrir no Estúdio para corrigir" (padrão de `observability/tratamento.py`).
+- [x] Saúde explica a nota em uma linha ("qualidade 62/100: 7 de 20 avaliações negativas, motivo mais comum: *errado*").
 
 # S06: Uso e adoção por pessoa e por área
 

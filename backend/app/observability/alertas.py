@@ -11,6 +11,7 @@ Regras:
   conector_lento     — sistema integrado respondendo devagar
   orcamento          — gasto do mês passou de 80% (atenção) ou 100% (corte) do orçamento
   provedor_fora      — provedor de IA indisponível (queda simulada pelo CoE; o balanceador delega)
+  qualidade_baixa    — 30% ou mais de 👎 nas últimas avaliações (agente ou processo; veja observability/qualidade.py)
 
 v8.1: as mesmas regras valem para PROCESSOS publicados ou pausados (agente_falhando/agente_lento viram processo_falhando/
 processo_lento, e `orcamento` e `conector_*` ganham o processo como dono). O alerta de processo vai ao dono do processo, aos criadores das áreas com quem ele é compartilhado (v8.3) e, no caso de
@@ -41,7 +42,7 @@ from ..processos.compilar import compilar
 from ..runtime import modelos as rm
 from ..tools import executor
 from ..tools.catalogo import disponiveis
-from . import metricas
+from . import metricas, qualidade
 
 # ---------- limiares (premissas da plataforma, ajustáveis pelo CoE) ----------
 JANELA_EXECUCOES = 10          # últimas execuções avaliadas por agente
@@ -115,11 +116,14 @@ def _agentes_de_processo(processos: list[tuple[pm.Processo, Blueprint]]) -> set[
 
 
 def _condicoes_dono(s: Session, d, tipo: str) -> list[dict]:
-    """Falhando, lento e orçamento de um agente (que roda sozinho) ou de um processo (`tipo`)."""
+    """Qualidade, falhando, lento e orçamento de um agente (que roda sozinho) ou de um processo (`tipo`)."""
     from ..finance.resumo import gasto_no_mes
     execs = [e for e in metricas.execucoes(s, d.id, horas=24 * 30, tipo=tipo) if e.status != rm.AGUARDANDO]
     recentes = execs[-JANELA_EXECUCOES:]
     achados = []
+    baixa = qualidade.condicao(s, d)
+    if baixa:
+        achados.append(baixa)
     if len(recentes) >= MIN_EXECUCOES:
         ruins = [e for e in recentes if e.status in (rm.ESCALADA, rm.FALHOU)]
         taxa = len(ruins) / len(recentes)
@@ -300,9 +304,11 @@ def marcar_lido(s: Session, al: Alerta, p: Persona) -> Alerta:
     return al
 
 
-def score(taxa_sucesso: float | None, alertas_abertos: list[Alerta]) -> dict:
-    """0 a 100. Começa pela taxa de sucesso e perde pontos por alerta aberto."""
+def score(taxa_sucesso: float | None, alertas_abertos: list[Alerta], nota_qualidade: int | None = None) -> dict:
+    """0 a 100. Começa pela taxa de sucesso, desconta a qualidade que falta (premissa: peso 0,4) e perde pontos por alerta aberto."""
     nota = 100.0 if taxa_sucesso is None else 40 + 60 * taxa_sucesso
+    if nota_qualidade is not None:
+        nota -= (100 - nota_qualidade) * 0.4
     for al in alertas_abertos:
         nota -= 25 if al.severidade == CRITICO else 10
     nota = max(0, min(100, round(nota)))

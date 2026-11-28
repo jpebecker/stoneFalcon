@@ -15,7 +15,9 @@ from ..agents.blueprint import Blueprint
 from ..core.db import sessao
 from ..core.identidade import CRIADOR, Persona, exigir, usuario_atual
 from ..rotinas import marcar as marcar_rotina
-from ..observability import avaliar_seguro
+from ..agents import modelos as am
+from ..observability import avaliar_seguro, qualidade
+from ..processos import modelos as pm
 from ..runtime import modelos as m
 from ..runtime import visibilidade
 from ..runtime import motor, recibo
@@ -88,6 +90,56 @@ def ver_recibo(execucao_id: str, pessoa: Persona = Depends(usuario_atual), s: Se
         raise HTTPException(status_code=404, detail="Execução não encontrada.")
     _pode_ver(s, pessoa, exe)
     return recibo.montar(s, exe)
+
+
+def _avaliacao(s: Session, pessoa: Persona, exe: m.Execucao) -> dict:
+    minha = s.get(qualidade.Avaliacao, (exe.id, pessoa.id))
+    return {"minha": minha.model_dump() if minha else None, "motivos": list(qualidade.MOTIVOS),
+            "papel": None if minha else qualidade.papel(s, pessoa, exe)}
+
+
+def _execucao_visivel(s: Session, pessoa: Persona, execucao_id: str) -> m.Execucao:
+    exe = s.get(m.Execucao, execucao_id)
+    if exe is None:
+        raise HTTPException(status_code=404, detail="Execução não encontrada.")
+    _pode_ver(s, pessoa, exe)
+    return exe
+
+
+@rotas.get("/execucoes/{execucao_id}/avaliacao")
+def ver_avaliacao(execucao_id: str, pessoa: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
+    return _avaliacao(s, pessoa, _execucao_visivel(s, pessoa, execucao_id))
+
+
+class PedidoAvaliacao(BaseModel):
+    boa: bool
+    motivo: str | None = Field(default=None, max_length=20)
+
+
+@rotas.post("/execucoes/{execucao_id}/avaliacao")
+def avaliar_retorno(execucao_id: str, pedido: PedidoAvaliacao, pessoa: Persona = Depends(usuario_atual),
+                    s: Session = Depends(sessao)):
+    exe = _execucao_visivel(s, pessoa, execucao_id)
+    try:
+        qualidade.registrar(s, pessoa, exe, pedido.boa, pedido.motivo)
+    except qualidade.ErroAvaliacao as e:
+        raise HTTPException(status_code=e.status, detail=str(e))
+    avaliar_seguro(s)
+    s.refresh(exe)
+    return _avaliacao(s, pessoa, exe)
+
+
+@rotas.get("/qualidade/amostra")
+def minha_amostra(pessoa: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
+    """As execuções que o dono ainda tem para revisar nesta semana, por agente e processo dele."""
+    saida = []
+    for tipo, tabela in (("processo", pm.Processo), ("agente", am.Agente)):
+        for d in s.exec(select(tabela).where(tabela.dono == pessoa.id).where(tabela.estado != am.DEPRECIADO)):
+            itens = [{"id": e.id, "inicio": e.inicio, "persona": e.persona, "versao": e.versao}
+                     for e in qualidade.amostra(s, tipo, d) if visibilidade.pode_ver(s, pessoa, e)]
+            if itens:
+                saida.append({"tipo": tipo, "id": d.id, "nome": d.nome, "itens": itens})
+    return saida
 
 
 class PedidoDecisao(BaseModel):

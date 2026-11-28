@@ -259,7 +259,12 @@ export type MetricasAgente = {
   latencia_p50_ms: number; latencia_p95_ms: number; custo_brl: number; custo_medio_brl: number;
 };
 
+export type Qualidade = { versao: number; nota: number; avaliacoes: number; negativas: number; motivo_comum: string | null };
+export type MinhaAvaliacao = { minha: { boa: boolean; motivo: string | null } | null; motivos: string[]; papel: "autor" | "revisor" | null };
+export type AmostraQualidade = { tipo: "agente" | "processo"; id: string; nome: string; itens: { id: string; inicio: string; persona: string; versao: number | null }[] };
+
 export type SaudeAgente = {
+  qualidade: { atual: Qualidade | null; por_versao: Qualidade[]; frase: string | null };
   agente: { id: string; nome: string; area: string; dono: string; estado: string; risco: string; tipo?: "agente" | "processo" };
   metricas: MetricasAgente; score: { nota: number; status: "saudavel" | "atencao" | "critico" }; alertas: Alerta[];
 };

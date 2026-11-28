@@ -12,7 +12,7 @@ from sqlmodel import Session
 
 from ..agents.ciclo import ErroCiclo
 from ..audit import trilha
-from ..core.identidade import ENGENHARIA_PLATAFORMA, GESTOR_IA, PERSONAS, Persona
+from ..core.identidade import CRIADOR, ENGENHARIA_PLATAFORMA, GESTOR_IA, PERSONAS, Persona
 from ..core.relogio import agora
 from ..llm import balanceador, registro
 from .alertas import Alerta
@@ -109,6 +109,16 @@ def acao_para(s: Session, al: Alerta, pessoa: Persona) -> dict | None:
             return {"id": "pausar", "rotulo": "Pausar o %s" % tipo, "pede": "motivo",
                     "ajuda": "A pausa de emergência também barra ações já pendentes."}
         return None
+    if r == "qualidade_baixa" and _ref(al):
+        ref = _ref(al)
+        try:
+            a = _ciclo(al).obter(s, ref)
+        except ErroCiclo:
+            return None
+        if not (pessoa.id == a.dono or (pessoa.tem(CRIADOR) and pessoa.area == a.area)):
+            return None
+        return {"id": "corrigir", "rotulo": "Abrir no Estúdio para corrigir", "pede": None,
+                "rota": "/processos/%s/editar" % ref if al.processo_id else "/estudio?agente=" + ref}
     if r in ("processo_lento", "agente_lento") and _ref(al):
         tipo = _dono_tipo(al)
         return {"id": "abrir", "rotulo": "Abrir o %s" % tipo, "pede": None,

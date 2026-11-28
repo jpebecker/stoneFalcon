@@ -1,5 +1,6 @@
 import Icone from "./Icone";
 import SeloSimulado from "./SeloSimulado";
+import Avaliar from "./Avaliar";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { api, type Execucao, type Persona, type RegistroPasso } from "../api/cliente";
@@ -121,6 +122,7 @@ export default function LinhaDoTempo({ exe, pessoa, cotacao, aoMudar }: {
           <p className="whitespace-pre-wrap text-sm">{exe.resultado_tela ?? exe.resultado}</p>
         </div>
       )}
+      {exe.status !== "aguardando_aprovacao" && <Avaliar id={exe.id} />}
     </div>
   );
 }
