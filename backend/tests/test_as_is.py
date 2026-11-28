@@ -44,6 +44,20 @@ def test_processos_da_demo_mantem_os_minutos_e_marcam_o_que_substituem(chave, es
     assert any(b.substitui for b in pbp.blocos) == (chave not in ("incidente", "custo_ia"))
 
 
+@pytest.mark.parametrize("rid", ["marina", "rafael", "carla", "thiago"])
+def test_fluxograma_dos_quatro_processos(api, rid):
+    f = api.get("/api/v1/roteiros/%s/resultado" % rid, headers={"X-Usuario": rid}).json()["fluxo"]
+    assert 0 < len(f["passos"]) <= 8 and 0 < len(f["blocos"]) <= 8
+    assert all(len(x["titulo"].split()) <= 6 for x in f["passos"] + f["blocos"]), [x["titulo"] for x in f["passos"] + f["blocos"]]
+    assert any(b["substitui"] for b in f["blocos"])
+    assert f["delta_min"] == pytest.approx(f["as_is_min"] - f["to_be_min"], abs=0.01) and f["delta_min"] > 0
+    assert f["origem_as_is"] == "hipótese" and "conferência" in f["origem_to_be"]
+
+
+def test_sem_tempo_no_as_is_nao_ha_fluxograma(api):
+    assert api.get("/api/v1/roteiros/lucas/resultado", headers={"X-Usuario": "lucas"}).json()["fluxo"] is None
+
+
 def test_substitui_entra_no_diff():
     mudancas = comparar(_fluxo(roteiro_id="marina"), _fluxo(roteiro_id="marina", bloco={"substitui": ["redigir"]}))
     assert [(m["campo"], m["depois"]) for m in mudancas] == [("passos do AS IS substituídos", ["redigir"])]

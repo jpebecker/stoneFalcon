@@ -220,7 +220,7 @@ export type Processo = {
   alertas_agentes?: { id: string; nome: string; estado: string; motivo: string | null }[];
 };
 export type VersaoProcesso = Omit<VersaoAgente, "blueprint" | "agente_id"> & { processo_id: string; blueprint: ProcessoBlueprint };
-export type ProcessoDetalhe = Processo & { versoes: VersaoProcesso[]; pode_executar: boolean; pode_editar: boolean; historico: EventoAuditoria[] };
+export type ProcessoDetalhe = Processo & { fluxo: Fluxo | null; versoes: VersaoProcesso[]; pode_executar: boolean; pode_editar: boolean; historico: EventoAuditoria[] };
 export type AgenteDisponivel = {
   id: string; nome: string; objetivo: string; estado: string; area: string; publicado: boolean; trabalhador: boolean;
   ferramentas: string[]; modelo: string | null; motivo: string | null;
@@ -319,7 +319,14 @@ export type LinhaResultado = {
   origem_as_is: string; origem_to_be: string; melhor: "menor" | "maior";
 };
 
+/** Dados do fluxograma AS IS × TO BE (components/FluxoAntesDepois). */
+export type Fluxo = {
+  passos: PassoAsIs[]; blocos: { id: string; tipo: TipoBloco; titulo: string; substitui: string[] }[];
+  as_is_min: number; to_be_min: number; delta_min: number; delta_pct: number; origem_as_is: string; origem_to_be: string;
+};
+
 export type ResultadoRoteiro = {
+  fluxo: Fluxo | null;
   roteiro: string; titulo: string; processo: string; agente: { id: string; nome: string; estado: string; tipo?: "agente" | "processo" } | null;
   execucao: { id: string; status: string; custo_brl: number; duracao_min: number; simulado: boolean } | null;
   origem: "medido" | "estimado"; linhas: LinhaResultado[]; ganho_por_tarefa_brl: number; aviso: string | null;

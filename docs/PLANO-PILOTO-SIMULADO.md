@@ -65,7 +65,7 @@ no plano dos slides.
 |---|---|---|---|
 | **Sistema** | | | |
 | S01 | AS IS estruturado por passo (modelo de dados) | — | done |
-| S02 | Fluxograma AS IS × TO BE na interface | S01 | todo |
+| S02 | Fluxograma AS IS × TO BE na interface | S01 | done |
 | S03 | Linha de base declarada × medida | S01 | todo |
 | S04 | Recibo de decisão da execução | — | todo |
 | S05 | Qualidade dos retornos: avaliação, amostra e nota | — | todo |
@@ -115,13 +115,13 @@ depois") e é reutilizado em S10. Passos em português curto (≤ 6 palavras), n
 
 **Bloqueado por:** S01
 
-**Status:** todo
+**Status:** done
 
-- [ ] Componente único (ex.: `components/FluxoAntesDepois.tsx`), sem dependência nova; reaproveita os ícones dos blocos (`NomeIcone`, `PaletaBlocos`).
-- [ ] Passo AS IS sem bloco correspondente aparece como "continua humano"; bloco TO BE sem passo AS IS aparece como "novo controle" (ex.: mascaramento, aprovação).
-- [ ] Origem visível em cada número (selo *declarado*/*medido*/*hipótese*).
-- [ ] Legível em 1600×900 (tamanho dos prints) e no tema escuro; acessível por teclado e com texto alternativo.
-- [ ] Conferido no navegador para os quatro processos dos roteiros.
+- [x] Componente único (ex.: `components/FluxoAntesDepois.tsx`), sem dependência nova; reaproveita os ícones dos blocos (`NomeIcone`, `PaletaBlocos`).
+- [x] Passo AS IS sem bloco correspondente aparece como "continua humano"; bloco TO BE sem passo AS IS aparece como "novo controle" (ex.: mascaramento, aprovação).
+- [x] Origem visível em cada número (selo *declarado*/*medido*/*hipótese*).
+- [x] Legível em 1600×900 (tamanho dos prints) e no tema escuro; acessível por teclado e com texto alternativo.
+- [x] Conferido no navegador para os quatro processos dos roteiros.
 
 # S03: Linha de base declarada × medida
 

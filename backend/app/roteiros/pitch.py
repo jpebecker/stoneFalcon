@@ -27,7 +27,7 @@ PITCH = Roteiro(
     as_is=_as_is("Os pedidos de troca chegam numa planilha; alguém copia cada linha para cadastro, regra, estoque, chamado e aviso.",
                  ["Linha esquecida na planilha", "Troca fora da regra", "Modelo sem estoque descoberto tarde"],
                  [("planilha", "Abre a planilha de pedidos", "Analista de logística", "Planilha", 1),
-                  ("copiar", "Copia o lojista e o modelo da linha", "Analista de logística", "Planilha", 2),
+                  ("copiar", "Copia lojista e modelo da linha", "Analista de logística", "Planilha", 2),
                   ("conferir", "Confere cadastro, regra e estoque", "Analista de logística", "Backoffice, wiki e estoque", 4),
                   ("chamado", "Abre o chamado na logística", "Analista de logística", "Central de chamados", 3),
                   ("avisar", "Avisa o lojista e o canal", "Analista de logística", "E-mail e Slack", 2),

@@ -75,10 +75,12 @@ def numeros(s: Session, r: Roteiro, agente_id: str | None = None) -> dict:
     """Tempo (min) e custo (R$) por tarefa do processo, com a origem de cada número."""
     pr = Premissas()
     agente = _agente(s, r, agente_id)
-    bp = None
+    bp = blocos = None
     if isinstance(agente, pm.Processo):
         v = s.get(pm.VersaoProcesso, "%s-v%d" % (agente.id, agente.versao_publicada or agente.ultima_versao))
-        bp = compilar(s, ProcessoBlueprint.model_validate(v.blueprint), None, "ultima")
+        pbp = ProcessoBlueprint.model_validate(v.blueprint)
+        blocos = pbp.blocos
+        bp = compilar(s, pbp, None, "ultima")
     elif agente:
         v = ciclo.versao(s, agente.id, agente.versao_publicada or agente.ultima_versao)
         bp = Blueprint.model_validate(v.blueprint)
@@ -100,7 +102,28 @@ def numeros(s: Session, r: Roteiro, agente_id: str | None = None) -> dict:
     return {"agente": agente, "execucao": exe, "origem": origem, "as_is_min": as_is_min, "agente_min": agente_min,
             "conferencia_min": conferencia, "to_be_min": agente_min + conferencia, "custo_tokens_brl": custo_tokens,
             "custo_hora": pr.custo_hora, "aproveitamento": pr.aproveitamento, "taxa_erro_manual": pr.taxa_erro_manual,
-            "bp": bp, "execucoes": len(todas), "escaladas": escaladas}
+            "bp": bp, "blocos": blocos, "execucoes": len(todas), "escaladas": escaladas}
+
+
+def _origem_tempo(n: dict) -> str:
+    return "%s (agente) + hipótese (conferência humana)" % n["origem"]
+
+
+def fluxo(r: Roteiro, n: dict) -> dict | None:
+    """Dados do fluxograma AS IS × TO BE: passos de hoje, blocos do processo e o delta de tempo, com a origem de cada número.
+    Sem processo montado, valem os blocos do catálogo da demo. None quando não há o que comparar (sem tempo ou sem blocos)."""
+    blocos = n["blocos"]
+    if blocos is None:
+        chave = next((c for c, rid in catalogo.ROTEIRO.items() if rid == r.id), None)
+        if chave:
+            blocos = ProcessoBlueprint.model_validate(catalogo.processo(chave, chave, slack=chave == "troca")).blocos
+    if not r.as_is["minutos"] or blocos is None:
+        return None
+    delta = n["as_is_min"] - n["to_be_min"]
+    return {"passos": r.as_is["passos"],
+            "blocos": [{"id": b.id, "tipo": b.tipo, "titulo": b.titulo, "substitui": b.substitui} for b in blocos],
+            "as_is_min": round(n["as_is_min"], 2), "to_be_min": round(n["to_be_min"], 2), "delta_min": round(delta, 2),
+            "delta_pct": round(delta / n["as_is_min"], 4), "origem_as_is": "hipótese", "origem_to_be": _origem_tempo(n)}
 
 
 def _indicadores_governanca(s: Session, r: Roteiro) -> list[dict]:
@@ -157,7 +180,7 @@ def _rotina(s: Session, agente: "am.Agente | pm.Processo | None", ganho_por_tare
 def resultado(s: Session, r: Roteiro, agente_id: str | None = None) -> dict:
     if r.id not in COM_TAREFA:
         return {"roteiro": r.id, "titulo": r.titulo, "processo": r.processo, "agente": None, "execucao": None,
-                "origem": "medido", "linhas": [], "ganho_por_tarefa_brl": 0.0, "aviso": None,
+                "origem": "medido", "linhas": [], "ganho_por_tarefa_brl": 0.0, "aviso": None, "fluxo": None,
                 "indicadores": _indicadores_governanca(s, r)}
     n = numeros(s, r, agente_id)
     exe = n["execucao"]
@@ -165,8 +188,7 @@ def resultado(s: Session, r: Roteiro, agente_id: str | None = None) -> dict:
     as_is_custo = n["as_is_min"] / 60 * custo_hora
     to_be_custo = n["custo_tokens_brl"] + n["conferencia_min"] / 60 * custo_hora
     ganho = max(n["as_is_min"] - n["to_be_min"], 0) / 60 * custo_hora * n["aproveitamento"]
-    origem_tempo = ("medido (agente) + hipótese (conferência humana)" if n["origem"] == "medido"
-                    else "estimado (agente) + hipótese (conferência humana)")
+    origem_tempo = _origem_tempo(n)
     linhas = []
     if r.as_is["minutos"]:
         linhas = [
@@ -194,6 +216,7 @@ def resultado(s: Session, r: Roteiro, agente_id: str | None = None) -> dict:
                       "duracao_min": round(n["agente_min"], 3), "simulado": exe.simulado} if exe else None),
         "origem": n["origem"], "linhas": linhas, "ganho_por_tarefa_brl": round(ganho, 2), "indicadores": [],
         "rotina": _rotina(s, n["agente"], ganho),
+        "fluxo": fluxo(r, n),
         "aviso": ("Números medidos no modo simulado: o tempo é o caminho crítico das latências típicas e os tokens são estimados."
                   if (exe is not None and exe.simulado) else None),
     }

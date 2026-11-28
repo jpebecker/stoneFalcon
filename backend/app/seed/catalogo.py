@@ -158,7 +158,7 @@ def processo(chave: str, agente: str, slack: bool = False, por_nome: bool = Fals
                     _b("chamado", "plugin", "Abrir chamado na fila de risco", ["risco_alto"], ferramenta="abrir_chamado",
                        ramo={"condicao": "risco_alto", "valor": "sim"},
                        entrada={"fila": "risco", "titulo": "Triagem de chargebacks: {{passos.cadastro.saida.nome}}", "descricao": "{{passos.analise.saida}}"}, substitui=["chamado"]),
-                    _b("retencao", "plugin", "Reter os repasses (pede a sua confirmação)", ["chamado"], ferramenta="bloquear_repasse",
+                    _b("retencao", "plugin", "Reter repasses (pede sua confirmação)", ["chamado"], ferramenta="bloquear_repasse",
                        entrada={"lojista_id": "{{entrada.lojista_id}}", "motivo": "{{passos.analise.saida}}"}, substitui=["bloqueio"]),
                     _b("sem_risco", "saida", "Sem risco alto: seguir o acompanhamento", ["risco_alto"], ramo={"condicao": "risco_alto", "valor": "nao"},
                        texto="Sem sinais de risco alto neste lojista: nenhuma retenção de repasse. Segue o acompanhamento de rotina.")]}
@@ -207,7 +207,7 @@ def processo(chave: str, agente: str, slack: bool = False, por_nome: bool = Fals
                        entrada={"canal": "slack", "destino": "#coe-ia", "mensagem": "Custo de IA acima do orçamento: {{passos.analise.saida}}"}),
                     _b("dentro", "saida", "Dentro do orçamento: nada a fazer", ["acima"], ramo={"condicao": "acima", "valor": "nao"},
                        texto="O custo de IA está dentro do orçamento do mês: nenhum aviso. Segue a revisão do próximo mês.")]}
-    aviso = (_b("canal", "plugin", "Avisar o canal da logística no Slack", ["chamado"], ferramenta="slack_enviar_mensagem",
+    aviso = (_b("canal", "plugin", "Avisar canal da logística no Slack", ["chamado"], ferramenta="slack_enviar_mensagem",
                 entrada={"canal": "#logistica", "mensagem": "Troca de {{entrada.modelo}}: {{passos.analise.saida}}"}, substitui=["avisar_canal"]) if slack else
              _b("canal", "saida", "Avisar o canal da logística", ["chamado"], ferramenta="enviar_notificacao",
                 entrada={"canal": "slack", "destino": "#logistica", "mensagem": "Troca de {{entrada.modelo}}: {{passos.analise.saida}}"}, substitui=["avisar_canal"]))

@@ -24,6 +24,7 @@ from ..processos.diff import comparar
 from ..processos.uso import agentes_com_problema
 from ..processos.validacao import problemas_por_bloco
 from ..processos.tipo import ciclo
+from ..roteiros import medicao
 from ..roteiros.catalogo import ROTEIROS
 from ..rotinas import marcar as marcar_rotina
 from ..runtime import motor
@@ -186,6 +187,17 @@ def testar(pedido: PedidoTeste, pessoa: Persona = Depends(usuario_atual), s: Ses
     return execucao_publica(exe, mapa)
 
 
+def _fluxo(s: Session, p: pm.Processo) -> dict | None:
+    """O fluxograma AS IS × TO BE do processo, se ele realiza um AS IS com tempo."""
+    r = ROTEIROS.get(p.roteiro_id or "")
+    if not (r and r.as_is["minutos"]):
+        return None
+    try:
+        return medicao.fluxo(r, medicao.numeros(s, r, p.id))
+    except ErroCiclo:   # um bloco que não compila mais não pode derrubar a página do processo
+        return None
+
+
 @rotas.get("/processos/{processo_id}")
 def detalhe(processo_id: str, pessoa: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
     try:
@@ -194,6 +206,7 @@ def detalhe(processo_id: str, pessoa: Persona = Depends(usuario_atual), s: Sessi
         _erro(e)
     _ver(pessoa, p)
     d = _resumo(p, s)
+    d["fluxo"] = _fluxo(s, p)
     d["versoes"] = [v.model_dump() for v in ciclo.versoes(s, p.id)]
     d["pode_executar"] = ciclo.pode_executar(pessoa, p)
     d["pode_editar"] = _pode_editar(pessoa, p)

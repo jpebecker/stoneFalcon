@@ -175,7 +175,7 @@ THIAGO = Roteiro(
                   ("estoque", "Verifica o estoque", "Analista de logística", "Estoque", 2),
                   ("chamado", "Abre o chamado na logística", "Analista de logística", "Central de chamados", 3),
                   ("avisar_lojista", "Avisa o lojista", "Analista de logística", "E-mail", 2),
-                  ("avisar_canal", "Avisa o canal da logística no Slack", "Analista de logística", "Slack", 1)]),
+                  ("avisar_canal", "Avisa o canal no Slack", "Analista de logística", "Slack", 1)]),
     to_be={"conferencia_min": 1.9,
            "passos": ["Cadastro, regra e estoque rodam juntos", "O agente resume o pedido", "Chamado aberto na logística",
                       "Aviso publicado no canal #logistica (plugin do Slack)"],
