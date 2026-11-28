@@ -70,7 +70,7 @@ no plano dos slides.
 | S04 | Recibo de decisão da execução | — | done |
 | S05 | Qualidade dos retornos: avaliação, amostra e nota | — | done |
 | S06 | Uso e adoção por pessoa e por área | — | done |
-| S07 | Escada de integração para sistemas fora do catálogo | — | todo |
+| S07 | Escada de integração para sistemas fora do catálogo | — | done |
 | S08 | Onboarding guiado na interface | S05 | todo |
 | S09 | Gerador do piloto simulado com atrito | S03, S04, S05, S06, S07 | todo |
 | S10 | Tela de decisão do mês 9 (C-Level, storytelling com dados) | S02, S09 | todo |
@@ -204,12 +204,12 @@ degrau sugerido.
 
 **Bloqueado por:** nenhum.
 
-**Status:** todo
+**Status:** done
 
-- [ ] Campo `degrau` nos plugins (default pelo tipo atual), selo no Catálogo e no Mapa de IA.
-- [ ] Fluxo "Pedir integração" reusa `pedido_pendente`/`validar_pedido` (`plugins/`), sem modelo novo se der.
-- [ ] Degraus 3 e 4 mostram aviso de risco e pedem confirmação do dono para dado confidencial.
-- [ ] Teste: plugin de degrau 4 não pode ser usado por agente de risco alto sem aprovação humana no processo.
+- [x] Campo `degrau` nos plugins (default pelo tipo atual), selo no Catálogo e no Mapa de IA.
+- [x] Fluxo "Pedir integração" reusa `pedido_pendente`/`validar_pedido` (`plugins/`), sem modelo novo se der.
+- [x] Degraus 3 e 4 mostram aviso de risco e pedem confirmação do dono para dado confidencial.
+- [x] Teste: plugin de degrau 4 não pode ser usado por agente de risco alto sem aprovação humana no processo.
 
 # S08: Onboarding guiado na interface
 

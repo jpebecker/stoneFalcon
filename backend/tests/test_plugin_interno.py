@@ -18,7 +18,7 @@ def _pedir(api, perfil="thiago", classificacao="interna", marca="Acme Agenda"):
     corpo = {"ferramenta_mercado": marca, "descricao_publica": DESCRICAO, "finalidade": "Reservar salas e marcar reuniões entre áreas.",
              "areas": ["logistica"], "classificacao": classificacao, "aceita_aviso_publico": True}
     spec = api.post(f"{PI}/rascunho", json=corpo, headers=como(perfil)).json()["spec"]
-    r = api.post(PI, json={**corpo, "spec": spec}, headers=como(perfil))
+    r = api.post(PI, json={**corpo, "spec": spec, "confirma_risco": True}, headers=como(perfil))
     assert r.status_code == 200, r.text
     return r.json()
 

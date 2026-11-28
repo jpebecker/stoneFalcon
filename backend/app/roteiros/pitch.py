@@ -68,7 +68,7 @@ PITCH = Roteiro(
               "[v8: plugin real] Este plugin não é simulado: o Thiago envia um CSV ou Excel, escolhe a classificação e quem usa, e agentes e processos leem "
               "e escrevem nele. CPF e e-mail viram marcadores antes de qualquer modelo, e escrita em arquivo confidencial espera uma pessoa."),
         Passo("criarplugin", "Pedir um plugin novo: “Crie o seu plugin”", "thiago", "/plugins/criar",
-              "O pedido já vem preenchido (descrição pública de uma ferramenta de agenda). Gere o rascunho, confira os números e envie.",
+              "O pedido já vem preenchido (descrição pública de uma ferramenta de agenda). Gere o rascunho, confira o degrau de integração e os números, marque que aceita o risco e envie.",
               "[v8: crie o seu plugin] Em vez de esperar a fila da Engenharia, o Thiago cola a descrição pública de uma ferramenta de mercado. A plataforma "
               "rascunha um plugin interno, genérico e sem marca, e calcula comprar contra construir.",
               {"plugin": PEDIDO_PLUGIN}),

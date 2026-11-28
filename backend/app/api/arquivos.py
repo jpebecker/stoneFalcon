@@ -42,6 +42,7 @@ class PedidoEnvio(BaseModel):
     nome: str = Field(max_length=200)
     conteudo_base64: str = Field(max_length=4_000_000)       # o limite de verdade (2 MB do arquivo) é conferido ao ler
     classificacao: str = "interna"
+    confirma_risco: bool = False
     areas: list[str] = Field(default_factory=list, max_length=20)
 
 
@@ -53,7 +54,7 @@ def enviar(pedido: PedidoEnvio, pessoa: Persona = Depends(usuario_atual), s: Ses
     if nivel is None:
         raise HTTPException(status_code=422, detail="Escolha uma classificação: pública, interna, confidencial ou restrita.")
     try:
-        a = arquivos.enviar_base64(s, pessoa, pedido.nome, pedido.conteudo_base64, nivel, pedido.areas)
+        a = arquivos.enviar_base64(s, pessoa, pedido.nome, pedido.conteudo_base64, nivel, pedido.areas, pedido.confirma_risco)
     except ErroArquivo as e:
         _erro(e)
     return arquivos.publico(a, pessoa, previa=True)

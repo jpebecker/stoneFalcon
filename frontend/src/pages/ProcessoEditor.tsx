@@ -1,3 +1,4 @@
+import { PedirIntegracao } from "../components/Degrau";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
@@ -193,6 +194,7 @@ export default function ProcessoEditor({ pessoa }: { pessoa: Persona }) {
             <p className="text-sm text-tinta-3">Blocos na mesma coluna rodam ao mesmo tempo. Clique num bloco para ajustar; arraste de um ao outro para ligar.</p>
           </div>
           <PaletaBlocos aoAdicionar={adicionar} aoSelecionarEntradas={() => setSel(ENTRADA)} />
+          <PedirIntegracao />
           <CanvasProcesso bp={bp} subtitulos={subtitulos} problemas={problemas} selecionado={sel} aoSelecionar={setSel} aoMudar={setBp} />
           {val && !val.valido && (
             <div className="rounded-caixa border border-erro/30 bg-erro-fundo p-3 text-sm text-erro" role="alert">

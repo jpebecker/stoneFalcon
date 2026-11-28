@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { api, type Ferramenta, type Persona } from "../api/cliente";
+import SeloDegrau from "../components/Degrau";
 
 const COR_CLASSE: Record<string, string> = {
   publica: "bg-papel text-tinta-2", interna: "bg-info-fundo text-info",
@@ -38,6 +39,7 @@ export default function Catalogo({ pessoa }: { pessoa: Persona }) {
                     {f.plugin && <Link to={"/plugins/" + f.plugin} className="selo bg-info-fundo text-info hover:underline">{f.origem}</Link>}
                     <span className={"selo " + COR_CLASSE[f.classificacao]}>{f.classificacao}</span>
                     <span className="selo bg-papel text-tinta-2">{f.acao}</span>
+                    <SeloDegrau d={f.degrau} />
                   </div>
                 </div>
                 <p className="mt-1 text-sm text-tinta-2">{f.descricao}</p>

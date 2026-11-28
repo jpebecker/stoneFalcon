@@ -26,6 +26,7 @@ from ..observability import alertas, metricas
 from ..runtime import modelos as rm
 from ..tools import executor
 from ..tools.catalogo import CATALOGO
+from . import degraus
 from . import estado as cache
 from . import sistemas as sx
 from .catalogo import PLUGINS, Plugin, obter, usados_por
@@ -117,7 +118,7 @@ def publico(s: Session, p: Plugin, pessoa: Persona) -> dict:
     pode = pode_integrar(pessoa, p)
     return {
         "id": p.id, "nome": p.nome, "categoria": p.categoria, "categoria_nome": p.categoria_nome, "descricao": p.descricao,
-        "simulado": not p.real, "real": p.real, "interno": p.interno, "janela": p.janela, "classificacao": p.classificacao.name.lower(), "sensivel": p.sensivel,
+        "simulado": not p.real, "real": p.real, "interno": p.interno, "janela": p.janela, "classificacao": p.classificacao.name.lower(), "sensivel": p.sensivel, "degrau": degraus.ficha(p.degrau),
         "areas": ["todas"] if "*" in p.areas else list(p.areas),
         "areas_nomes": ["todas as áreas"] if "*" in p.areas else sorted({x.area_nome for x in PERSONAS.values() if x.area in p.areas}),
         "estado": estado, "vale_para_minha_area": vale,
@@ -151,7 +152,7 @@ def _integrar_agora(s: Session, p: Plugin, por: Persona, origem: str) -> Integra
     for esp in p.ferramentas:
         executor.estado(s, esp.id)   # a ferramenta passa a ter estado de operação (saúde, falha simulada)
     trilha.registrar(s, "plugin_integrado", por.id, dados={
-        "plugin": p.id, "nome": p.nome, "classificacao": p.classificacao.name.lower(), "origem": origem,
+        "plugin": p.id, "nome": p.nome, "classificacao": p.classificacao.name.lower(), "origem": origem, "degrau": p.degrau,
         "ferramentas": [f.id for f in p.ferramentas], "area": por.area})
     _fechar_alertas_remocao(s, p.id)
     return i

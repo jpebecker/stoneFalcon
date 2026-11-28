@@ -88,7 +88,10 @@ export type Validacao =
   | { valido: false; erros: string[] }
   | { valido: true; erros: []; niveis: string[][]; sem_permissao: Record<string, string>; risco: Risco; estimativa: Estimativa; explicacao: Explicacao[] };
 
+export type Degrau = { n: number; nome: string; risco: "baixo" | "médio" | "alto"; aprova: string; saude: string };
+
 export type Ferramenta = {
+  degrau: Degrau;
   id: string; nome: string; descricao: string; modulo: string; modulo_nome: string; classificacao: string;
   areas: string[]; acao: string; exige_aprovacao: boolean; limite_por_minuto: number; ativo: boolean;
   falha: string | null; disponivel_para_mim: boolean; motivo: string; origem: string; plugin: string | null;
@@ -172,6 +175,7 @@ export type NoMapa = {
   id: string; tipo: "criador" | "processo" | "agente" | "modelo" | "ferramenta" | "plugin" | "sistema";
   provedor?: string; provedor_nome?: string; simulado?: boolean; chamadas?: number; coluna: string; rotulo: string;
   detalhe?: string; area?: string; estado?: string; risco?: string; dono?: string; execucoes: number; custo_brl?: number;
+  degrau?: Degrau;
   rota?: string; usada_por?: number; integrado?: boolean; externo?: boolean; classificacao?: string; ferramentas?: string[] | number;
 };
 export type MapaIA = {
@@ -410,7 +414,7 @@ export type PedidoMeu = { id: string; estado: "pendente" | "aprovado" | "recusad
 
 export type Plugin = {
   id: string; nome: string; categoria: string; categoria_nome: string; descricao: string; simulado: boolean; real?: boolean; interno?: boolean; janela: boolean;
-  classificacao: string; sensivel: boolean; areas: string[]; areas_nomes: string[];
+  classificacao: string; sensivel: boolean; areas: string[]; areas_nomes: string[]; degrau: Degrau;
   estado: "disponivel" | "integrado" | "aguardando_aprovacao"; vale_para_minha_area: boolean;
   ferramentas: FerramentaPlugin[]; exige_aprovacao_para_integrar: boolean; integrado_por: string | null; integrado_em: string | null;
   pode_integrar: boolean; pode_pedir: boolean; pode_remover: boolean;
@@ -423,12 +427,12 @@ export type EspecFerramenta = {
 };
 export type EspecPlugin = {
   nome: string; categoria: string; resumo: string; capacidades: string[]; ferramentas: EspecFerramenta[]; classificacao: string; areas: string[];
-  riscos: string[]; avisos?: string[];
+  riscos: string[]; avisos?: string[]; degrau: number;
   comprar_ou_construir: { usuarios_estimados: number; licenca_anual_brl: number; construir_inicial_brl: number; operar_por_ano_brl: number;
     custo_3_anos_comprar_brl: number; custo_3_anos_construir_brl: number; recomendacao: "comprar" | "construir"; premissas: string[] };
 };
 export type RascunhoPlugin = { spec: EspecPlugin; origem: string; aviso_publico: string; suspeitas: string[] };
-export type RegrasPluginInterno = { pode_pedir: boolean; aviso_publico: string; max_descricao: number; min_descricao: number; max_ferramentas: number };
+export type RegrasPluginInterno = { degraus: Degrau[] } & { pode_pedir: boolean; aviso_publico: string; max_descricao: number; min_descricao: number; max_ferramentas: number };
 export type DecisaoPluginInterno = { por: string; por_nome?: string; aprovar: boolean; parecer: string; quando: string };
 export type PedidoPluginInterno = {
   id: string; estado: "aguardando_analista" | "aguardando_seguranca" | "aprovado" | "publicado" | "recusado" | "removido"; solicitante: string;

@@ -17,6 +17,7 @@ from ..core.identidade import CRIADOR, PERSONAS
 from ..llm import precos, registro
 from ..observability import metricas
 from ..plugins import catalogo as plugins_catalogo
+from ..plugins import degraus
 from ..plugins import estado as plugins_estado
 from ..processos import modelos as pm
 from ..processos.blueprint import ProcessoBlueprint
@@ -151,7 +152,8 @@ def grafo(s: Session, dias: int = 7, area: str | None = None, provedor: str | No
                 continue
             fno = "ferramenta:" + fid
             nos.setdefault(fno, _no(fno, "ferramenta", "ferramentas", esp.nome, detalhe=esp.modulo,
-                                    classificacao=esp.classificacao.name.lower(), usada_por=0, execucoes=0))
+                                    classificacao=esp.classificacao.name.lower(), usada_por=0, execucoes=0,
+                                    degrau=degraus.ficha(degraus.da_ferramenta(fid))))
             nos[fno]["usada_por"] += 1
             nos[fno]["execucoes"] += volume
             sid, snome = SISTEMA_STONE.get(fid, _PADRAO_STONE)
@@ -228,7 +230,7 @@ def _plugin(nos: dict, ligar, pid: str, volume: int, usado: bool) -> str:
     pno = "plugin:" + pid
     nos.setdefault(pno, _no(pno, "plugin", "ferramentas", p.nome, detalhe=p.categoria_nome,
                             integrado=plugins_estado.integrado(pid), classificacao=p.classificacao.name.lower(),
-                            usada_por=0, execucoes=0, rota="/plugins/" + pid, ferramentas=[f.nome for f in p.ferramentas]))
+                            degrau=degraus.ficha(p.degrau), usada_por=0, execucoes=0, rota="/plugins/" + pid, ferramentas=[f.nome for f in p.ferramentas]))
     sno = "sistema:ext:" + pid
     nos.setdefault(sno, _no(sno, "sistema", "plataformas", p.nome, externo=True, execucoes=0))
     if usado:

@@ -60,10 +60,12 @@ export default function ArquivosPlugin({ pessoa }: { pessoa: Persona }) {
   const [areas, setAreas] = useState<string[]>([]);
   const [todas, setTodas] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
+  const [confirma, setConfirma] = useState(false);
+  const sensivel = classificacao === "confidencial" || classificacao === "restrita";
 
   const enviar = useMutation({
     mutationFn: async (arq: File) => api<ArquivoPlugin>("/plugins/arquivos/arquivos", {
-      nome: arq.name, conteudo_base64: paraBase64(await arq.arrayBuffer()), classificacao, areas: todas ? ["*"] : areas,
+      nome: arq.name, conteudo_base64: paraBase64(await arq.arrayBuffer()), classificacao, areas: todas ? ["*"] : areas, confirma_risco: sensivel && confirma,
     }),
     onSuccess: (a) => { setAviso(null); setAberto(a.id); qc.invalidateQueries({ queryKey: ["arquivos"] }); if (entrada.current) entrada.current.value = ""; },
     onError: (e: Error) => setAviso(e.message),
@@ -97,15 +99,21 @@ export default function ArquivosPlugin({ pessoa }: { pessoa: Persona }) {
           <div className="flex flex-wrap gap-4">
             <label className="block">
               <span className="rotulo">Classificação</span>
-              <select className="campo" value={classificacao} onChange={(e) => setClassificacao(e.target.value)} aria-label="Classificação do arquivo">
+              <select className="campo" value={classificacao} onChange={(e) => { setConfirma(false); setClassificacao(e.target.value); }} aria-label="Classificação do arquivo">
                 {["publica", "interna", "confidencial", "restrita"].map((c) => (
                   <option key={c} value={c} disabled={!permitidas.includes(c)}>{c}{permitidas.includes(c) ? "" : " (acima do seu nível)"}</option>
                 ))}
               </select>
-              {(classificacao === "confidencial" || classificacao === "restrita") && (
+              {sensivel && (
                 <span className="mt-1 block text-xs text-alerta">Escrever neste arquivo pede a confirmação de uma pessoa.</span>
               )}
             </label>
+            {sensivel && (
+              <label className="flex max-w-xs items-start gap-2 text-xs text-alerta">
+                <input type="checkbox" className="mt-0.5" checked={confirma} onChange={(e) => setConfirma(e.target.checked)} />
+                <span>Arquivo é o degrau 3 (risco médio): a Saúde não avisa se o dado envelhecer. Sou o dono e aceito.</span>
+              </label>
+            )}
             <fieldset>
               <legend className="rotulo">Quem pode usar</legend>
               <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
@@ -121,7 +129,7 @@ export default function ArquivosPlugin({ pessoa }: { pessoa: Persona }) {
             </fieldset>
           </div>
         </div>
-        <button className="botao-pedra self-end" disabled={enviar.isPending}
+        <button className="botao-pedra self-end" disabled={enviar.isPending || (sensivel && !confirma)}
           onClick={() => { const f = entrada.current?.files?.[0]; if (!f) { setAviso("Escolha um arquivo CSV ou XLSX."); return; } enviar.mutate(f); }}>
           {enviar.isPending ? "Enviando…" : "Enviar arquivo"}
         </button>

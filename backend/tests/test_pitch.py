@@ -162,7 +162,8 @@ def test_o_pitch_v8_pede_um_plugin_e_o_aprova_com_a_helena_e_a_seguranca(api):
     pedido = {**_passo("criarplugin").preenche["plugin"], "aceita_aviso_publico": True}
     rasc = api.post(f"{V1}/plugins-internos/rascunho", json=pedido, headers=como("thiago")).json()
     assert rasc["spec"]["nome"] == "Ferramenta interna de agendamento" and "Exemplo" not in str(rasc["spec"])
-    pid = api.post(f"{V1}/plugins-internos", json={**pedido, "spec": rasc["spec"]}, headers=como("thiago")).json()["id"]
+    assert rasc["spec"]["degrau"] == 4                       # dado confidencial por pedido humano: o roteiro marca a confirmação
+    pid = api.post(f"{V1}/plugins-internos", json={**pedido, "spec": rasc["spec"], "confirma_risco": True}, headers=como("thiago")).json()["id"]
     r = api.post(f"{V1}/plugins-internos/{pid}/analista", json={"aprovar": True, "parecer": _passo("aprovar").preenche["parecer"]}, headers=como("helena"))
     assert r.json()["estado"] == "aguardando_seguranca"                       # dado confidencial: segue para o Lucas
     r = api.post(f"{V1}/plugins-internos/{pid}/seguranca", json={"aprovar": True, "parecer": _passo("seguranca").preenche["parecer"]}, headers=como("lucas"))

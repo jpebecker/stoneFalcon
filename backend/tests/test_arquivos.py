@@ -41,7 +41,14 @@ def _integrar(api, perfil="thiago"):
 
 def _enviar(api, perfil, nome, conteudo, classificacao="interna", areas=()):
     return api.post(f"{BASE}/arquivos", json={"nome": nome, "conteudo_base64": _b64(conteudo), "classificacao": classificacao,
-                                              "areas": list(areas)}, headers=como(perfil))
+                                              "areas": list(areas), "confirma_risco": True}, headers=como(perfil))
+
+
+def test_arquivo_confidencial_pede_a_confirmacao_do_dono(api):
+    api.post(f"{V1}/plugins/arquivos/integrar", headers=como("carla"))
+    r = api.post(f"{BASE}/arquivos", json={"nome": "x.csv", "conteudo_base64": _b64(_csv("a\n1\n")), "classificacao": "confidencial",
+                                           "areas": ["pessoas"]}, headers=como("carla"))
+    assert r.status_code == 422 and "aceita o risco" in r.json()["detail"]
 
 
 def _ferramenta(api, perfil, fid, entrada, confirmar=False):

@@ -1,3 +1,4 @@
+import { PedirIntegracao } from "../components/Degrau";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -160,6 +161,7 @@ export default function Estudio({ pessoa }: { pessoa: Persona }) {
             </div>
           </div>
           {sugerir.isError && <p className="mt-2 text-sm text-erro">{(sugerir.error as Error).message}</p>}
+          <div className="mt-3"><PedirIntegracao /></div>
         </div>
         <div>
           <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-tinta-3">Ou comece por um exemplo</h2>
@@ -247,6 +249,7 @@ export default function Estudio({ pessoa }: { pessoa: Persona }) {
       <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
         <div className="space-y-3">
           {!legado && <FormularioTrabalhador bp={bp} ferramentas={cat.data?.ferramentas ?? []} aoMudar={setBp} />}
+          {!legado && <PedirIntegracao />}
           {val && !val.valido && (
             <div className="rounded-caixa border border-erro/30 bg-erro-fundo p-3 text-sm text-erro">
               {val.erros.map((e, i) => <p key={i}>{e}</p>)}
