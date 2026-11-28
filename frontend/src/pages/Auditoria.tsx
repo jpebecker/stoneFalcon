@@ -8,7 +8,7 @@ type Resposta = { eventos: EventoAuditoria[]; cadeia: { integra: boolean; quebra
 
 const GRUPOS: Record<string, string[]> = {
   "Ciclo de vida": ["agente_criado", "agente_modificado", "agente_enviado_revisao", "revisao_aprovada", "revisao_rejeitada", "agente_publicado", "agente_pausado", "agente_retomado", "agente_depreciado", "orcamento_definido"],
-  Execuções: ["execucao_iniciada", "execucao_concluida", "execucao_escalada", "execucao_aguardando_aprovacao", "aprovacao_concedida", "aprovacao_recusada", "execucao_negada", "execucao_avaliada", "execucao_revisada"],
+  Execuções: ["execucao_iniciada", "execucao_concluida", "execucao_escalada", "execucao_aguardando_aprovacao", "aprovacao_concedida", "aprovacao_recusada", "execucao_negada", "execucao_avaliada", "execucao_revisada", "execucao_custo_visto"],
   Ferramentas: ["ferramenta_executada", "ferramenta_negada", "ferramenta_erro", "ferramenta_aguardando_aprovacao"],
   Plugins: ["plugin_integrado", "plugin_removido", "plugin_pedido_criado", "plugin_pedido_registrado", "plugin_pedido_aprovado", "plugin_pedido_recusado"],
   Extensão: ["passe_extensao_emitido", "passe_extensao_usado"],

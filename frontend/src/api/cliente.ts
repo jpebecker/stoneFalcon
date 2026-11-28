@@ -285,6 +285,11 @@ export type FinancasAgente = {
   orcamento_mensal_brl: number; gasto_mes_brl: number; uso_orcamento: number | null;
 };
 
+export type PrimeirosPassos = {
+  passos: { id: string; titulo: string; ajuda: string; rota: string; feito: boolean }[];
+  feitos: number; total: number; guia: string | null;
+};
+
 export type UsoArea = {
   area: string; nome: string; elegiveis: number; ativos: number; adocao: number | null;
   semanas: { fim: string; ativos: number; adocao: number | null }[];
@@ -292,7 +297,7 @@ export type UsoArea = {
 };
 export type ResumoUso = {
   dias: number; escopo: "empresa" | "area" | "proprio"; tem_demo: boolean; meta: number; equilibrio: number;
-  areas: UsoArea[]; criadores: string[];
+  areas: UsoArea[]; criadores: string[]; primeiro_publicado: { id: string; nome: string; minutos: number }[];
   pessoas: { id: string; nome: string; area: string; execucoes: number; custo_brl: number }[];
   top: { id: string; tipo: "agente" | "processo"; nome: string; area: string; execucoes: number; custo_brl: number }[];
 };

@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, type Comparativo, type Persona, type ResumoFinancas } from "../api/cliente";
 import SeloSimulado from "../components/SeloSimulado";
 import Uso from "../components/Uso";
+import Vazio from "../components/falcao/Vazio";
 import { BarrasEmpilhadas } from "../components/Graficos";
 import { num, pct, reais, reaisCurto } from "../components/formato";
 import { correcao } from "../components/FluxoAntesDepois";
@@ -220,7 +221,12 @@ export default function Financas({ pessoa }: { pessoa: Persona }) {
                 ))}
               </tbody>
             </table>
-            {r.por_agente.length === 0 && <p className="p-5 text-sm text-tinta-3">Nenhum processo ou agente visível.</p>}
+            {r.por_agente.length === 0 && (
+              <Vazio caixa={false}>
+                Sem custo para mostrar ainda. Publique um agente e rode uma vez: o custo aparece aqui.
+                {pessoa.papeis.includes("criador") && <Link to="/estudio" className="botao-pedra ml-3">Criar agente</Link>}
+              </Vazio>
+            )}
           </section>
           <p className="text-xs text-tinta-3">
             Valor gerado = execuções concluídas × (minutos à mão − {String(r.premissas?.minutos_revisao_humana ?? 2)} min de conferência) × R$ {String(r.premissas?.custo_hora ?? 45)}/h × {pct(Number(r.premissas?.aproveitamento ?? 0.5))} de aproveitamento.

@@ -71,7 +71,7 @@ no plano dos slides.
 | S05 | Qualidade dos retornos: avaliação, amostra e nota | — | done |
 | S06 | Uso e adoção por pessoa e por área | — | done |
 | S07 | Escada de integração para sistemas fora do catálogo | — | done |
-| S08 | Onboarding guiado na interface | S05 | todo |
+| S08 | Onboarding guiado na interface | S05 | done |
 | S09 | Gerador do piloto simulado com atrito | S03, S04, S05, S06, S07 | todo |
 | S10 | Tela de decisão do mês 9 (C-Level, storytelling com dados) | S02, S09 | todo |
 | S11 | Roteiros, pitch e versão 8.4.0 | S08, S10 | todo |
@@ -222,12 +222,12 @@ isto é onboarding).
 
 **Bloqueado por:** S05
 
-**Status:** todo
+**Status:** done
 
-- [ ] Progresso por persona persistido no banco (não em `localStorage`), zerado por "Reiniciar a demo".
-- [ ] Cada passo detecta a conclusão pelo que aconteceu de fato (evento na trilha), não por clique em "feito".
-- [ ] Estados vazios com texto curto e ação; conferidos no navegador.
-- [ ] Tempo até o primeiro agente aparece em S06.
+- [x] Progresso por persona persistido no banco (não em `localStorage`), zerado por "Reiniciar a demo".
+- [x] Cada passo detecta a conclusão pelo que aconteceu de fato (evento na trilha), não por clique em "feito".
+- [x] Estados vazios com texto curto e ação; conferidos no navegador.
+- [x] Tempo até o primeiro agente aparece em S06.
 
 # S09: Gerador do piloto simulado com atrito
 

@@ -117,6 +117,15 @@ export default function Uso({ dias }: { dias: number }) {
           </p>
         </section>
       </div>
+      <section className="caixa p-4 text-sm">
+        <h2 className="text-lg">Tempo até o primeiro agente publicado</h2>
+        <p className="mt-1 flex flex-wrap items-center gap-2 text-tinta-2">Do primeiro passo no Estúdio até publicar (agente ou processo). <Origem texto="medido" /></p>
+        {u.primeiro_publicado.length === 0 ? <p className="mt-2 text-tinta-3">Ninguém publicou desde o estado inicial da demonstração.</p> : (
+          <ul className="mt-2 space-y-1">
+            {u.primeiro_publicado.map((x) => <li key={x.id}><b>{x.nome}</b>: {x.minutos < 1 ? "menos de 1" : num(Math.round(x.minutos))} min</li>)}
+          </ul>
+        )}
+      </section>
       <p className="text-xs text-tinta-3">Ativo = rodou ao menos uma execução na semana; teste de sandbox e rotina automática não contam.</p>
     </div>
   );

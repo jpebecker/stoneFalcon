@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { SANDBOX, api, type Execucao, type ItemRevisao, type Persona } from "../api/cliente";
 import CartaoAlertas from "../components/CartaoAlertas";
+import PrimeirosPassos from "../components/PrimeirosPassos";
 import { COR_STATUS, NOME_STATUS, quando, reais } from "../components/formato";
 import { useControle } from "../roteiro/Controle";
 import { useEstadoRoteiro } from "../roteiro/estado";
@@ -48,6 +49,8 @@ export default function Inicio({ pessoa }: { pessoa: Persona }) {
           </div>
         </section>
       )}
+
+      <PrimeirosPassos />
 
       <CartaoAlertas />
 

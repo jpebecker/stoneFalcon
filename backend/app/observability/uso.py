@@ -23,7 +23,7 @@ from ..rotinas.modelos import RotinaExecucao
 from ..runtime import modelos as rm
 from ..runtime import visibilidade
 from ..tools.dados_ficticios import ELEGIVEIS
-from . import metricas
+from . import metricas, onboarding
 
 META_ADOCAO = 0.25        # premissa: meta de saída nº 1 do piloto
 EQUILIBRIO_ADOCAO = 0.15  # premissa: abaixo disto o investimento não se paga
@@ -109,7 +109,10 @@ def resumo(s: Session, p: Persona, dias: int = 30) -> dict:
                         .where(EventoAuditoria.quando >= corte)))
     criadores = sorted(x.nome for i, x in PERSONAS.items()
                        if i in atores and (escopo == "empresa" or (escopo == "area" and x.area == p.area) or i == p.id))
-    return {"dias": dias, "escopo": escopo, "tem_demo": any(e.demo for e in todas),
+    tempos = onboarding.minutos_ate_publicar(s)
+    primeiro = [{"id": i, "nome": x.nome, "minutos": tempos[i]} for i, x in PERSONAS.items()
+                if i in tempos and (escopo == "empresa" or (escopo == "area" and x.area == p.area) or i == p.id)]
+    return {"dias": dias, "primeiro_publicado": primeiro, "escopo": escopo, "tem_demo": any(e.demo for e in todas),
             "meta": META_ADOCAO, "equilibrio": EQUILIBRIO_ADOCAO, "areas": areas, "criadores": criadores,
             "pessoas": sorted(pessoas, key=lambda x: -x["execucoes"]),
             "top": sorted(top, key=lambda x: -x["execucoes"])[:TOP]}

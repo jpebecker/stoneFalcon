@@ -11,7 +11,8 @@ banco semeado por roteiro como um selo antigo: refaz a demonstração completa, 
 `VERSAO_SEMENTE` NÃO é a versão da plataforma: é o número do seed. Some 1 sempre que o catálogo da demonstração
 (catalogo.py) ou os cenários de alerta (alertas_demo.py) mudarem de um jeito que um banco já semeado precisa receber.
 """
-from sqlmodel import Field, Session, SQLModel
+from sqlalchemy import func
+from sqlmodel import Field, Session, SQLModel, select
 
 from ..core.relogio import agora
 
@@ -26,6 +27,7 @@ class SeloSemente(SQLModel, table=True):
     versao: int
     gravado_em: str = ""
     origem: str = ORIGEM_DEMO   # bancos com selo da 8.3 (sem esta coluna) contam como a demonstração completa
+    seq_base: int = 0           # último evento da trilha criado pelo próprio seed (S08: dali para trás não é ação de ninguém)
 
 
 def ler(s: Session) -> int | None:
@@ -40,9 +42,25 @@ def origem(s: Session) -> str | None:
     return (selo.origem or ORIGEM_DEMO) if selo else None
 
 
+def base(s: Session) -> int:
+    selo = s.get(SeloSemente, CHAVE)
+    return (selo.seq_base or 0) if selo else 0
+
+
+def marcar_base(s: Session) -> None:
+    """O que está na trilha até aqui é do seed (ou do preparo de um roteiro)."""
+    from ..audit.trilha import EventoAuditoria
+    selo = s.get(SeloSemente, CHAVE)
+    if selo:
+        selo.seq_base = s.exec(select(func.coalesce(func.max(EventoAuditoria.seq), 0))).one()
+        s.add(selo)
+        s.commit()
+
+
 def gravar(s: Session, origem: str = ORIGEM_DEMO) -> None:
     s.merge(SeloSemente(chave=CHAVE, versao=VERSAO_SEMENTE, gravado_em=agora().isoformat(), origem=origem))
     s.commit()
+    marcar_base(s)
 
 
 def atualizado(s: Session) -> bool:
