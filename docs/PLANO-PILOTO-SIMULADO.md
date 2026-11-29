@@ -77,7 +77,7 @@ no plano dos slides.
 | S11 | Roteiros, pitch e versão 8.4.0 | S08, S10 | done |
 | **Documentação** | | | |
 | D01 | README e LEIA-ME com o sistema novo e prints | S11 | done |
-| D02 | ARCHITECTURE, REQUIREMENTS, DESIGN e AGENTS | S11 | todo |
+| D02 | ARCHITECTURE, REQUIREMENTS, DESIGN e AGENTS | S11 | done |
 | D03 | Guias de onboarding, treinamento e integração | S07, S08 | todo |
 | D04 | Validação automática das docs | D01, D02, D03 | todo |
 
@@ -320,10 +320,10 @@ Tabela de personas atualizada (o cartão "Medir" agora é fluxograma).
 
 **Bloqueado por:** S11
 
-**Status:** todo
+**Status:** done
 
-- [ ] Nenhuma seção descreve comportamento que mudou sem atualizar (busca por "5 regras", "lista AS IS", "808 testes").
-- [ ] Links internos válidos.
+- [x] Nenhuma seção descreve comportamento que mudou sem atualizar (busca por "5 regras", "lista AS IS", "808 testes").
+- [x] Links internos válidos.
 
 # D03: Guias de onboarding, treinamento e integração
 

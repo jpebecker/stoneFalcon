@@ -37,6 +37,8 @@ cd frontend && npm install && npm run dev
 ```
 
 O front (porta 5173) repassa `/api`, `/demo` e `/avatares` ao back; se o back estiver em outra porta, defina `STONEFALCON_API` (ex.: `http://127.0.0.1:8769`) antes de `npm run dev`. Sem `uv`, use um ambiente virtual com `pip install -r backend/requirements.txt` e `python -m uvicorn --app-dir backend app.main:app --port 8765`.
+- **Piloto simulado:** com o app ligado, entre como Helena e use “Simular os 3 meses do piloto” (Início ou Decisão do piloto). “Reiniciar a demo” desfaz.
+- **Prints da 8.4:** com o app em `localhost:8765`, `capturar_telas.py novas` (em `entregaveis/gerador`, ver [entregaveis/LEIA-ME.md](../entregaveis/LEIA-ME.md)) regrava as telas 22 a 28 em `docs/prints/` e `entregaveis/telas/`. Ele **reinicia a demo**.
 - **Um processo só:** não use `--workers`. A trava da auditoria e o cache dos plugins vivem na memória.
 - **Modo simulado por padrão:** sem `ANTHROPIC_API_KEY` tudo roda sem chave, custo ou internet. Para modelos reais, copie `backend/.env.exemplo` para `backend/.env`. Para um banco descartável: `STONEFALCON_DB=sqlite:///caminho/teste.db`; para não semear, `STONEFALCON_SEMEAR=0`; para desligar tarefas de fundo, `STONEFALCON_VIGIA=0` e `STONEFALCON_AGENDADOR=0`.
 
@@ -96,6 +98,11 @@ python scripts/fumaca_iniciar.py
 - **Acesso decidido pelo back.** Papéis, nível e abas moram em `backend/app/core/identidade.py`. O front só lê `pessoa.abas`; a API confere de novo (`exigir`, `exigir_aba`).
 - Ferramentas sempre pelo executor governado (`app/tools/executor.py`); dados pessoais mascarados antes de qualquer modelo e antes da auditoria; evento relevante vai para a trilha (`app/audit`).
 - Tudo funciona em **modo simulado**; o que não roda de verdade leva o selo “simulado”.
+- **Todo número na interface tem origem:** *medido*, *estimado*, *premissa*, *hipótese* ou *simulado* (componente `Origem`). Dado gerado pelo piloto é *simulado*, nunca *medido*.
+- **Regra de alerta nova** (a 6ª foi `qualidade_baixa`): condição e severidade em `observability/`, ação em `observability/tratamento.py`, fecha sozinha, com teste de abrir e de fechar.
+- **Gerador do piloto:** `backend/app/seed/piloto.py`, com semente fixa (`SEMENTE`). Passa pelas mesmas funções da tela; se mudar um número, atualize os testes e os documentos que o citam.
+- **Recibo de decisão:** mudar o que entra no corpo (`runtime/recibo.py`) exige um `FORMATO` novo, senão os hashes já gravados deixam de conferir.
+- Telas que um board lê seguem [DESIGN.md](DESIGN.md) §10.
 - Siga os tokens e componentes de [DESIGN.md](DESIGN.md) (`.caixa`, `.botao-pedra`, `.selo`, cores por classe do Tailwind) e trate acessibilidade e movimento reduzido em toda tela nova.
 
 **Não faça**

@@ -1,6 +1,6 @@
 # StoneFalcon — Design
 
-A linguagem visual do StoneFalcon (v8.2): cores, tipografia, componentes, padrões de tela, a roda seletora, o falcão e os ícones de linha. A fonte do código é `frontend/src/styles/global.css` e `frontend/tailwind.config.js`; se este documento e o código divergirem, o código vale e este arquivo deve ser corrigido. Contexto: [ARCHITECTURE.md](ARCHITECTURE.md), [REQUIREMENTS.md](REQUIREMENTS.md), [AGENTS.md](AGENTS.md).
+A linguagem visual do StoneFalcon (8.4): cores, tipografia, componentes, padrões de tela, a roda seletora, o falcão e os ícones de linha. A fonte do código é `frontend/src/styles/global.css` e `frontend/tailwind.config.js`; se este documento e o código divergirem, o código vale e este arquivo deve ser corrigido. Contexto: [ARCHITECTURE.md](ARCHITECTURE.md), [REQUIREMENTS.md](REQUIREMENTS.md), [AGENTS.md](AGENTS.md).
 
 > Protótipo acadêmico (UFSC) para o desafio StoneLab. Não é um produto da Stone: nenhum logotipo ou marca oficial.
 
@@ -57,6 +57,10 @@ As fontes são servidas pela própria plataforma (`frontend/public/fontes`, com 
 | Rótulo | `.rotulo` | Título de campo ou de seção pequena. |
 | Selo | `.selo` + `bg-*-fundo text-*` | Estado curto: nível de acesso (`info`), simulado (`alerta`), papel (`papel`), resultado. Sempre com texto. |
 | Selo “simulado” | `SeloSimulado` | Em todo lugar onde aparece um modelo ou sistema que não roda de verdade. |
+| Selo de origem | `Origem` (em `FluxoAntesDepois`) | Junto de número: medido, estimado, premissa, hipótese ou simulado. |
+| Selo “Piloto simulado” | `SeloPiloto` | Faixa no topo das telas enquanto o piloto está ligado. |
+| Selo de degrau | `SeloDegrau` | Degrau de integração do plugin, colorido pelo risco, com texto. |
+| Fluxograma | `FluxoAntesDepois` | AS IS (cinza) e TO BE (verde) ligados; “continua humano” e “novo controle” escritos. |
 | Avatar | `Avatar` | Foto da persona; sem foto ou com erro, iniciais na cor da persona. |
 | Marca | `Marca` | Identidade no topo da entrada, no menu lateral e no painel da extensão: o **rosto do falcão** (ver §8). Sobre quadrado escuro arredondado; com a prop `claro`, sobre fundo translúcido no menu escuro. |
 | Ícone | `Icone` | Linha de 24 px com traço 1,8 e pontas redondas, sempre ao lado de texto (ver §9). |
@@ -178,3 +182,16 @@ Para rever cada rotina sem esperar o relógio, `window.__ambiente.capMs` ajusta 
 - **Entram em:** as 15 abas do menu, o botão de ação principal (`botao-pedra`: Executar, Publicar, Enviar para revisão), os selos de resultado (concluído, falhou, simulado/atenção) e o menu da pessoa (Trocar de perfil, Sair).
 - **Não entram em:** títulos, tabelas, links de texto, cartões nem botões claros.
 - **Sempre ao lado de texto visível, nunca no lugar dele.** O ícone é `aria-hidden`; nenhum controle vira só ícone.
+
+## 10. Telas de decisão (storytelling com dados)
+
+Para telas que um board lê (hoje `pages/Decisao.tsx`; as barras de adoção em `components/Uso.tsx` seguem as mesmas cores). A ordem é **contexto → conflito → recomendação**.
+
+1. **Título é conclusão.** "Atendimento passou da meta de adoção", nunca "Adoção". O texto vem do back, junto com os dados.
+2. **Cor de foco.** A série principal (a que sustenta a conclusão) em `pedra` e mais grossa; o resto em cinza (`tinta-3`).
+3. **Rótulo direto, sem legenda separada.** Nome e valor escritos na ponta da linha; meta e equilíbrio escritos sobre a própria linha tracejada.
+4. **Uma anotação** no ponto que importa ("passou a meta na semana 8").
+5. **Um gráfico por mensagem.** Sem pizza, sem 3D.
+6. **Vermelho só para o que pede ação.** Semáforo sempre com símbolo e texto (✓ na meta, ! abaixo da meta, ✕ pede ação).
+7. **Selo de origem** em todo número (`Origem`: *medido* verde, *estimado* azul, *hipótese* e *simulado* âmbar, o resto neutro) e o selo "Piloto simulado" no topo.
+8. **Quadro de 1600×900**, que encolhe para caber na tela e imprime no tamanho cheio, com o aviso de protótipo acadêmico.
