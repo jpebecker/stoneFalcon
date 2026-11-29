@@ -93,6 +93,11 @@ def test_o_roteiro_roda_do_inicio_ao_fim_sem_digitar_e_sem_chave(api):
     assert res["rotina"]["execucoes_por_mes"] > 4 and res["rotina"]["ganho_mensal_brl"] > 0 and "premissa" in res["rotina"]["origem"]
     assert api.get(f"{V1}/auditoria", headers=como("helena")).json()["cadeia"]["integra"] is True
 
+    # 11 e 12. o piloto simulado roda sobre o que o pitch fez e a tela de decisão recomenda (com o provedor de volta)
+    assert api.post(f"{V1}/balanceador/provedores/anthropic/falha", json={"fora": False}, headers=como("helena")).status_code == 200
+    assert api.post(f"{V1}/demo/piloto", headers=como("helena")).status_code == 200
+    assert api.get(f"{V1}/decisao", headers=como("helena")).json()["recomendacao"]
+
 
 def test_reiniciar_devolve_planilha_plugin_agenda_e_balanceador_ao_estado_inicial(api):
     _iniciar(api)
@@ -129,7 +134,8 @@ def test_falas_marcam_onde_cada_recurso_aparece_e_cabem_no_tempo():
     assert all("[v8:" in f for f in v8.values()), v8
     v7 = {pid: _passo(pid).fala for pid in ("testar", "rotina")}
     assert all("[v7:" in f for f in v7.values()), v7
-    assert [p.id for p in R.passos][:2] == ["contexto", "seletor"] and R.passos[-1].id == "medir"      # abre no seletor, fecha no AS IS x TO BE
+    # abre no seletor; do AS IS x TO BE segue para o piloto simulado e fecha na tela de decisão
+    assert [p.id for p in R.passos][:2] == ["contexto", "seletor"] and [p.id for p in R.passos][-3:] == ["medir", "piloto", "decisao"]
     palavras = sum(len(p.fala.split()) for p in R.passos)
     assert palavras / 150 <= 5          # fala corrida (150 palavras/min) <= 5 min; o resto do tempo são cliques e telas
     assert 8 <= R.duracao_min <= 10     # o pitch de 8 a 10 minutos

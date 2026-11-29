@@ -6,7 +6,7 @@ do passo "montar" com o NOME do agente, que a tela troca pelo id do agente que a
 from __future__ import annotations
 
 from ..seed.catalogo import NOME_AGENTE, NOME_PROCESSO, processo
-from .catalogo import Passo, Roteiro, _as_is, _ctx, _medir, _min
+from .catalogo import Passo, Roteiro, _as_is, _avaliar, _ctx, _medir, _min
 
 
 def _criar(persona: str, chave: str, descricao: str, fala: str) -> Passo:
@@ -64,6 +64,7 @@ MARINA = Roteiro(
               "Execute com o lojista e a dúvida já preenchidos.",
               "Cadastro e política rodam juntos; o texto final cita a regra.",
               {"entrada": {"lojista_id": "L1002", "pergunta": "Qual o prazo de estorno de uma venda no débito?"}}, alvo="acao-executar"),
+        _avaliar("marina", "Quem usa avalia em um clique; a nota por versão vai para a Saúde."),
         Passo("extensao", "Usar pela extensão no helpdesk", "marina", "/demo/helpdesk?chamado=4812&perfil=marina",
               "No helpdesk, selecione o texto do chamado e clique em “Perguntar ao StoneFalcon”.",
               "O mesmo processo, agora dentro da ferramenta onde ela já trabalha.", externa=True),
@@ -113,6 +114,7 @@ RAFAEL = Roteiro(
               "Cadastro e contestações rodam juntos; o agente analisa e o roteador explica o modelo. "
               "A retenção só acontece depois da confirmação do Rafael.",
               {"entrada": {"lojista_id": "L1003"}}, alvo="acao-executar"),
+        _avaliar("rafael", "Mesmo com aprovação humana, o analista diz se a análise serviu."),
         Passo("extensao", "Usar pela extensão no helpdesk", "rafael", "/demo/helpdesk?chamado=4815&perfil=rafael",
               "No helpdesk, selecione o texto do chamado do lojista e peça a triagem pela extensão.",
               "A mesma triagem, a partir do chamado que chegou da Operação.", externa=True),
@@ -156,6 +158,7 @@ CARLA = Roteiro(
               "Execute com o colaborador e a pergunta já preenchidos.",
               "A resposta vem com o saldo da ficha e a regra da política, sem dado pessoal no texto.",
               {"entrada": {"colaborador_id": "C501", "pergunta": "Quantos dias de férias eu tenho e como peço?"}}, alvo="acao-executar"),
+        _avaliar("carla", "A avaliação não guarda texto livre: só o voto e um motivo de lista."),
         Passo("auditoria", "Provar que nada vazou", "lucas", "/auditoria",
               "Abra o evento da ferramenta de RH: só há marcadores no lugar do CPF e do e-mail.",
               "A auditoria registra o que foi mascarado, nunca o dado em si."),
@@ -203,6 +206,7 @@ THIAGO = Roteiro(
               "Execute com o modelo de estoque baixo: o chamado já sai avisando.",
               "O estoque do modelo Smart está baixo e o agente diz isso no resumo do chamado.",
               {"entrada": {"lojista_id": "L1003", "modelo": "Maquininha Smart", "relato": "A tela ficou preta e a maquininha não liga mais."}}, alvo="acao-executar"),
+        _avaliar("thiago", "Muitas notas ruins viram alerta para o dono corrigir no Estúdio."),
         Passo("canal", "Ver o aviso no canal do Slack", "thiago", "/plugins/slack",
               "Abra a página do Slack: a mensagem do processo aparece no canal #logistica.",
               "A página consolidada do plugin mostra quem usa, quantas chamadas, o custo e a janela do canal, "

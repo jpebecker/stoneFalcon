@@ -146,6 +146,7 @@ def test_roteiro_marina(api):
     assert exe["passos"]["cadastro"]["duracao_estimada_ms"] and exe["passos"]["politica"]["duracao_estimada_ms"]
     res = _fim(api, "marina", pid)
     assert res["execucao"]["id"] == exe["id"] and res["origem"] == "medido"
+    assert api.post(f"{V1}/execucoes/{exe['id']}/avaliacao", json={"boa": True}, headers=como("marina")).status_code == 200
 
 
 # ---------------------------------------------------------------- Rafael
@@ -298,7 +299,9 @@ def test_roteiro_helena(api):
     assert calc.status_code == 200 and calc.json()["roi"] is not None
     res = api.get(f"{V1}/perguntas", params={"persona": "helena"}, headers=como("helena")).json()
     assert 3 <= len(res["perguntas"]) <= 8
-    assert [p.id for p in ROTEIROS["helena"].passos][-2:] == ["medir", "perguntas"]
+    assert [p.id for p in ROTEIROS["helena"].passos][-4:] == ["medir", "perguntas", "piloto", "decisao"]
+    assert api.post(f"{V1}/demo/piloto", headers=como("helena")).status_code == 200          # roda sobre o estado do roteiro
+    assert api.get(f"{V1}/decisao", headers=como("helena")).json()["recomendacao"]
 
 
 # ---------------------------------------------------------------- estrutura
@@ -306,8 +309,9 @@ def test_roteiro_helena(api):
 def test_estrutura_dos_roteiros(api, rid):
     r = ROTEIROS[rid]
     assert r.passos[0].id == "contexto"
-    # só o roteiro da Helena mostra as Perguntas da Ferramenta; os demais terminam no cartão AS IS × TO BE
-    assert r.passos[-1].id == ("perguntas" if rid == "helena" else "medir")
+    # Helena e o pitch terminam na tela de decisão; os demais, no cartão AS IS × TO BE, depois de avaliar um retorno
+    assert r.passos[-1].id == ("decisao" if rid in ("helena", "pitch") else "medir")
+    assert ("avaliar" in [p.id for p in r.passos]) == (rid not in ("helena", "pitch"))
     assert "medir" in [p.id for p in r.passos] and "banca" not in [p.id for p in r.passos]
     assert len({p.id for p in r.passos}) == len(r.passos)
     perguntas = [q for q in PERGUNTAS if q["persona"] == rid]

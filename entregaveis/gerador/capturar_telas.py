@@ -3,12 +3,14 @@
 Na v6 as telas mostram as fotos das personas e as abas novas: Roteiros e Perguntas da Ferramenta (só da Helena) e Plugins.
 
 Pré-requisito: o app rodando em http://localhost:8765 (iniciar.bat). Modo simulado: sem chave nem internet.
-Uso:  .venv/Scripts/python.exe capturar_telas.py
+Uso:  .venv/Scripts/python.exe capturar_telas.py          (todas)
+      .venv/Scripts/python.exe capturar_telas.py novas    (só as telas da 8.4.0, que também vão para docs/prints/)
 Saída: entregaveis/telas/*.png (1600×900). No fim, reinicia a demo de novo para deixar o app limpo.
 """
 from __future__ import annotations
 
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -22,6 +24,7 @@ BASE = os.environ.get("STONEFALCON_URL", "http://localhost:8765").rstrip("/")   
 API = BASE + "/api/v1"
 PASTA = Path(__file__).resolve().parents[1] / "telas"
 PASTA.mkdir(exist_ok=True)
+PRINTS = Path(__file__).resolve().parents[2] / "docs" / "prints"
 
 
 def api(metodo, caminho, quem, corpo=None):
@@ -68,6 +71,65 @@ def clicar_texto(texto: str, tag="*"):
     el = espera.until(EC.element_to_be_clickable((By.XPATH, "//%s[contains(normalize-space(.), %r)]" % (tag, texto))))
     nav.execute_script("arguments[0].scrollIntoView({block:'center'});", el)
     el.click()
+
+
+def foto_nova(nome: str, elemento=None):
+    """As telas da 8.4.0 vão para os entregáveis e para os prints dos documentos."""
+    imagem = elemento.screenshot_as_png if elemento else nav.get_screenshot_as_png()
+    for pasta in (PASTA, PRINTS):
+        (pasta / (nome + ".png")).write_bytes(imagem)
+    print("ok", nome)
+
+
+def rolar_ate(xpath: str):
+    el = espera.until(EC.presence_of_element_located((By.XPATH, xpath)))
+    nav.execute_script("arguments[0].scrollIntoView({block:'center'});", el)
+    time.sleep(1)
+    return el
+
+
+def novas():
+    """8.4.0: primeiros passos, fluxograma, recibo, qualidade, uso, escada de integração e tela de decisão (com o piloto simulado)."""
+    api("POST", "/demo/reiniciar", "helena")
+    abrir("/", "marina", "Primeiros passos", pausa=2)
+    foto_nova("22-primeiros-passos")
+    piloto = api("POST", "/demo/piloto", "helena")["piloto"]
+    triagem = next(p["id"] for p in api("GET", "/processos", "rafael") if p["nome"] == "Triagem de chargebacks")
+    abrir("/processos/%s" % triagem, "rafael", "Antes e depois", pausa=2)
+    clicar_texto("Antes e depois", "button")
+    time.sleep(1.5)
+    foto_nova("23-fluxograma")
+    abrir("/execucoes/%s?aba=porque" % piloto["recibos"]["v2"], "rafael", "Confere com a trilha", pausa=2)
+    foto_nova("24-recibo")
+    abrir("/saude", "rafael", "por versão", pausa=2)
+    rolar_ate("//*[contains(text(), 'por versão')]")
+    foto_nova("25-qualidade")
+    abrir("/financas?aba=uso", "helena", "Adoção semanal", pausa=2)
+    clicar_texto("90 dias", "button")
+    espera.until(EC.presence_of_element_located((By.XPATH, "//*[contains(., 'Adoção semanal')]")))
+    time.sleep(6)
+    foto_nova("26-uso")
+    abrir("/plugins", "marina", "degrau", pausa=2)
+    rolar_ate("//span[contains(normalize-space(.), 'degrau 1')]")
+    foto_nova("27-escada-de-integracao")
+    nav.set_window_size(2100, 1300)      # largura em que o quadro de decisão aparece no tamanho cheio
+    abrir("/decisao", "helena", "Recomendação", pausa=3)
+    nav.execute_script("document.querySelector('main').style.maxWidth = 'none';")   # o app limita o miolo a 1400 px
+    time.sleep(1.5)
+    quadro = nav.find_element(By.CSS_SELECTOR, "[data-testid=quadro-decisao]")
+    nav.execute_script("arguments[0].scrollIntoView({block:'start'}); document.querySelector('header').style.display = 'none';", quadro)
+    time.sleep(1)
+    foto_nova("28-tela-de-decisao", quadro)
+    nav.set_window_size(1600, 900)
+
+
+if "novas" in sys.argv[1:]:
+    try:
+        novas()
+    finally:
+        nav.quit()
+        api("POST", "/demo/reiniciar", "helena")
+    sys.exit(0)
 
 
 try:
@@ -179,6 +241,7 @@ try:
     api("POST", "/balanceador/provedores/anthropic/falha", "helena", {"fora": False})
     abrir("/financas", "helena", "por provedor", pausa=3)
     foto("19-financas-por-provedor")
+    novas()
 finally:
     nav.quit()
     try:

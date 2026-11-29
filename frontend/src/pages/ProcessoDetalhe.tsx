@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, type Agente, type Execucao, type Mudanca, type Persona, type ProcessoDetalhe as Detalhe, type Saude } from "../api/cliente";
 import CampoEntrada from "../components/CampoEntrada";
+import { usePreenche } from "../roteiro/estado";
 import FluxoAntesDepois from "../components/FluxoAntesDepois";
 import LinhaDoTempo from "../components/LinhaDoTempo";
 import ListaMudancas from "../components/ListaMudancas";
@@ -28,6 +29,8 @@ export default function ProcessoDetalhe({ pessoa }: { pessoa: Persona }) {
   const areas = useAreas();
   const nomeDaArea = (a: unknown) => areas.data?.find((x) => x.id === a)?.nome ?? String(a);
   useEffect(() => { setExe(null); setEntrada({}); setCompartilhando(false); setAba("geral"); }, [id]);
+  const pre = usePreenche("usar");   // roteiro guiado: a entrada do passo "usar" já vem preenchida (como na página do agente)
+  useEffect(() => { if (pre?.entrada) { setEntrada(pre.entrada); setExe(null); } }, [pre?.passoId, id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const recarregar = () => { qc.invalidateQueries({ queryKey: ["processo", id] }); qc.invalidateQueries({ queryKey: ["processos"] }); };
   const { retornar } = useFalcao();

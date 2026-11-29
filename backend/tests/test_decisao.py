@@ -29,7 +29,8 @@ def test_situacao_contra_meta_e_equilibrio():
 
 def test_vazamento_conta_dado_em_claro_e_ignora_ids(sessao):
     from app.audit import trilha
-    trilha.registrar(sessao, "alerta_aberto", "sistema", dados={"alerta": "3528240218", "execucao": "799713662200"})
+    trilha.registrar(sessao, "alerta_aberto", "sistema", dados={"alerta": "3528240218", "execucao": "799713662200", "arquivo": "5193280730", "chave": "interno:3528240218:seg",
+                                                                 "recibo_hash": "70da28c7ea6419175969da9b" + "a" * 40})
     assert decisao._vazamentos(sessao, []) == 0
     trilha.registrar(sessao, "ferramenta_executada", "sistema", dados={"erro": "titular 529.982.247-25"})
     assert decisao._vazamentos(sessao, []) == 1

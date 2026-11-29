@@ -31,7 +31,7 @@ export function BotaoPiloto() {
   const simular = useMutation({ mutationFn: () => api("/demo/piloto", {}), onSuccess: () => qc.invalidateQueries() });
   return (
     <>
-      <button className="botao-claro mt-3" disabled={!!p || simular.isPending}
+      <button className="botao-claro mt-3" data-alvo="acao-piloto" disabled={!!p || simular.isPending}
         onClick={() => confirm("Gerar 3 meses de piloto simulado sobre a demonstração? Para desfazer, use “Reiniciar a demo”.") && simular.mutate()}>
         {p ? "Piloto simulado ligado" : simular.isPending ? "Simulando…" : "Simular os 3 meses do piloto"}
       </button>

@@ -74,7 +74,7 @@ no plano dos slides.
 | S08 | Onboarding guiado na interface | S05 | done |
 | S09 | Gerador do piloto simulado com atrito | S03, S04, S05, S06, S07 | done |
 | S10 | Tela de decisão do mês 9 (C-Level, storytelling com dados) | S02, S09 | done |
-| S11 | Roteiros, pitch e versão 8.4.0 | S08, S10 | todo |
+| S11 | Roteiros, pitch e versão 8.4.0 | S08, S10 | done |
 | **Documentação** | | | |
 | D01 | README e LEIA-ME com o sistema novo e prints | S11 | todo |
 | D02 | ARCHITECTURE, REQUIREMENTS, DESIGN e AGENTS | S11 | todo |
@@ -285,11 +285,11 @@ roteiros das outras personas mostram o fluxograma no cartão "Medir" e uma avali
 
 **Bloqueado por:** S08, S10
 
-**Status:** todo
+**Status:** done
 
-- [ ] `test_roteiros.py`, `test_pitch.py`, `test_acesso.py` e `test_matriz_v7.py` atualizados e verdes.
-- [ ] Os seis roteiros e o pitch passam de ponta a ponta no navegador, sem chave e sem internet.
-- [ ] `capturar_telas.py` captura as telas novas (fluxograma, recibo, qualidade, uso, escada, primeiros passos, tela de decisão) em `entregaveis/telas/` e `docs/prints/`.
+- [x] `test_roteiros.py`, `test_pitch.py`, `test_acesso.py` e `test_matriz_v7.py` atualizados e verdes.
+- [x] Os seis roteiros e o pitch passam de ponta a ponta no navegador, sem chave e sem internet. (Os passos da extensão, que abrem fora do app, não foram conferidos.)
+- [x] `capturar_telas.py` captura as telas novas (fluxograma, recibo, qualidade, uso, escada, primeiros passos, tela de decisão) em `entregaveis/telas/` e `docs/prints/`.
 
 ---
 

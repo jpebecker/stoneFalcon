@@ -6,6 +6,7 @@ escalada e dado pessoal fora dos marcadores. Limiares são premissas; os número
 from __future__ import annotations
 
 import json
+import re
 
 from sqlmodel import Session, select
 
@@ -69,23 +70,17 @@ def _meta(i: str, nome: str, id_nome: str, valor, texto: str, alvo: str, sit: st
     return {"id": i, "nome": nome, "id_nome": id_nome, "valor": valor, "texto": texto, "alvo": alvo, "situacao": sit}
 
 
-# ids aleatórios só com dígitos se parecem com telefone: os campos de identificador ficam fora da varredura
-CAMPOS_DE_ID = ("id", "execucao", "alerta", "pedido", "rotina", "hash", "recibo_hash", "hash_blueprint")
-
-
-def _sem_ids(v):
-    if isinstance(v, dict):
-        return {k: _sem_ids(x) for k, x in v.items() if k not in CAMPOS_DE_ID}
-    if isinstance(v, list):
-        return [_sem_ids(x) for x in v]
-    return v
+# Os ids da plataforma (uuid4().hex com 10 ou 12 caracteres) e os hashes (32+) têm trechos só com dígitos que se parecem
+# com telefone: saem do texto antes da varredura.
+# shortcut: um telefone de 10 dígitos escrito sem nenhuma pontuação também fica fora; CPF (11) continua sendo achado.
+ID_DA_PLATAFORMA = re.compile(r"(?<![0-9A-Za-z])(?:[0-9a-f]{32,}|[0-9a-f]{12}|[0-9a-f]{10})(?![0-9A-Za-z])")
 
 
 def _vazamentos(s: Session, execs: list[rm.Execucao]) -> int:
     """Dados pessoais achados em claro no que fica guardado: a trilha e as execuções (entrada, passos, resultado)."""
     guardado = [e.dados for e in s.exec(select(EventoAuditoria))] + [[e.entrada, e.passos, e.resultado] for e in execs]
     return sum(x["quantidade"] for v in guardado
-               for x in guardrails.mascarar(json.dumps(_sem_ids(v), ensure_ascii=False))[2])
+               for x in guardrails.mascarar(ID_DA_PLATAFORMA.sub("id", json.dumps(v, ensure_ascii=False)))[2])
 
 
 def _metas_da_area(s: Session, area: str, execs: list[rm.Execucao], recentes: list[rm.Execucao], serie: list[dict],

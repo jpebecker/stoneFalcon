@@ -5,7 +5,7 @@ Importado ao fim de `catalogo.py` (como `criadores.py`); a Helena é quem aprese
 """
 from __future__ import annotations
 
-from .catalogo import Passo, Roteiro, _as_is, _ctx, _medir, _min
+from .catalogo import Passo, Roteiro, _as_is, _ctx, _decisao, _medir, _min, _piloto
 
 _PLANILHA = "local:pedidos-troca"
 _PROCESSO_PLANILHA = "{processo:Troca de maquininha pela planilha}"
@@ -51,11 +51,12 @@ PITCH = Roteiro(
               {"descricao": "Ler a planilha de pedidos de troca de maquininha e tratar o primeiro pedido pendente: conferir cadastro, "
                             "regra de troca e estoque, abrir o chamado na logística e avisar o lojista. Levo uns 12 minutos.",
                "fonte": {"tipo": "planilha", "url": _PLANILHA}, "nome_agente": "Analista de trocas de maquininha"}),
-        Passo("processo", "Transformar em processo e publicar", "thiago", "/estudio",
-              "Clique em “Transformar em processo”, confira os blocos (em paralelo, com o aviso ao canal) e publique.",
+        Passo("processo", "Transformar em processo", "thiago", "/estudio",
+              "Clique em “Transformar em processo” e confira os blocos (em paralelo, com o aviso ao canal). A publicação vem depois do teste.",
               "[v8: processos] O processo é o fluxo de blocos: dados em paralelo, o agente, o chamado e o aviso. A aprovação humana e as ações ficam à vista."),
-        Passo("testar", "Testar o processo e ver o balanceador", "thiago", "/processos/novo",
-              "Rode o teste e abra “Como o agente decidiu” no bloco do agente: nível de esforço, candidatos e motivo.",
+        Passo("testar", "Testar, ver o balanceador e publicar", "thiago", "/processos/novo",
+              "Rode o teste e abra “Como o agente decidiu”. Depois clique em “Publicar” (o processo fica em rascunho), publique em "
+              "Agentes os três agentes que ele usa e volte ao processo para “Publicar v1”.",
               "[v7: balanceador] O balanceador manda cada bloco com IA ao modelo mais barato que dá conta, de qualquer provedor. Só o Claude roda de verdade; "
               "os outros são simulados e têm selo.",
               {"entrada": {"planilha": _PLANILHA}}),
@@ -89,5 +90,7 @@ PITCH = Roteiro(
               "Mostre o custo e o retorno por processo, abra os agentes dentro de um deles e exporte a tabela para uma planilha.",
               "[v8: finanças por processo] O gasto vem das execuções: por processo, com os agentes por dentro, por provedor e por modelo. O botão exporta "
               "a tabela para uma planilha do próprio plugin."),
-        _medir("helena", "Fechamos no cartão do Thiago: tempo medido do processo, a rotina semanal sem ninguém disparar e a origem de cada número."),
+        _medir("helena", "O cartão do Thiago: tempo medido do processo, a rotina semanal sem ninguém disparar e a origem de cada número."),
+        _piloto("[v8.4: piloto simulado] E em escala? Três meses simulados em Atendimento e Risco, com atrito: erro pego e corrigido."),
+        _decisao("[v8.4: decisão] No mês 9 o board vê as metas de saída e a recomendação: democratizar sem descentralizar o controle."),
     ), duracao_min=10)

@@ -250,7 +250,7 @@ export type ValidacaoProcesso =
       estimativa: Estimativa & { duracao_ms: number }; blocos?: Record<string, string[]> };
 
 export type Alerta = {
-  id: string; regra: string; severidade: "atencao" | "critico"; agente_id: string | null; processo_id?: string | null; conector: string | null;
+  id: string; regra: string; severidade: "info" | "atencao" | "critico"; agente_id: string | null; processo_id?: string | null; conector: string | null;
   titulo: string; detalhe: string; destinatarios: string[]; ocorrencias: number; aberto_em: string; atualizado_em: string;
   resolvido_em: string | null; lido?: boolean;
   tratando_por?: string | null; tratando_nome?: string | null; tratando_nota?: string | null; tratando_desde?: string | null;

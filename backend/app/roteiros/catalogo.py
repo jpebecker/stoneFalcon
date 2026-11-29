@@ -39,6 +39,7 @@ class Passo:
 # se uma tela mudar e o controle sumir, o roteiro não passa a apontar para o nada.
 ALVOS_CONHECIDOS = frozenset({
     "acao-montar",           # Estúdio: "Montar meu agente"
+    "acao-piloto",           # Início (CoE): "Simular os 3 meses do piloto"
     "acao-publicar",         # Estúdio e editor de processo: publicar
     "acao-executar",         # executar ou testar (agente, processo, Estúdio, editor)
     "acao-aprovar",          # Revisões: "Aprovar e publicar"
@@ -96,6 +97,21 @@ def _medir(persona: str, fala: str) -> Passo:
                  "Abra o cartão com o tempo e o custo da execução real e o ganho projetado.", fala)
 
 
+def _avaliar(persona: str, fala: str, acao: str = "Abra a execução mais recente e responda “Este retorno serviu?”.") -> Passo:
+    return Passo("avaliar", "Avaliar o retorno", persona, "/execucoes", acao, fala)
+
+
+def _piloto(fala: str) -> Passo:
+    return Passo("piloto", "Simular os 3 meses do piloto", "helena", "/",
+                 "No Início, clique em “Simular os 3 meses do piloto” e confirme. O selo “Piloto simulado” passa a aparecer em toda tela.",
+                 fala, alvo="acao-piloto")
+
+
+def _decisao(fala: str) -> Passo:
+    return Passo("decisao", "Decidir no mês 9", "helena", "/decisao",
+                 "Leia o quadro: o que o piloto mostrou, as 4 metas de saída por área e a recomendação.", fala)
+
+
 def _perguntas(persona: str) -> Passo:
     return Passo("perguntas", "Perguntas da Ferramenta", persona, "/perguntas?persona=" + persona,
                  "Mostre as perguntas prováveis sobre a ferramenta e a tela que serve de prova.",
@@ -133,6 +149,8 @@ LUCAS = Roteiro(
         Passo("alerta", "O alerta chega: veja e trate", "lucas", "/alertas",
               "Mostre o alerta crítico no sino e na tela de alertas: assuma com uma nota e use a ação do alerta.",
               "O dono do processo e a Engenharia recebem o alerta sozinhos; quem assume aparece como “em tratamento” para todos.", alvo="acao-alerta"),
+        _avaliar("marina", "Quem executou diz se serviu: a escalada vira nota de qualidade do processo.",
+                 "Abra a execução mais recente, responda 👎 e escolha o motivo “incompleto”."),
         Passo("pausar", "Pausa de emergência", "lucas", "/processos/{processo:Resposta a dúvidas de lojistas}",
               "Clique em “Pausar” e informe o motivo: um clique.",
               "A pausa também barra ações já pendentes.", alvo="acao-pausar"),
@@ -173,7 +191,9 @@ HELENA = Roteiro(
               {"cenario_alerta": True}, alvo="acao-alerta"),
         _medir("helena", "Consolidado dos quatro processos, com a origem de cada número."),
         _perguntas("helena"),
-    ), duracao_min=4)
+        _piloto("Para decidir a escala, o CoE olha três meses de piloto, com atrito: gerados aqui e marcados como simulados."),
+        _decisao("A recomendação sai por regra das metas: o board decide com os números e sabe de onde cada um vem."),
+    ), duracao_min=5)
 
 from .criadores import CARLA, MARINA, RAFAEL, THIAGO  # noqa: E402
 from .pitch import PITCH  # noqa: E402  (v8: o pitch tem módulo próprio)  (v8: os quatro criadores têm roteiro próprio)
