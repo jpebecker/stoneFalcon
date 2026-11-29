@@ -61,7 +61,7 @@ Regras para quem executa:
 | A06 | Payback redesenhado (foco no base) | A02 | done |
 | A07 | Valor potencial com números | A02 | done |
 | A08 | Arquitetura em tabela de blocos | A02 | done |
-| A09 | Slides do produto novo (qualidade, recibo, escada, onboarding) | A02 | todo |
+| A09 | Slides do produto novo (qualidade, recibo, escada, onboarding) | A02 | done |
 | A10 | Tela de decisão e o pedido | A05, A07 | todo |
 | A11 | Regerar, conferir e ensaiar | A03, A04, A06, A08, A09, A10 | todo |
 | **Ajustes de documentação** | | | |
@@ -265,11 +265,15 @@ fluxo técnico foi para o Anexo J. **Pendente (pessoas):** o teste de 30 s com a
 
 **Bloqueado por:** A02
 
-**Status:** todo
+**Status:** done
 
-- [ ] Cada slide com título-conclusão e ≤ 5 passos.
-- [ ] Prints atualizados por `capturar_telas.py`, não editados à mão.
-- [ ] Atrito do piloto (agente reprovado e corrigido) contado como prova da governança.
+- [x] Cada slide com título-conclusão e ≤ 5 passos.
+- [x] Prints atualizados por `capturar_telas.py`, não editados à mão.
+- [x] Atrito do piloto (agente reprovado e corrigido) contado como prova da governança.
+
+Notas da execução: usados os prints 22, 24, 25, 26 e 27 do S11 sem recapturar (a interface não mudou depois deles); o
+deck só recorta o trecho. Notas por versão e degraus vêm do sistema, via `exportar_fluxos.py`. A ordem segue o
+storyboard: recibo, qualidade, escada, onboarding.
 
 # A10: Tela de decisão e o pedido
 

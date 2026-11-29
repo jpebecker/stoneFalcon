@@ -1,4 +1,4 @@
-"""A04 e A07: grava fluxos.json com os fluxogramas AS IS × TO BE e as horas liberadas, com o piloto simulado ligado.
+"""A04, A07 e A09: grava fluxos.json com os fluxogramas, as horas liberadas, a nota por versão e a escada, com o piloto simulado.
 
 Pede ao próprio sistema (num banco temporário, sem chave e sem internet), então o slide e a demo mostram os mesmos números.
 Uso (na pasta backend):  uv run --frozen python ../entregaveis/gerador/exportar_fluxos.py
@@ -20,6 +20,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from app.main import app  # noqa: E402
 from app.observability.decisao import AREAS  # noqa: E402
+from app.plugins.degraus import DEGRAUS  # noqa: E402
 from app.tools.dados_ficticios import ELEGIVEIS  # noqa: E402
 
 HELENA = {"X-Usuario": "helena"}
@@ -38,7 +39,10 @@ with TestClient(app) as api:
         assert res["fluxo"] and res["fluxo"]["passos"] and res["fluxo"]["blocos"], roteiro
     # A07: o mês de Finanças só nas áreas do piloto, e o fluxograma de maior ganho da tela de decisão
     donos = [x for x in pedir("GET", "/financas/resumo?dias=30")["por_agente"] if x["area"] in AREAS]
-    maior = pedir("GET", "/decisao")["fluxo"]
+    decisao = pedir("GET", "/decisao")
+    maior = decisao["fluxo"]
+    saida["qualidade"] = decisao["qualidade"]   # a triagem reprovada e corrigida
+    saida["degraus"] = [DEGRAUS[n] for n in sorted(DEGRAUS)]
     saida["piloto"] = {"horas_liberadas": round(sum(x["horas_liberadas"] for x in donos), 1),
                        "ganho_brl": round(sum(x["ganho_brl"] for x in donos), 2),
                        "elegiveis": sum(ELEGIVEIS[a] for a in AREAS),
@@ -46,6 +50,6 @@ with TestClient(app) as api:
     assert saida["piloto"]["horas_liberadas"] > 0 and saida["piloto"]["fluxo"]["blocos"], "piloto"
 
 (AQUI / "fluxos.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-for k, v in saida.items():
-    f = v["fluxo"]
+for k in ("marina", "carla", "piloto"):
+    f = saida[k]["fluxo"]
     print(k, f["as_is_min"], "->", f["to_be_min"], "min")

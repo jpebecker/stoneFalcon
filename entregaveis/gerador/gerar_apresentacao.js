@@ -100,7 +100,7 @@ pres.defineSlideMaster({
   ],
 });
 
-const TOTAL = 19;      // slides principais (ordem em docs/STORYBOARD.md; sobe quando A03–A10 entrarem)
+const TOTAL = 23;      // slides principais (ordem em docs/STORYBOARD.md; sobe quando A10 entrar)
 const N_ANEXOS = 10;    // numerados à parte (A1…), fora da contagem principal
 function novo(master, secao, titulo) {
   slideAtual += 1;
@@ -203,11 +203,18 @@ function fluxograma(s, chave) {
 function marca(s, x, y, t) {   // ícone do StoneFalcon (o mesmo da extensão)
   s.addImage({ path: path.join(AQUI, "..", "..", "extensao", "icones", "icone128.png"), x, y, w: t, h: t, altText: "Ícone do StoneFalcon" });
 }
-function imagem(s, arq, x, y, w, alt) {
-  const h = w * 1119 / 2367;
+function imagem(s, arq, x, y, w, alt, recorte) {   // recorte [x, y, w, h] em pixels do print (2367 × 1119): mesma tela, só o trecho
+  const [px, py, pw, ph] = recorte || [0, 0, 2367, 1119], escala = w / pw, h = ph * escala;
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: HEX.linha }, line: { color: HEX.linha }, rectRadius: 0.06 });
-  s.addImage({ path: path.join(TELAS, arq), x, y, w, h, altText: alt });
+  const arquivo = { path: path.join(TELAS, arq), x, y, altText: alt };
+  s.addImage(recorte ? { ...arquivo, w: 2367 * escala, h: 1119 * escala, sizing: { type: "crop", x: px * escala, y: py * escala, w, h } } : { ...arquivo, w, h });
   return h;
+}
+function numerados(s, itens, x, y, dy, w) {   // passos numerados, um embaixo do outro
+  itens.forEach((passo, i) => {
+    circulo(s, x, y + i * dy, 0.46, String(i + 1));
+    txt(s, passo, { x: x + 0.62, y: y + i * dy - 0.07, w, h: 0.6, fontSize: 15, valign: "middle" });
+  });
 }
 const eixo = { catAxisLabelColor: HEX.cinza, valAxisLabelColor: HEX.cinza, catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt",
   catAxisLabelFontSize: 11, valAxisLabelFontSize: 11, valGridLine: { color: HEX.linha, size: 0.75 }, catGridLine: { style: "none" },
@@ -410,6 +417,52 @@ pres.addSection({ title: "Controle" });
     txt(s, d, { x: x + 0.15, y: y + 0.72, w: 2.2, h: 0.7, fontSize: 12, color: C.accent3 });
   });
   s.addNotes("[0:20] O criador não precisa lembrar de nada: dados pessoais viram marcadores, o agente usa a permissão de quem disparou, risco alto passa pela Segurança e a auditoria é encadeada. No print, a retenção de repasses espera o Rafael.");
+}
+
+// A09: as respostas novas à banca, na ordem de docs/STORYBOARD.md
+{
+  const s = novo("CONTEUDO", "Controle", "Todo resultado mostra em que o agente se baseou");
+  imagem(s, "24-recibo.png", 0.6, 1.7, 7.6, "Recibo de decisão da triagem: quem disparou, o que rodou e o selo Confere com a trilha", [402, 520, 1356, 599]);
+  numerados(s, ["Quem disparou e com que entrada, já mascarada", "Qual versão do desenho rodou", "Cada consulta, com a permissão usada",
+    "Quem aprovou a ação sensível, e quando", "O recibo confere com a trilha encadeada"], 8.6, 1.75, 0.9, 3.5);
+  s.addNotes("[0:20] Perguntaram baseado em quê o agente decide. Cada execução tem um recibo: quem disparou, qual versão, o que consultou, com que permissão e quem aprovou. Se alguém mexer no registro, a trilha acusa.");
+}
+{
+  const s = novo("CONTEUDO", "Controle", "A plataforma pega o agente ruim e o dono corrige");
+  txt(s, "Nota por versão (tela Saúde)", { x: 0.6, y: 1.45, w: 7, h: 0.3, fontSize: 13, bold: true, color: C.accent3 });
+  imagem(s, "25-qualidade.png", 0.6, 1.8, 7.4, "Saúde: triagem de chargebacks com a nota por versão", [408, 361, 947, 213]);
+  txt(s, "Adoção semanal por área (Finanças, aba Uso)", { x: 0.6, y: 3.9, w: 7, h: 0.3, fontSize: 13, bold: true, color: C.accent3 });
+  imagem(s, "26-uso.png", 0.6, 4.25, 7.4, "Adoção semanal de Atendimento e de Prevenção a Fraudes", [408, 641, 1267, 320]);
+  numerados(s, ["Quem usa avalia se o retorno serviu", "O dono revisa uma amostra por semana", "Cada versão ganha uma nota",
+    "Nota baixa abre um alerta ao dono", "A versão corrigida fecha o alerta"], 8.4, 1.85, 0.9, 3.7);
+  const [antes, depois] = [FLUXOS.qualidade.versoes[0], FLUXOS.qualidade.versoes[FLUXOS.qualidade.versoes.length - 1]];
+  const nota = (v) => { const x = br(v.nota); usos.push({ slide: slideAtual, chave: "qualidade.v" + v.versao, txt: x, rotulo: FLUXOS.qualidade.processo + ": nota da v" + v.versao, celula: "fluxos.json: qualidade.versoes", origem: "simulado" }); return x; };
+  txt(s, "No piloto, a triagem foi corrigida: nota " + nota(antes) + " → " + nota(depois) + ".",
+    { x: 8.4, y: 6.4, w: 4.4, h: 0.5, fontSize: 14, bold: true, color: C.text2 });
+  s.addNotes("[0:25] Quem usa avalia, o dono revisa uma amostra e cada versão ganha nota. No piloto simulado a triagem de chargebacks foi mal: a nota era " + nota(antes) + " de 100, o alerta abriu, o dono publicou outra versão, a nota foi a " + nota(depois) + " e o alerta fechou. É a governança funcionando. A adoção aparece por área, toda semana.");
+}
+{
+  const s = novo("CONTEUDO", "Controle", "Todo sistema tem um caminho de entrada, com risco e aprovador");
+  const cab = (x) => ({ text: x, options: { bold: true, color: HEX.branco, fill: { color: HEX.tinta } } });
+  const maiuscula = (x) => (x === "n8n" ? x : x[0].toUpperCase() + x.slice(1));
+  const rows = [[cab("Degrau"), cab("Risco"), cab("Quem aprova")]];
+  FLUXOS.degraus.forEach((d, i) => rows.push([{ text: i + 1 + " · " + maiuscula(d.nome), options: { bold: true } }, { text: maiuscula(d.risco) }, { text: maiuscula(d.aprova) }]));
+  s.addTable(rows, { x: 0.6, y: 1.65, w: 7.9, colW: [2.7, 0.9, 4.3], fontSize: 14, color: HEX.tinta, fontFace: "Calibri",
+    border: { type: "solid", color: HEX.linha, pt: 1 }, rowH: [0.45, 0.82, 0.82, 0.82, 0.82, 0.82], valign: "middle", margin: 0.08 });
+  imagem(s, "27-escada-de-integracao.png", 8.9, 1.69, 3.8, "Plugin Arquivos e Planilhas marcado como degrau 3, arquivo ou planilha", [408, 274, 621, 542]);
+  txt(s, "No piloto, a planilha de escalas do Atendimento entrou pelo degrau 3.", { x: 8.9, y: 5.2, w: 3.8, h: 0.7, fontSize: 14, bold: true, color: C.text2 });
+  s.addNotes("[0:20] E o sistema que não tem API? Entra por um degrau: API oficial, n8n, planilha ou pedido a uma pessoa, cada um com risco e aprovador. O último, robô de tela, está só documentado. Quanto mais frágil o caminho, mais controle.");
+}
+{
+  const s = novo("CONTEUDO", "Controle", "Quem nunca programou aprende fazendo, com guia na tela");
+  imagem(s, "22-primeiros-passos.png", 1.0, 1.5, 11.3, "Início da Marina com o roteiro guiado e o cartão Primeiros passos", [408, 293, 1912, 583]);
+  ["Guia do criador, aberto de dentro do produto", "Trilha de treinamento em módulos, com exercícios", "Primeiros passos e roteiro guiado na tela",
+    "Embaixadores em cada área (programa proposto)"].forEach((passo, i) => {
+    const x = 0.6 + i * 3.08;
+    circulo(s, x, 5.55, 0.46, String(i + 1));
+    txt(s, passo, { x: x + 0.58, y: 5.48, w: 2.3, h: 0.9, fontSize: 15 });
+  });
+  s.addNotes("[0:20] Como alguém que nunca programou aprende? Quatro apoios: o guia dentro do produto, uma trilha com exercícios, os primeiros passos e o roteiro guiado na tela, e um embaixador na área, que é um programa proposto.");
 }
 
 // Os 5 indicadores

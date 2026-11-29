@@ -27,83 +27,85 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 | 10 | declarado 1 → 0,9 min | Responde | fluxos.json: marina.fluxo.passos.responder | simulado |
 | 10 | 5,8 | Resposta a dúvidas de lojistas: delta_min | fluxos.json: marina.fluxo.delta_min | estimado (agente) + hipótese (conferência humana) |
 | 10 | 81% | Tempo liberado | fluxos.json: marina.fluxo.delta_pct | estimado (agente) + hipótese (conferência humana) |
-| 12 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
-| 13 | 163 | Horas liberadas em 30 dias | fluxos.json: piloto.horas_liberadas | simulado |
-| 13 | R$ 3,7 mil | Tempo liberado que vira ganho, em 30 dias | fluxos.json: piloto.ganho_brl | simulado |
-| 13 | 62 | Pessoas elegíveis no piloto | fluxos.json: piloto.elegiveis | simulado |
-| 13 | 6.000 | Colaboradores com acesso | Premissas!D18 | Documento da equipe |
-| 13 | 22 | Triagem de chargebacks: as_is_min | fluxos.json: piloto.fluxo.as_is_min | simulado |
-| 13 | 4 | Triagem de chargebacks: to_be_min | fluxos.json: piloto.fluxo.to_be_min | medido (agente) + hipótese (conferência humana) |
-| 13 | 25 | Triagem de chargebacks: as_is_declarado_min | fluxos.json: piloto.fluxo.as_is_declarado_min | simulado |
-| 13 | 50% | Fração do tempo liberado que vira ganho real | Premissas!D28 | Premissa a validar |
-| 13 | R$ 45,00 | Custo da hora de trabalho (salário + encargos, média) | Premissas!D27 | Premissa a validar |
-| 14 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
-| 14 | 2 | Cascata: conectores entregues antes do piloto | Resumo para slides!C49 | Premissas |
-| 14 | R$ 690 mil | Investimento inicial (desenvolvimento + implantação + 15%) | Resumo para slides!C5 | Investimento (CAPEX)!D14 |
-| 14 | 3 | Cascata: desenvolvedores | Resumo para slides!C44 | Premissas |
-| 14 | 1 | Cascata: gerentes de projeto | Resumo para slides!C45 | Premissas |
-| 14 | 1 | Cascata: analistas de qualidade | Resumo para slides!C46 | Premissas |
-| 14 | 5 | Cascata: meses de desenvolvimento + implantação | Resumo para slides!C47 | Premissas |
-| 14 | 15% | Cascata: contingência sobre o desenvolvimento | Resumo para slides!C48 | Premissas |
-| 14 | R$ 150 mil | Cascata: conectores antes do piloto | Resumo para slides!C41 | Investimento (CAPEX)!E32 (parcela) |
-| 14 | R$ 68,7 mil | Cascata: operação durante o piloto | Resumo para slides!C42 | Investimento (CAPEX)!E32 (parcela) |
-| 14 | R$ 22,9 mil | Operação mensal (hospedagem + sustentação) | Resumo para slides!C8 | Operação (OPEX)!C10 |
-| 14 | R$ 908,7 mil | Pedido: tranche 1 (plataforma + 2 conectores + piloto) | Resumo para slides!C31 | Investimento (CAPEX)!E32 |
-| 14 | R$ 150 mil | Tranche 2: conectores restantes | Resumo para slides!C43 | Investimento (CAPEX)!E33 |
-| 14 | 2 | Cascata: conectores da tranche 2 | Resumo para slides!C51 | Premissas |
-| 14 | 4 | Cascata: conectores no pacote | Resumo para slides!C50 | Premissas |
-| 14 | R$ 0,99 mi | Investimento total | Resumo para slides!C7 | Motor (Base) |
-| 14 | R$ 0,91 mi | Pedido: tranche 1 (plataforma + 2 conectores + piloto) | Resumo para slides!C31 | Investimento (CAPEX)!E32 |
-| 15 | mês 21 | Payback do cenário Base (mês) | Resumo para slides!C14 | Cenários!B13 |
-| 15 | mês 11 | Payback do Otimista (mês) | Resumo para slides!C23 | Cenários!D13 |
-| 15 | mês 17 | Payback do Base medido (mês) | Resumo para slides!C18 | Cenários!E13 |
-| 15 | R$ 0,77 mi | VPL do cenário Base (36 meses, 12% a.a.) | Resumo para slides!C15 | Cenários!B14 |
-| 15 | 57% | TIR anual do cenário Base | Resumo para slides!C16 | Cenários!B15 |
-| 15 | 25% | Fração que usa agentes ao fim da rampa | Premissas!D19 | Premissa a validar |
-| 15 | 15% | Adoção mínima para se pagar em 36 meses (acumulado ≥ 0) | Resumo para slides!C24 | Cenários!B35 |
-| 16 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
-| 17 | R$ 0,91 mi | Pedido: tranche 1 (plataforma + 2 conectores + piloto) | Resumo para slides!C31 | Investimento (CAPEX)!E32 |
-| 17 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
-| 17 | 25% | Fração que usa agentes ao fim da rampa | Premissas!D19 | Premissa a validar |
-| 20 | R$ 690.000 | Desenvolvimento + implantação, com contingência | Premissas!D9 | Documento da equipe |
-| 20 | R$ 300.000 | Pacote de módulos de integração (conectores do catálogo) | Premissas!D10 | Documento da equipe |
-| 20 | R$ 6.900 | Hospedagem + domínio + n8n (teto da faixa R$ 2,8 a 6,9 mil) | Premissas!D14 | Documento da equipe |
-| 20 | R$ 16.000 | Time de sustentação | Premissas!D15 | Documento da equipe |
-| 20 | 6.000 pessoas | Colaboradores com acesso | Premissas!D18 | Documento da equipe |
-| 20 | 25,0% | Fração que usa agentes ao fim da rampa | Premissas!D19 | Premissa a validar |
-| 20 | 12 meses | Meses até atingir a adoção-alvo | Premissas!D20 | Premissa a validar |
-| 20 | 1 exec/dia | Execuções de agente por usuário ativo por dia útil | Premissas!D21 | Premissa a validar |
-| 20 | 22 dias | Dias úteis por mês | Premissas!D22 | Documento da equipe |
-| 20 | 10 min | Tempo da tarefa feita à mão (média) | Premissas!D25 | Premissa a validar |
-| 20 | 2 min | Tempo que a pessoa ainda gasta conferindo o resultado | Premissas!D26 | Premissa a validar |
-| 20 | R$ 45,00 | Custo da hora de trabalho (salário + encargos, média) | Premissas!D27 | Premissa a validar |
-| 20 | 50,0% | Fração do tempo liberado que vira ganho real | Premissas!D28 | Premissa a validar |
-| 20 | R$ 0,030 | Custo de tokens por execução de agente | Premissas!D29 | Premissa a validar |
-| 20 | 12,0% | Taxa de desconto (custo de capital) | Premissas!D33 | Premissa a validar |
-| 20 | R$ 5,52 | Dólar usado no modelo (igual ao protótipo) | Premissas!D43 | Documento da equipe |
-| 24 | R$ 5 mil | Δ VPL com custo de tokens +20% | Resumo para slides, tabela do gráfico 3 (Sensibilidade!L) | Sensibilidade |
-| 24 | não se paga em 36 meses | Payback do Conservador | Resumo para slides!C21 | Cenários!C13 |
-| 24 | −R$ 0,77 mi | VPL do Conservador | Resumo para slides!C20 | Cenários!C14 |
-| 24 | R$ 0,24 mi | diferença 36m | derivado de Resumo para slides!C27, Resumo para slides!C28 | conta simples no slide |
-| 24 | R$ 0,53 | Copilot Studio: custo por execução | Resumo para slides!C30 | Construir × comprar!C6 |
-| 24 | 31× | múltiplo | derivado de Resumo para slides!C30, Resumo para slides!C10 | conta simples no slide |
-| 24 | 1,5× | Volume em que construir empata com o Copilot (× o Base) | Resumo para slides!C29 | Construir × comprar!C17 |
-| 27 | R$ 0,99 mi | Investimento total | Resumo para slides!C7 | Motor (Base) |
-| 27 | R$ 690 mil | Investimento inicial (desenvolvimento + implantação + 15%) | Resumo para slides!C5 | Investimento (CAPEX)!D14 |
-| 27 | R$ 300 mil | Módulos de integração (4 conectores) | Resumo para slides!C6 | Investimento (CAPEX)!E24 |
-| 27 | R$ 22,9 mil | Operação mensal (hospedagem + sustentação) | Resumo para slides!C8 | Operação (OPEX)!C10 |
-| 27 | 1% | Tokens no custo total: menor entre os cenários | Resumo para slides!C11 | Cenários (linha 20) |
-| 27 | 4% | Tokens no custo total: maior entre os cenários | Resumo para slides!C12 | Cenários (linha 20) |
-| 27 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
-| 27 | R$ 0,017 | Custo de tokens por execução: modelado (agentes da demo) | Resumo para slides!C10 | Tokens!D40 |
-| 27 | R$ 0,030 | Custo de tokens por execução: premissa do Base | Resumo para slides!C9 | Premissas |
-| 28 | mês 21 | Payback do cenário Base (mês) | Resumo para slides!C14 | Cenários!B13 |
-| 28 | R$ 0,77 mi | VPL do cenário Base (36 meses, 12% a.a.) | Resumo para slides!C15 | Cenários!B14 |
-| 28 | mês 17 | Payback do Base medido (mês) | Resumo para slides!C18 | Cenários!E13 |
-| 28 | R$ 1,41 mi | VPL do Base medido | Resumo para slides!C19 | Cenários!E14 |
-| 28 | mês 11 | Payback do Otimista (mês) | Resumo para slides!C23 | Cenários!D13 |
-| 28 | R$ 4,22 mi | VPL do Otimista | Resumo para slides!C22 | Cenários!D14 |
+| 13 | 43 | Triagem de chargebacks: nota da v1 | fluxos.json: qualidade.versoes | simulado |
+| 13 | 87 | Triagem de chargebacks: nota da v2 | fluxos.json: qualidade.versoes | simulado |
+| 16 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
+| 17 | 163 | Horas liberadas em 30 dias | fluxos.json: piloto.horas_liberadas | simulado |
+| 17 | R$ 3,7 mil | Tempo liberado que vira ganho, em 30 dias | fluxos.json: piloto.ganho_brl | simulado |
+| 17 | 62 | Pessoas elegíveis no piloto | fluxos.json: piloto.elegiveis | simulado |
+| 17 | 6.000 | Colaboradores com acesso | Premissas!D18 | Documento da equipe |
+| 17 | 22 | Triagem de chargebacks: as_is_min | fluxos.json: piloto.fluxo.as_is_min | simulado |
+| 17 | 4 | Triagem de chargebacks: to_be_min | fluxos.json: piloto.fluxo.to_be_min | medido (agente) + hipótese (conferência humana) |
+| 17 | 25 | Triagem de chargebacks: as_is_declarado_min | fluxos.json: piloto.fluxo.as_is_declarado_min | simulado |
+| 17 | 50% | Fração do tempo liberado que vira ganho real | Premissas!D28 | Premissa a validar |
+| 17 | R$ 45,00 | Custo da hora de trabalho (salário + encargos, média) | Premissas!D27 | Premissa a validar |
+| 18 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
+| 18 | 2 | Cascata: conectores entregues antes do piloto | Resumo para slides!C49 | Premissas |
+| 18 | R$ 690 mil | Investimento inicial (desenvolvimento + implantação + 15%) | Resumo para slides!C5 | Investimento (CAPEX)!D14 |
+| 18 | 3 | Cascata: desenvolvedores | Resumo para slides!C44 | Premissas |
+| 18 | 1 | Cascata: gerentes de projeto | Resumo para slides!C45 | Premissas |
+| 18 | 1 | Cascata: analistas de qualidade | Resumo para slides!C46 | Premissas |
+| 18 | 5 | Cascata: meses de desenvolvimento + implantação | Resumo para slides!C47 | Premissas |
+| 18 | 15% | Cascata: contingência sobre o desenvolvimento | Resumo para slides!C48 | Premissas |
+| 18 | R$ 150 mil | Cascata: conectores antes do piloto | Resumo para slides!C41 | Investimento (CAPEX)!E32 (parcela) |
+| 18 | R$ 68,7 mil | Cascata: operação durante o piloto | Resumo para slides!C42 | Investimento (CAPEX)!E32 (parcela) |
+| 18 | R$ 22,9 mil | Operação mensal (hospedagem + sustentação) | Resumo para slides!C8 | Operação (OPEX)!C10 |
+| 18 | R$ 908,7 mil | Pedido: tranche 1 (plataforma + 2 conectores + piloto) | Resumo para slides!C31 | Investimento (CAPEX)!E32 |
+| 18 | R$ 150 mil | Tranche 2: conectores restantes | Resumo para slides!C43 | Investimento (CAPEX)!E33 |
+| 18 | 2 | Cascata: conectores da tranche 2 | Resumo para slides!C51 | Premissas |
+| 18 | 4 | Cascata: conectores no pacote | Resumo para slides!C50 | Premissas |
+| 18 | R$ 0,99 mi | Investimento total | Resumo para slides!C7 | Motor (Base) |
+| 18 | R$ 0,91 mi | Pedido: tranche 1 (plataforma + 2 conectores + piloto) | Resumo para slides!C31 | Investimento (CAPEX)!E32 |
+| 19 | mês 21 | Payback do cenário Base (mês) | Resumo para slides!C14 | Cenários!B13 |
+| 19 | mês 11 | Payback do Otimista (mês) | Resumo para slides!C23 | Cenários!D13 |
+| 19 | mês 17 | Payback do Base medido (mês) | Resumo para slides!C18 | Cenários!E13 |
+| 19 | R$ 0,77 mi | VPL do cenário Base (36 meses, 12% a.a.) | Resumo para slides!C15 | Cenários!B14 |
+| 19 | 57% | TIR anual do cenário Base | Resumo para slides!C16 | Cenários!B15 |
+| 19 | 25% | Fração que usa agentes ao fim da rampa | Premissas!D19 | Premissa a validar |
+| 19 | 15% | Adoção mínima para se pagar em 36 meses (acumulado ≥ 0) | Resumo para slides!C24 | Cenários!B35 |
+| 20 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
+| 21 | R$ 0,91 mi | Pedido: tranche 1 (plataforma + 2 conectores + piloto) | Resumo para slides!C31 | Investimento (CAPEX)!E32 |
+| 21 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
+| 21 | 25% | Fração que usa agentes ao fim da rampa | Premissas!D19 | Premissa a validar |
+| 24 | R$ 690.000 | Desenvolvimento + implantação, com contingência | Premissas!D9 | Documento da equipe |
+| 24 | R$ 300.000 | Pacote de módulos de integração (conectores do catálogo) | Premissas!D10 | Documento da equipe |
+| 24 | R$ 6.900 | Hospedagem + domínio + n8n (teto da faixa R$ 2,8 a 6,9 mil) | Premissas!D14 | Documento da equipe |
+| 24 | R$ 16.000 | Time de sustentação | Premissas!D15 | Documento da equipe |
+| 24 | 6.000 pessoas | Colaboradores com acesso | Premissas!D18 | Documento da equipe |
+| 24 | 25,0% | Fração que usa agentes ao fim da rampa | Premissas!D19 | Premissa a validar |
+| 24 | 12 meses | Meses até atingir a adoção-alvo | Premissas!D20 | Premissa a validar |
+| 24 | 1 exec/dia | Execuções de agente por usuário ativo por dia útil | Premissas!D21 | Premissa a validar |
+| 24 | 22 dias | Dias úteis por mês | Premissas!D22 | Documento da equipe |
+| 24 | 10 min | Tempo da tarefa feita à mão (média) | Premissas!D25 | Premissa a validar |
+| 24 | 2 min | Tempo que a pessoa ainda gasta conferindo o resultado | Premissas!D26 | Premissa a validar |
+| 24 | R$ 45,00 | Custo da hora de trabalho (salário + encargos, média) | Premissas!D27 | Premissa a validar |
+| 24 | 50,0% | Fração do tempo liberado que vira ganho real | Premissas!D28 | Premissa a validar |
+| 24 | R$ 0,030 | Custo de tokens por execução de agente | Premissas!D29 | Premissa a validar |
+| 24 | 12,0% | Taxa de desconto (custo de capital) | Premissas!D33 | Premissa a validar |
+| 24 | R$ 5,52 | Dólar usado no modelo (igual ao protótipo) | Premissas!D43 | Documento da equipe |
+| 28 | R$ 5 mil | Δ VPL com custo de tokens +20% | Resumo para slides, tabela do gráfico 3 (Sensibilidade!L) | Sensibilidade |
 | 28 | não se paga em 36 meses | Payback do Conservador | Resumo para slides!C21 | Cenários!C13 |
 | 28 | −R$ 0,77 mi | VPL do Conservador | Resumo para slides!C20 | Cenários!C14 |
+| 28 | R$ 0,24 mi | diferença 36m | derivado de Resumo para slides!C27, Resumo para slides!C28 | conta simples no slide |
+| 28 | R$ 0,53 | Copilot Studio: custo por execução | Resumo para slides!C30 | Construir × comprar!C6 |
+| 28 | 31× | múltiplo | derivado de Resumo para slides!C30, Resumo para slides!C10 | conta simples no slide |
+| 28 | 1,5× | Volume em que construir empata com o Copilot (× o Base) | Resumo para slides!C29 | Construir × comprar!C17 |
+| 31 | R$ 0,99 mi | Investimento total | Resumo para slides!C7 | Motor (Base) |
+| 31 | R$ 690 mil | Investimento inicial (desenvolvimento + implantação + 15%) | Resumo para slides!C5 | Investimento (CAPEX)!D14 |
+| 31 | R$ 300 mil | Módulos de integração (4 conectores) | Resumo para slides!C6 | Investimento (CAPEX)!E24 |
+| 31 | R$ 22,9 mil | Operação mensal (hospedagem + sustentação) | Resumo para slides!C8 | Operação (OPEX)!C10 |
+| 31 | 1% | Tokens no custo total: menor entre os cenários | Resumo para slides!C11 | Cenários (linha 20) |
+| 31 | 4% | Tokens no custo total: maior entre os cenários | Resumo para slides!C12 | Cenários (linha 20) |
+| 31 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
+| 31 | R$ 0,017 | Custo de tokens por execução: modelado (agentes da demo) | Resumo para slides!C10 | Tokens!D40 |
+| 31 | R$ 0,030 | Custo de tokens por execução: premissa do Base | Resumo para slides!C9 | Premissas |
+| 32 | mês 21 | Payback do cenário Base (mês) | Resumo para slides!C14 | Cenários!B13 |
+| 32 | R$ 0,77 mi | VPL do cenário Base (36 meses, 12% a.a.) | Resumo para slides!C15 | Cenários!B14 |
+| 32 | mês 17 | Payback do Base medido (mês) | Resumo para slides!C18 | Cenários!E13 |
+| 32 | R$ 1,41 mi | VPL do Base medido | Resumo para slides!C19 | Cenários!E14 |
+| 32 | mês 11 | Payback do Otimista (mês) | Resumo para slides!C23 | Cenários!D13 |
+| 32 | R$ 4,22 mi | VPL do Otimista | Resumo para slides!C22 | Cenários!D14 |
+| 32 | não se paga em 36 meses | Payback do Conservador | Resumo para slides!C21 | Cenários!C13 |
+| 32 | −R$ 0,77 mi | VPL do Conservador | Resumo para slides!C20 | Cenários!C14 |
 
-Os 5 indicadores aparecem no slide 12 com os nomes exatos dos critérios: Tempo de execução, Custo operacional, Produtividade, Taxa de erros e ROI.
+Os 5 indicadores aparecem no slide 16 com os nomes exatos dos critérios: Tempo de execução, Custo operacional, Produtividade, Taxa de erros e ROI.

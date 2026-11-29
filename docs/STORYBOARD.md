@@ -2,11 +2,13 @@
 
 **Estado:** aprovado em 28/11/2026 e aplicado no gerador (ver [`PLANO-SLIDES-PILOTO.md`](PLANO-SLIDES-PILOTO.md)).
 
-**Enquanto os outros tickets não entram:** o deck tem 19 slides principais e 7 min 35 s de notas. O A05 já entrou: o
-slide 18 desta tabela é a cascata do pedido, e o custo em 36 meses está no Anexo H.
-O A06 também: o payback destaca o base, e os 4 cenários estão no Anexo I.
-O A07 também: o slide 17 mostra as horas do piloto simulado e o fluxograma da triagem.
-O A08 também: o slide 7 é a tabela de blocos de `ARCHITECTURE.md`, e o fluxo técnico está no Anexo J.
+**Estado do deck (A09):** 23 slides principais e 9 min de notas. Falta o slide 21 (A10).
+
+- A05: o slide 18 é a cascata do pedido; o custo em 36 meses está no Anexo H.
+- A06: o payback destaca o base; os 4 cenários estão no Anexo I.
+- A07: o slide 17 mostra as horas do piloto simulado e o fluxograma da triagem.
+- A08: o slide 7 é a tabela de blocos de `ARCHITECTURE.md`; o fluxo técnico está no Anexo J.
+- A09: os slides 12 a 15 são recibo, qualidade, escada de integração e onboarding.
 
 ## Contexto
 

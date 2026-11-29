@@ -190,6 +190,52 @@
    "origem_to_be": "estimado (agente) + hipótese (conferência humana)"
   }
  },
+ "qualidade": {
+  "titulo": "A governança pegou o erro: a nota da triagem foi de 43 para 87",
+  "processo": "Triagem de chargebacks",
+  "versoes": [
+   {
+    "versao": 1,
+    "nota": 43
+   },
+   {
+    "versao": 2,
+    "nota": 87
+   }
+  ]
+ },
+ "degraus": [
+  {
+   "nome": "API oficial",
+   "risco": "baixo",
+   "aprova": "criador da área ou Engenharia; dado sensível passa pela Segurança",
+   "saude": "erro e latência medidos por conector"
+  },
+  {
+   "nome": "n8n",
+   "risco": "médio",
+   "aprova": "Engenharia de Plataforma",
+   "saude": "a falha do fluxo conta como falha do conector; o que acontece dentro do fluxo não aparece"
+  },
+  {
+   "nome": "arquivo/planilha",
+   "risco": "médio",
+   "aprova": "dono do dado na área",
+   "saude": "só a falha de leitura aparece; dado desatualizado não gera alerta"
+  },
+  {
+   "nome": "pedido humano",
+   "risco": "alto",
+   "aprova": "analista de IA e dono do processo",
+   "saude": "depende de uma pessoa: fila e demora não são medidas como latência de sistema"
+  },
+  {
+   "nome": "RPA (fora do protótipo)",
+   "risco": "alto",
+   "aprova": "não disponível",
+   "saude": "quebra quando a tela do sistema muda"
+  }
+ ],
  "piloto": {
   "horas_liberadas": 162.5,
   "ganho_brl": 3659.4,
