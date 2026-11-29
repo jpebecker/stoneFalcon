@@ -189,5 +189,149 @@
    "origem_as_is": "hipótese",
    "origem_to_be": "estimado (agente) + hipótese (conferência humana)"
   }
+ },
+ "piloto": {
+  "horas_liberadas": 162.5,
+  "ganho_brl": 3659.4,
+  "elegiveis": 62,
+  "processo": "Triagem de chargebacks",
+  "fluxo": {
+   "passos": [
+    {
+     "id": "exportar",
+     "titulo": "Exporta as contestações",
+     "quem": "Analista de risco",
+     "sistema": "Transações",
+     "minutos": 5,
+     "origem": "hipotese",
+     "minutos_medido": 4.4,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "cruzar",
+     "titulo": "Cruza com o cadastro",
+     "quem": "Analista de risco",
+     "sistema": "Backoffice",
+     "minutos": 5,
+     "origem": "hipotese",
+     "minutos_medido": 4.4,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "politica",
+     "titulo": "Consulta a política de risco",
+     "quem": "Analista de risco",
+     "sistema": "Wiki",
+     "minutos": 4,
+     "origem": "hipotese",
+     "minutos_medido": 3.52,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "decidir",
+     "titulo": "Decide",
+     "quem": "Analista de risco",
+     "sistema": "Planilha",
+     "minutos": 6,
+     "origem": "hipotese",
+     "minutos_medido": 5.28,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "chamado",
+     "titulo": "Abre o chamado",
+     "quem": "Analista de risco",
+     "sistema": "Central de chamados",
+     "minutos": 2,
+     "origem": "hipotese",
+     "minutos_medido": 1.76,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "bloqueio",
+     "titulo": "Pede o bloqueio por e-mail",
+     "quem": "Analista de risco",
+     "sistema": "E-mail",
+     "minutos": 3,
+     "origem": "hipotese",
+     "minutos_medido": 2.64,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    }
+   ],
+   "as_is_declarado_min": 25,
+   "blocos": [
+    {
+     "id": "regra",
+     "tipo": "dados",
+     "titulo": "Consultar o passo a passo de fraude",
+     "substitui": []
+    },
+    {
+     "id": "cadastro",
+     "tipo": "dados",
+     "titulo": "Consultar cadastro do lojista",
+     "substitui": [
+      "cruzar"
+     ]
+    },
+    {
+     "id": "contestacoes",
+     "tipo": "dados",
+     "titulo": "Levantar contestações da semana",
+     "substitui": [
+      "exportar"
+     ]
+    },
+    {
+     "id": "analise",
+     "tipo": "agente",
+     "titulo": "Avaliar o risco do caso",
+     "substitui": [
+      "politica",
+      "decidir"
+     ]
+    },
+    {
+     "id": "risco_alto",
+     "tipo": "condicao",
+     "titulo": "O risco é alto?",
+     "substitui": []
+    },
+    {
+     "id": "chamado",
+     "tipo": "plugin",
+     "titulo": "Abrir chamado na fila de risco",
+     "substitui": [
+      "chamado"
+     ]
+    },
+    {
+     "id": "retencao",
+     "tipo": "plugin",
+     "titulo": "Reter repasses (pede sua confirmação)",
+     "substitui": [
+      "bloqueio"
+     ]
+    },
+    {
+     "id": "sem_risco",
+     "tipo": "saida",
+     "titulo": "Sem risco alto: seguir o acompanhamento",
+     "substitui": []
+    }
+   ],
+   "as_is_min": 22.0,
+   "to_be_min": 4.02,
+   "delta_min": 17.98,
+   "delta_pct": 0.8173,
+   "origem_as_is": "simulado",
+   "origem_to_be": "medido (agente) + hipótese (conferência humana)"
+  }
  }
 }

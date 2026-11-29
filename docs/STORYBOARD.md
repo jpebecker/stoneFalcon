@@ -5,6 +5,7 @@
 **Enquanto os outros tickets não entram:** o deck tem 19 slides principais e 7 min 35 s de notas. O A05 já entrou: o
 slide 18 desta tabela é a cascata do pedido, e o custo em 36 meses está no Anexo H.
 O A06 também: o payback destaca o base, e os 4 cenários estão no Anexo I.
+O A07 também: o slide 17 mostra as horas do piloto simulado e o fluxograma da triagem.
 
 ## Contexto
 
@@ -56,7 +57,7 @@ A escala só vem se as metas passarem. No mês 9, o board decide olhando uma tel
 | 14 | Todo sistema tem um caminho de entrada, com risco e aprovador | Controle | novo | A09 | 0:20 |
 | 15 | Quem nunca programou aprende fazendo, com guia na tela | Autonomia | novo | A09 | 0:20 |
 | 16 | A própria plataforma mede os cinco indicadores, por agente e por área | Controle | 16 | A02 | 0:20 |
-| 17 | O tempo liberado nas áreas vira valor medido | Autonomia | 19 | A07 | 0:30 |
+| 17 | No piloto, duas áreas liberam 163 horas de trabalho por mês | Autonomia | 19 | A07 | 0:30 |
 | **Fim: o pedido** | | | | | |
 | 18 | O pedido paga a construção e três meses de prova | Controle | 13 | A05 | 0:30 |
 | 19 | O investimento se paga no mês 21, com folga na adoção | Controle | 14 | A06 | 0:30 |
@@ -110,7 +111,7 @@ Saem do corpo dos slides e vão para as notas:
   o cenário conservador (15% de adoção) não se paga. A fala certa: "o equilíbrio é perto de 15% de adoção; a premissa
   é 25%".
 - O plano sugere "90% do investimento é o time". **Não usar:** a planilha não tem essa célula.
-- Os títulos 13, 17 e 21 são provisórios. O número e a frase final saem de A07, A09 e A10.
+- Os títulos 13 e 21 são provisórios. O número e a frase final saem de A07, A09 e A10.
 - O título 4 mudou no A03: o relatório de Stanford diz que o uso de agentes ainda é inicial, então não dá para dizer
   que "o mercado adota agentes".
 - Número de mercado passa por `REF()`, com URL, data de publicação e data de conferência (Anexo B).

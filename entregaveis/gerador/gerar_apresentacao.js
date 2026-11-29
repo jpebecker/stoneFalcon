@@ -113,9 +113,9 @@ function novo(master, secao, titulo) {
 }
 function subtitulo(s, texto, cor = C.text2) { txt(s, texto, { x: 0.67, y: 0.85, w: 12, h: 0.4, fontSize: 18, bold: true, color: cor }); }
 const cor = (text, color) => ({ text, options: { color } });
-function adocaoAlvo() {   // premissa citada no corpo do slide, com origem registrada
-  const p = R.premissas.find((x) => x.nome === "adocao_alvo");
-  const t = F.pct(p.valor);
+function premissa(nome, fmt) {   // premissa citada no corpo do slide, com origem registrada
+  const p = R.premissas.find((x) => x.nome === nome);
+  const t = F[fmt](p.valor);
   usos.push({ slide: slideAtual, chave: p.nome, txt: t, rotulo: p.descricao, celula: "Premissas!D" + p.linha, origem: p.status });
   return t;
 }
@@ -143,6 +143,21 @@ function selo(s, x, y, w, texto, tipo) {
   s.addText(texto, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x, y, w, h: 0.21, fill: { color: fundo },
     line: { color: tipo === "humano" ? HEX.linha : fundo }, fontSize: 9, bold: true, color: c, align: "center", valign: "middle", margin: 0 });
 }
+function ligacoes(s, f, x0, x1, topo, alt) {   // curvas entre o passo de hoje e o bloco que o substitui
+  const w = x1 - x0, meio = (i, total) => ((i + 0.5) * alt) / total;
+  f.blocos.forEach((b, j) => b.substitui.forEach((pid) => {
+    const i = f.passos.findIndex((p) => p.id === pid);
+    if (i < 0) return;
+    const y1 = meio(i, f.passos.length), y2 = meio(j, f.blocos.length);
+    s.addShape("custGeom", { x: x0, y: topo, w, h: alt, fill: { color: HEX.branco, transparency: 100 }, line: { color: HEX.pedra, width: 1.5 },
+      points: [{ x: 0, y: y1, moveTo: true }, { x: w, y: y2, curve: { type: "cubic", x1: w / 2, y1, x2: w / 2, y2 } }] });
+  }));
+}
+function PL(campo, fmt, rotulo) {   // número do mês do piloto simulado, pedido ao sistema
+  const t = F[fmt](FLUXOS.piloto[campo]);
+  usos.push({ slide: slideAtual, chave: "piloto." + campo, txt: t, rotulo, celula: "fluxos.json: piloto." + campo, origem: "simulado" });
+  return t;
+}
 function fluxograma(s, chave) {
   const f = FLUXOS[chave].fluxo;
   const curta = (o) => o.replace(/ \([^)]*\)/g, "");   // no slide só o selo; a explicação vai nas notas
@@ -158,14 +173,7 @@ function fluxograma(s, chave) {
     txt(s, "declarado " + FL(chave, "as_is_declarado_min") + " min → " + f.origem_as_is + " " + min(f.as_is_min) + " min: ROI recalculado para " + (f.as_is_min < f.as_is_declarado_min ? "baixo" : "cima"),
       { x: esq, y: 1.88, w: 7, h: 0.26, fontSize: 11, bold: true, color: "9A5B00" });
   }
-  // ligações (curvas) entre o passo de hoje e o bloco que o substitui
-  f.blocos.forEach((b, j) => b.substitui.forEach((pid) => {
-    const i = f.passos.findIndex((p) => p.id === pid);
-    if (i < 0) return;
-    const w = dir - esq - col, y1 = meio(i, n) - topo, y2 = meio(j, m) - topo;
-    s.addShape("custGeom", { x: esq + col, y: topo, w, h: alt, fill: { color: HEX.branco, transparency: 100 }, line: { color: HEX.pedra, width: 1.5 },
-      points: [{ x: 0, y: y1, moveTo: true }, { x: w, y: y2, curve: { type: "cubic", x1: w / 2, y1, x2: w / 2, y2 } }] });
-  }));
+  ligacoes(s, f, esq + col, dir, topo, alt);
   const cartaoFluxo = (x, y, h, fundo, borda) => s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: col, h, fill: { color: fundo }, line: { color: borda, width: 1 }, rectRadius: 0.07 });
   const hp = Math.min(alt / n - 0.08, 0.9);
   f.passos.forEach((p, i) => {
@@ -428,18 +436,30 @@ pres.addSection({ title: "Controle" });
   s.addNotes("[0:20] Os cinco critérios, com os nomes exatos: tempo de execução, custo operacional, produtividade, taxa de erros e ROI, por agente e por área. Na imagem, os números vêm do histórico de demonstração, que é sintético; no piloto, viram medição. Nela, a economia do roteador é de 79%; a planilha calcula " + N("economia_roteador", "pct") + ".");
 }
 
-// Valor potencial
+// Valor potencial (A07): o mês do piloto simulado e o processo de maior ganho
 {
-  const s = novo("CONTEUDO", "Controle", "O tempo liberado nas áreas vira valor medido");
-  s.addShape(pres.shapes.LINE, { x: 1.0, y: 2.93, w: 11.2, h: 0, line: { color: HEX.linha, width: 2 } });
-  [["Capacidade operacional", "Menos tarefas repetitivas"], ["Valor econômico potencial", "Capacidade liberada"],
-    ["Governança e visibilidade", "Acesso, custos e auditoria"], ["Escala de criação", "Criação de agentes pelas áreas"]].forEach(([t, d], i) => {
-    const x = 0.61 + i * 3.08, y = i % 2 ? 2.63 : 2.16, h = i === 1 ? 2.45 : 2.19;
-    cartao(s, x, y, 2.87, h, C.background2, "valor" + i);
-    txt(s, t, { x: x + 0.22, y: y + 0.18, w: 2.5, h: h - 0.75, fontSize: 27, bold: true, color: i % 2 ? C.accent2 : C.text2 });
-    txt(s, d, { x: x + 0.25, y: y + h - 0.5, w: 2.55, h: 0.35, fontSize: 13, color: C.accent3 });
-  });
-  s.addNotes("[0:30] A Stone ganha capacidade operacional, valor econômico, governança e escala de criação. Os ganhos são projetados: o piloto mede tempo, adoção, custo e aproveitamento.");
+  const s = novo("CONTEUDO", "Controle", () => "No piloto, duas áreas liberam " + PL("horas_liberadas", "num", "Horas liberadas em 30 dias") + " horas de trabalho por mês");
+  const f = FLUXOS.piloto.fluxo;
+  selo(s, 0.6, 1.6, 1.0, "simulado", "simulado");
+  txt(s, PL("horas_liberadas", "num", "Horas liberadas em 30 dias") + " h", { x: 0.6, y: 2.0, w: 4.3, h: 1.4, fontSize: 88, bold: true, color: C.accent1 });
+  txt(s, "liberadas por mês em Atendimento e Prevenção a Fraudes", { x: 0.6, y: 3.45, w: 4.1, h: 0.8, fontSize: 20, bold: true });
+  txt(s, "≈ " + PL("ganho_brl", "mil", "Tempo liberado que vira ganho, em 30 dias") + " por mês em ganho", { x: 0.6, y: 4.45, w: 4.1, h: 0.4, fontSize: 18, color: C.text2 });
+  txt(s, "São " + PL("elegiveis", "num", "Pessoas elegíveis no piloto") + " pessoas no piloto. O caso base considera " + premissa("usuarios", "num") + " colaboradores.",
+    { x: 0.6, y: 5.2, w: 4.0, h: 0.8, fontSize: 15, color: C.accent3 });
+  // fluxograma enxuto: só os nomes; os minutos por passo estão na tela
+  const esq = 5.4, dir = 9.5, col = 3.2, topo = 2.15, alt = 4.15;
+  txt(s, "Maior ganho: " + FLUXOS.piloto.processo, { x: esq, y: 1.3, w: 7.3, h: 0.35, fontSize: 15, bold: true, color: C.text2 });
+  txt(s, "Hoje: " + FL("piloto", "as_is_min") + " min", { x: esq, y: 1.75, w: col, h: 0.3, fontSize: 14, bold: true });
+  txt(s, "Com o agente: " + FL("piloto", "to_be_min") + " min", { x: dir, y: 1.75, w: col, h: 0.3, fontSize: 14, bold: true, color: C.text2 });
+  ligacoes(s, f, esq + col, dir, topo, alt);
+  [[f.passos, esq, "F6F5F1", HEX.linha], [f.blocos, dir, "E2F3EB", "8CCBB0"]].forEach(([itens, x, fundo, borda]) => itens.forEach((it, i) => {
+    const h = alt / itens.length - 0.08, y = topo + (i * alt) / itens.length + 0.04;
+    s.addText(it.titulo, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.07, x, y, w: col, h, fill: { color: fundo }, line: { color: borda, width: 1 },
+      fontSize: 11, color: HEX.tinta, valign: "middle", margin: 4 });
+  }));
+  txt(s, "A área declarou " + FL("piloto", "as_is_declarado_min") + " min; o piloto simulado mede " + FL("piloto", "as_is_min") + ", e o ganho foi recalculado para baixo.",
+    { x: 0.6, y: 6.5, w: 12.1, h: 0.35, fontSize: 14, bold: true, color: C.text2 });
+  s.addNotes("[0:30] Num mês do piloto simulado, as duas áreas liberam " + PL("horas_liberadas", "num", "Horas liberadas em 30 dias") + " horas. O ganho conta " + premissa("aproveitamento", "pct") + " desse tempo, a " + premissa("custo_hora", "brl2") + " a hora. O maior ganho é a " + FLUXOS.piloto.processo + ". E a conta se corrige: a área declarou " + FL("piloto", "as_is_declarado_min") + " minutos, o piloto mede " + FL("piloto", "as_is_min") + ". O piloto é pequeno de propósito; o retorno vem da escala.");
 }
 
 pres.addSection({ title: "Pedido" });
@@ -494,10 +514,10 @@ pres.addSection({ title: "Pedido" });
     txt(s, numero, { x: 10.05, y: yy + 0.38, w: 2.45, h: 0.85, fontSize: 52, bold: true, color: c });
   };
   txt(s, "Folga na adoção", { x: 10.05, y: 2.05, w: 2.45, h: 0.4, fontSize: 18, bold: true, color: C.text2 });
-  bloco("A premissa do base é", adocaoAlvo(), 2.7, C.accent1);
+  bloco("A premissa do base é", premissa("adocao_alvo", "pct"), 2.7, C.accent1);
   bloco("O equilíbrio é perto de", N("adocao_minima", "pct"), 4.2, C.text1);
   txt(s, "A adoção pode ficar abaixo da premissa e o investimento ainda volta.", { x: 10.05, y: 5.75, w: 2.45, h: 0.8, fontSize: 13, color: C.accent3 });
-  s.addNotes("[0:30] No cenário base, o acumulado vira positivo no " + N("payback_base", "mes") + ", com VPL de " + N("vpl_base", "mi") + " e TIR de " + N("tir_base", "pct") + ". E há folga: a premissa é " + adocaoAlvo() + " de adoção e o equilíbrio é perto de " + N("adocao_minima", "pct") + ". Com os tempos e custos estimados no protótipo, cai para o " + N("payback_medido", "mes") + ". Se perguntarem: o conservador está no Anexo I, e o que move o resultado, no Anexo E. O modelo põe o investimento no mês 0 e o benefício desde o mês 1.");
+  s.addNotes("[0:30] No cenário base, o acumulado vira positivo no " + N("payback_base", "mes") + ", com VPL de " + N("vpl_base", "mi") + " e TIR de " + N("tir_base", "pct") + ". E há folga: a premissa é " + premissa("adocao_alvo", "pct") + " de adoção e o equilíbrio é perto de " + N("adocao_minima", "pct") + ". Com os tempos e custos estimados no protótipo, cai para o " + N("payback_medido", "mes") + ". Se perguntarem: o conservador está no Anexo I, e o que move o resultado, no Anexo E. O modelo põe o investimento no mês 0 e o benefício desde o mês 1.");
 }
 
 // Go-to-market interno
@@ -530,7 +550,7 @@ pres.addSection({ title: "Pedido" });
   const s = novo("ESCURO", "Pedido", () => [cor("Aprovem " + N("piloto_tranche1", "mi"), HEX.falcao), { text: " para construir e provar; a escala vem depois" }]);
   const col = [["Investimento", ["Entregável 1: plataforma, 2 conectores e " + N("piloto_meses", "num") + " meses de operação no piloto", "Entregável 2: (conectores restantes) só depois das metas"]],
     ["Prazo", ["5 meses de construção", N("piloto_meses", "num") + " meses de piloto em Atendimento e Risco", "Decisão de escala no mês 9"]],
-    ["Metas de saída do piloto", ["Adoção: pelo menos " + adocaoAlvo() + " dos participantes elegíveis usando a plataforma semanalmente.",
+    ["Metas de saída do piloto", ["Adoção: pelo menos " + premissa("adocao_alvo", "pct") + " dos participantes elegíveis usando a plataforma semanalmente.",
       "Ganho de tempo: medir o tempo das tarefas antes e depois do uso do agente, incluindo a conferência humana.",
       "Qualidade: acompanhar falhas e encaminhamentos para pessoas.", "Segurança: testar os controles de acesso e mascaramento de dados."]]];
   col.forEach(([t, itens], i) => {

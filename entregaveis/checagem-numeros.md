@@ -28,6 +28,15 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 | 10 | 5,8 | Resposta a dúvidas de lojistas: delta_min | fluxos.json: marina.fluxo.delta_min | estimado (agente) + hipótese (conferência humana) |
 | 10 | 81% | Tempo liberado | fluxos.json: marina.fluxo.delta_pct | estimado (agente) + hipótese (conferência humana) |
 | 12 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
+| 13 | 163 | Horas liberadas em 30 dias | fluxos.json: piloto.horas_liberadas | simulado |
+| 13 | R$ 3,7 mil | Tempo liberado que vira ganho, em 30 dias | fluxos.json: piloto.ganho_brl | simulado |
+| 13 | 62 | Pessoas elegíveis no piloto | fluxos.json: piloto.elegiveis | simulado |
+| 13 | 6.000 | Colaboradores com acesso | Premissas!D18 | Documento da equipe |
+| 13 | 22 | Triagem de chargebacks: as_is_min | fluxos.json: piloto.fluxo.as_is_min | simulado |
+| 13 | 4 | Triagem de chargebacks: to_be_min | fluxos.json: piloto.fluxo.to_be_min | medido (agente) + hipótese (conferência humana) |
+| 13 | 25 | Triagem de chargebacks: as_is_declarado_min | fluxos.json: piloto.fluxo.as_is_declarado_min | simulado |
+| 13 | 50% | Fração do tempo liberado que vira ganho real | Premissas!D28 | Premissa a validar |
+| 13 | R$ 45,00 | Custo da hora de trabalho (salário + encargos, média) | Premissas!D27 | Premissa a validar |
 | 14 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
 | 14 | 2 | Cascata: conectores entregues antes do piloto | Resumo para slides!C49 | Premissas |
 | 14 | R$ 690 mil | Investimento inicial (desenvolvimento + implantação + 15%) | Resumo para slides!C5 | Investimento (CAPEX)!D14 |

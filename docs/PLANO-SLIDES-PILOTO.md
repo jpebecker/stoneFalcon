@@ -59,7 +59,7 @@ Regras para quem executa:
 | A04 | Fluxos AS IS × TO BE nos slides de caso | A02 | done |
 | A05 | Precificação explicada em cascata | A02 | done |
 | A06 | Payback redesenhado (foco no base) | A02 | done |
-| A07 | Valor potencial com números | A02 | todo |
+| A07 | Valor potencial com números | A02 | done |
 | A08 | Arquitetura em tabela de blocos | A02 | todo |
 | A09 | Slides do produto novo (qualidade, recibo, escada, onboarding) | A02 | todo |
 | A10 | Tela de decisão e o pedido | A05, A07 | todo |
@@ -228,10 +228,14 @@ número grande, uma frase e o contexto.
 
 **Bloqueado por:** A02
 
-**Status:** todo
+**Status:** done
 
-- [ ] Números vêm do resumo exportado do sistema/Excel, com `N()`.
-- [ ] A correção declarado × medido aparece como prova de honestidade (uma linha), não como ressalva.
+- [x] Números vêm do resumo exportado do sistema/Excel, com `N()`.
+- [x] A correção declarado × medido aparece como prova de honestidade (uma linha), não como ressalva.
+
+Notas da execução: as horas e o ganho são o mês (30 dias) de Finanças nas áreas do piloto, e o fluxograma é o de maior
+ganho da tela de decisão; `exportar_fluxos.py` grava tudo em `fluxos.json`. O histórico da demo pula fins de semana a
+partir da data de hoje, então o número muda um pouco conforme o dia: reexportar na véspera (A11).
 
 # A08: Arquitetura em tabela de blocos
 
