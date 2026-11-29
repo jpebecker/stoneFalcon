@@ -313,8 +313,9 @@ versão 7.0 e foram recapturados (`capturar_telas.py deck`). O roteiro da demo n
 tela. Sem registro de origem ficam só numeração de passos, anos, datas, "n8n" e o horizonte de 36 meses.
 O vídeo de reserva foi regravado (13 GIFs em `entregaveis/gifs/`, fora do Git; os da demo são o 02 e o 04; os antigos
 estão em `gifs/anteriores/`). **Pendente:** o ensaio cronometrado (as notas somam 9 min 25 s).
-**Defeito em aberto:** com o piloto simulado, “Resposta a dúvidas de lojistas” passa do orçamento do mês (102%) e a
-execução é bloqueada. Não afeta o roteiro da demo das notas.
+**Corrigido depois:** com o piloto simulado, “Resposta a dúvidas de lojistas” passava do orçamento do mês e era
+bloqueado. O piloto agora revisa o orçamento (volta a 88%), pela mesma função da tela. No dia 1º do mês o corte ainda
+chega em poucas execuções, com ou sem piloto, porque o gasto do mês é quase zero.
 **Para a equipe:** a imagem do Anexo G (`telas/fluxo-suporte.png`, feita à mão) diz "Mariana" onde é Marina. O Painel
 (slide 16) projeta payback no mês 23 com o histórico da demo; o deck usa o mês 21 das premissas.
 
