@@ -2,7 +2,7 @@
 
 **Estado:** aprovado em 28/11/2026 e aplicado no gerador (ver [`PLANO-SLIDES-PILOTO.md`](PLANO-SLIDES-PILOTO.md)).
 
-**Enquanto os outros tickets não entram:** o deck tem 18 slides principais e 7 min 15 s de notas. O slide 18 desta
+**Enquanto os outros tickets não entram:** o deck tem 19 slides principais e 7 min 35 s de notas. O slide 18 desta
 tabela ainda mostra o custo em 36 meses, com o título "A operação pesa mais que os tokens no custo total". O A05
 troca pela cascata, com o título da tabela, e leva o custo para os anexos.
 
@@ -42,7 +42,7 @@ A escala só vem se as metas passarem. No mês 9, o board decide olhando uma tel
 | 1 | A Stone pode democratizar a IA sem descentralizar o controle | Big Idea | 1 | A02 | 0:15 |
 | 2 | A equipe PinkFalcon une informação, química e economia | — | 2 | — | 0:10 |
 | 3 | A Stone fez da IA seu jeito de ser; agora toda área quer criar | Autonomia | 3 | A02 | 0:20 |
-| 4 | O mercado adota agentes, e quem não governa fica pelo caminho | Controle | novo | A03 | 0:20 |
+| 4 | A IA já é padrão e os agentes só começam: a hora de dar controle é agora | Controle | novo | — | 0:20 |
 | 5 | Sem plataforma, a pressa das áreas vira shadow IT | Controle | 4 | A02 | 0:20 |
 | **Meio: a solução e a prova** | | | | | |
 | 6 | Low-code genérico solta a criação; o StoneFalcon também a controla | Controle | 6 | A02 | 0:20 |
@@ -110,7 +110,10 @@ Saem do corpo dos slides e vão para as notas:
   o cenário conservador (15% de adoção) não se paga. A fala certa: "o equilíbrio é perto de 15% de adoção; a premissa
   é 25%".
 - O plano sugere "90% do investimento é o time". **Não usar:** a planilha não tem essa célula.
-- Os títulos 4, 13, 17 e 21 são provisórios. O número e a frase final saem de A03, A07, A09 e A10.
+- Os títulos 13, 17 e 21 são provisórios. O número e a frase final saem de A07, A09 e A10.
+- O título 4 mudou no A03: o relatório de Stanford diz que o uso de agentes ainda é inicial, então não dá para dizer
+  que "o mercado adota agentes".
+- Número de mercado passa por `REF()`, com URL, data de publicação e data de conferência (Anexo B).
 - Todo número no slide continua passando por `N()`.
 
 ## Decisões aprovadas

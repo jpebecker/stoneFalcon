@@ -49,6 +49,23 @@ function D(rotulo, txt, chaves) {   // número derivado de dois ou mais números
   return txt;
 }
 
+// ---------- referências de mercado (A03): só o que foi aberto na fonte original ----------
+const CONFERIDO = "28/11/2026";
+const STANFORD = "https://hai.stanford.edu/ai-index/2026-ai-index-report";
+const GARTNER = "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027";
+const REFS = {
+  adocao: { txt: "88%", fonte: "Stanford AI Index 2026, cap. Economia", rotulo: "Organizações pesquisadas que usam IA (agentes: um dígito em quase toda função)", url: STANFORD + "/economy", publicado: "13/04/2026" },
+  incidentes: { txt: "362", fonte: "Stanford AI Index 2026", rotulo: "Incidentes de IA documentados", url: STANFORD, publicado: "13/04/2026" },
+  incidentes_2024: { txt: "233", fonte: "Stanford AI Index 2026", rotulo: "Incidentes de IA documentados em 2024", url: STANFORD, publicado: "13/04/2026" },
+  cancelados: { txt: "40%", fonte: "Gartner, comunicado à imprensa", rotulo: "Previsão: mais de 40% dos projetos de IA agêntica cancelados até o fim de 2027", url: GARTNER, publicado: "25/06/2025" },
+};
+function REF(chave) {   // como N(), para número que vem de fora da planilha
+  if (!(chave in REFS)) throw new Error("Número sem fonte: " + chave);
+  const r = REFS[chave];
+  usos.push({ slide: slideAtual, chave, txt: r.txt, rotulo: r.rotulo, celula: r.url, origem: "publicado em " + r.publicado + ", conferido em " + CONFERIDO });
+  return r.txt;
+}
+
 // ---------- apresentação ----------
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";   // 13,333 × 7,5 pol.
@@ -82,7 +99,7 @@ pres.defineSlideMaster({
   ],
 });
 
-const TOTAL = 18;      // slides principais (ordem em docs/STORYBOARD.md; sobe quando A03–A10 entrarem)
+const TOTAL = 19;      // slides principais (ordem em docs/STORYBOARD.md; sobe quando A03–A10 entrarem)
 const N_ANEXOS = 6;    // numerados à parte (A1…), fora da contagem principal
 function novo(master, secao, titulo) {
   slideAtual += 1;
@@ -169,6 +186,26 @@ pres.addSection({ title: "Problema" });
     { text: "qualquer colaborador, sem saber programar, cria agentes autônomos para a própria rotina (atendimento, operações, logística, RH), sem acionar um AI Engineer para cada nova demanda." }],
     { x: 0.95, y: 5.42, w: 11.4, h: 0.9, fontSize: 17, valign: "middle" });
   s.addNotes("[0:20] Em 2023 nasceu a área de GenAI. Em 2025, IA virou pilar. Agora toda área quer os próprios agentes, sem esperar um AI Engineer. Fonte: desafio, seções 1 e 2.1.");
+}
+
+// Por que agora (referências de mercado)
+{
+  const s = novo("CONTEUDO", "Problema", "A IA já é padrão e os agentes só começam: a hora de dar controle é agora");
+  const cartoes = [
+    [() => REF("adocao"), "das organizações pesquisadas já usam IA; agentes ainda são raros", "A área cria o próprio agente", REFS.adocao, C.accent1],
+    [() => REF("incidentes"), "incidentes de IA documentados, ante " + REFS.incidentes_2024.txt + " em 2024", "Trilha, aprovação humana e pausa", REFS.incidentes, C.accent2],
+    [() => "+" + REF("cancelados"), "dos projetos de agentes serão cancelados até o fim de 2027, diz a Gartner: custo, valor incerto ou risco", "Custo, retorno e risco por agente", REFS.cancelados, C.text2]];
+  cartoes.forEach(([numero, d, nosso, r, c], i) => {
+    const x = 0.6 + i * 4.1;
+    cartao(s, x, 1.75, 3.8, 4.55, C.background2, "ref" + i);
+    txt(s, numero(), { x: x + 0.3, y: 2.0, w: 3.2, h: 1.0, fontSize: 60, bold: true, color: c });
+    txt(s, d, { x: x + 0.3, y: 3.15, w: 3.2, h: 1.2, fontSize: 16 });
+    txt(s, "No StoneFalcon", { x: x + 0.3, y: 4.5, w: 3.2, h: 0.3, fontSize: 12, bold: true, color: C.accent3 });
+    txt(s, nosso, { x: x + 0.3, y: 4.82, w: 3.2, h: 0.65, fontSize: 16, bold: true, color: C.text2 });
+    txt(s, [{ text: r.fonte + " · " + r.publicado.slice(3), options: { hyperlink: { url: r.url } } }], { x: x + 0.3, y: 5.8, w: 3.3, h: 0.3, fontSize: 10, color: C.accent3 });
+  });
+  REF("incidentes_2024");
+  s.addNotes("[0:20] A IA já é padrão: " + REF("adocao") + " das organizações pesquisadas usam, mas agentes ainda são raros. Os incidentes documentados foram de " + REF("incidentes_2024") + " para " + REF("incidentes") + ". E a Gartner prevê que mais de " + REF("cancelados") + " dos projetos de agentes serão cancelados até 2027. Quem começa agora precisa começar com controle.");
 }
 
 // A dor
@@ -487,9 +524,15 @@ pres.addSection({ title: "Anexos" });
     ["Protótipo", "backend/app/finance (calculadora), agents/governanca.py (tamanho dos passos), llm/roteador.py; histórico da demo é sintético"],
     ["Consistência", "testar_consistencia.py: Excel recalculado = calculadora.projetar() mês a mês, tolerância de R$ 1"]];
   fontes.forEach(([t, d], i) => {
-    const y = 1.5 + i * 0.66;
-    txt(s, t, { x: 0.6, y, w: 2.6, h: 0.55, fontSize: 15, bold: true, color: C.text2 });
-    txt(s, d, { x: 3.3, y, w: 9.4, h: 0.6, fontSize: 14, color: C.accent3 });
+    const y = 1.3 + i * 0.4;
+    txt(s, t, { x: 0.6, y, w: 2.6, h: 0.35, fontSize: 12, bold: true, color: C.text2 });
+    txt(s, d, { x: 3.3, y, w: 9.4, h: 0.38, fontSize: 11, color: C.accent3 });
+  });
+  [["Adoção de IA", REFS.adocao], ["Incidentes de IA", REFS.incidentes], ["Projetos agênticos", REFS.cancelados]].forEach(([t, r], i) => {
+    const y = 4.65 + i * 0.72;
+    txt(s, t, { x: 0.6, y, w: 2.6, h: 0.35, fontSize: 12, bold: true, color: C.accent2 });
+    txt(s, [{ text: r.fonte + " · publicado em " + r.publicado + " · conferido em " + CONFERIDO, options: { breakLine: true } },
+      { text: r.url, options: { hyperlink: { url: r.url }, fontSize: 9 } }], { x: 3.3, y, w: 9.4, h: 0.65, fontSize: 11, color: C.accent3 });
   });
   s.addNotes("Anexo de fontes. Conferir preços e câmbio na véspera.");
 }
@@ -570,7 +613,7 @@ if (slideAtual !== TOTAL + N_ANEXOS) throw new Error("Contador: " + slideAtual +
     await applyTheme(SAIDA, THEME);
   }
   const linhas = ["# Checagem dos números da apresentação", "",
-    "Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck aponta para uma célula da planilha `analise-financeira.xlsx`.", "",
+    "Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck aponta para uma célula da planilha `analise-financeira.xlsx` ou, quando é de mercado, para a fonte original.", "",
     "| Slide | Texto no slide | Número | Célula de origem | Calculado em |", "|---|---|---|---|---|"];
   const vistos = new Set();
   usos.forEach((u) => {

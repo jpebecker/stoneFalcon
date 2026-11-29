@@ -55,7 +55,7 @@ Regras para quem executa:
 | **Slides** | | | |
 | A01 | Deck final como linha de base do gerador | plano do piloto `done` | done |
 | A02 | Big Idea, storyboard e títulos-conclusão | A01 | done |
-| A03 | Referências de mercado verificadas | A01 | todo |
+| A03 | Referências de mercado verificadas | A01 | done |
 | A04 | Fluxos AS IS × TO BE nos slides de caso | A02 | todo |
 | A05 | Precificação explicada em cascata | A02 | todo |
 | A06 | Payback redesenhado (foco no base) | A02 | todo |
@@ -142,11 +142,15 @@ empresas com agentes em atendimento. **Só entra o que for conferido na fonte or
 
 **Bloqueado por:** A01
 
-**Status:** todo
+**Status:** done
 
-- [ ] Cada número com URL, data de publicação e data de conferência no Anexo B.
-- [ ] Nada de número de segunda mão (blog citando relatório) sem abrir o relatório.
-- [ ] A narrativa liga cada referência a um ponto do StoneFalcon (governança, custo, adoção).
+- [x] Cada número com URL, data de publicação e data de conferência no Anexo B.
+- [x] Nada de número de segunda mão (blog citando relatório) sem abrir o relatório.
+- [x] A narrativa liga cada referência a um ponto do StoneFalcon (governança, custo, adoção).
+
+Notas da execução: entraram três referências, de duas fontes (Stanford AI Index 2026 e Gartner), conferidas nas
+páginas originais em 28/11/2026. O *State of AI* da McKinsey ficou fora: a página não carregou. Casos de empresas
+com agentes em atendimento não foram pesquisados.
 
 # A04: Fluxos AS IS × TO BE nos slides de caso
 
