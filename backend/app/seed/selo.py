@@ -18,7 +18,7 @@ from sqlmodel import Field, Session, SQLModel, select
 
 from ..core.relogio import agora
 
-VERSAO_SEMENTE = 4      # 4 (8.3.1): mais um alerta não lido para Marina, Rafael e Carla (sistemas lentos)
+VERSAO_SEMENTE = 5      # 5 (8.4.0): blocos com `substitui` (fluxograma AS IS × TO BE) e a base da trilha no selo (primeiros passos)
 CHAVE = "demo"
 ORIGEM_DEMO = "demo"       # a demonstração completa; outro valor = id do roteiro guiado que reiniciou o banco
 
