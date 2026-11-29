@@ -14,7 +14,7 @@ Precisa do **Python 3.11+** e, só na primeira vez, do **Node.js LTS** (para com
 - **Windows:** dois cliques em `iniciar.bat`.
 - **Mac/Linux:** `sh iniciar.sh`.
 
-**Atualizando de uma versão anterior (v7 ou antes):** é só rodar o script da versão nova na mesma pasta. Ele **recompila as telas** quando a versão ou o código delas mudou (por isso não abre mais as telas antigas) e **reinstala as dependências do back** quando o `backend/requirements.txt` mudou. O banco (`backend/dados`) continua valendo: a v8 só acrescenta tabelas e colunas. **Vindo da v7:** remova a extensão antiga em `chrome://extensions` e carregue a pasta `extensao` de novo (o Chrome guarda a versão antiga).
+**Atualizando de uma versão anterior (v7 ou antes):** é só rodar o script da versão nova na mesma pasta. Ele **recompila as telas** quando a versão ou o código delas mudou (por isso não abre mais as telas antigas) e **reinstala as dependências do back** quando o `backend/requirements.txt` mudou. As tabelas e colunas novas entram no banco sozinhas. **Atenção:** um banco de demonstração (`backend/dados`) semeado por uma versão antiga é **refeito ao ligar**, apagando execuções e trilha; para preservá-lo, ligue com `STONEFALCON_SEMEAR=0`. **Vindo da v7:** remova a extensão antiga em `chrome://extensions` e carregue a pasta `extensao` de novo (o Chrome guarda a versão antiga).
 
 Mensagens claras em português para o que costuma dar errado: **Python abaixo de 3.11**, **Node.js ausente** (só quando falta compilar as telas) e **porta ocupada** (outra cópia aberta; use `STONEFALCON_PORTA=8766`). Variáveis opcionais: `STONEFALCON_PORTA` (padrão 8765), `STONEFALCON_SEM_NAVEGADOR=1` e, no Windows, `STONEFALCON_SEM_PAUSA=1`.
 
@@ -81,7 +81,7 @@ Respostas ao retorno da banca. Prints em [`docs/prints/`](docs/prints/) (22 a 28
 - **Qualidade dos retornos.** 👍/👎 de quem executou, amostra semanal de até 20 para o dono, nota por versão na Saúde (a revisão do dono pesa 2×, premissa) e a regra nova **qualidade baixa** (30% de 👎 ou mais, com pelo menos 5 avaliações; crítico a partir de 60%). Testes de sandbox e o histórico de demonstração não são avaliados.
 - **Uso e adoção.** Aba **Uso** em Finanças: ativos por semana ÷ elegíveis (cadastro fictício), meta 25% e equilíbrio 15%, execuções, custo e cota, criadores, mais usados e tempo até o primeiro agente publicado.
 - **Escada de integração.** Degrau 1 API, 2 n8n, 3 arquivo/planilha, 4 pedido humano, 5 RPA (só documentado), com risco, quem aprova e efeito na Saúde (premissas). **Pedir integração** para o que falta no catálogo.
-- **Primeiros passos.** Cartão de 5 passos no Início, com progresso lido da trilha.
+- **Primeiros passos.** Cartão de 5 passos no Início, com progresso lido da trilha. Os guias: [do criador](docs/GUIA-CRIADOR.md), [treinamento](docs/TREINAMENTO.md) e [integração](docs/INTEGRACAO.md).
 - **Piloto simulado e tela de decisão.** A Helena liga 3 meses de Atendimento e Prevenção a Fraudes, determinísticos e com quatro atritos (medida menor que a declarada, triagem reprovada e corrigida, planilha pelo degrau 3, só o Atendimento acima da meta de adoção). A aba **Decisão do piloto** mostra as metas de saída e recomenda por regra. **Reiniciar a demo** desfaz.
 
 **Metas de saída** (premissas), por área:

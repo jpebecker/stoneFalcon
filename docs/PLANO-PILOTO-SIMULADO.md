@@ -78,7 +78,7 @@ no plano dos slides.
 | **Documentação** | | | |
 | D01 | README e LEIA-ME com o sistema novo e prints | S11 | done |
 | D02 | ARCHITECTURE, REQUIREMENTS, DESIGN e AGENTS | S11 | done |
-| D03 | Guias de onboarding, treinamento e integração | S07, S08 | todo |
+| D03 | Guias de onboarding, treinamento e integração | S07, S08 | done |
 | D04 | Validação automática das docs | D01, D02, D03 | todo |
 
 Fronteira inicial: **S01, S04, S05, S06, S07**.
@@ -334,10 +334,10 @@ Tabela de personas atualizada (o cartão "Medir" agora é fluxograma).
 
 **Bloqueado por:** S07, S08
 
-**Status:** todo
+**Status:** done
 
-- [ ] Os links "Saiba mais" da interface (S08) apontam para seções que existem.
-- [ ] Cada guia cabe em uma leitura de 10 min; passos numerados.
+- [x] Os links "Saiba mais" da interface (S08) apontam para seções que existem.
+- [x] Cada guia cabe em uma leitura de 10 min; passos numerados.
 
 # D04: Validação automática das docs
 

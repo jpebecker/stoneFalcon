@@ -184,7 +184,7 @@ Tudo na meta: escalar. Alguma entre o equilíbrio e a meta: estender o piloto po
 | Storytelling com dados na tela C-Level | RF-98 |
 | Ideias complexas em passos bem determinados | RF-90, RF-96 |
 | Arquitetura simples para qualquer leitor | [Visão em blocos](ARCHITECTURE.md#visão-em-blocos) |
-| Aprendizado guiado | RF-96 (os guias são o ticket D03 do plano da 8.4) |
+| Aprendizado guiado | RF-96 e os guias: [criador](GUIA-CRIADOR.md), [treinamento](TREINAMENTO.md), [integração](INTEGRACAO.md) |
 | Integrar sistemas não homologáveis | RF-95 |
 | Auditar agentes, artefatos e escolhas | RF-92 |
 

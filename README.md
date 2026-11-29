@@ -377,6 +377,9 @@ A esteira (`.github/workflows/ci.yml`) roda em todo PR e na `main`:
 | Documento | Conteúdo |
 |---|---|
 | [LEIA-ME.md](LEIA-ME.md) | Guia completo: novidades de cada versão, matrizes de acesso, números e de onde vêm, o que foi testado |
+| [docs/GUIA-CRIADOR.md](docs/GUIA-CRIADOR.md) | Do primeiro agente à publicação, em cinco passos |
+| [docs/TREINAMENTO.md](docs/TREINAMENTO.md) | Trilha de treinamento em cinco módulos |
+| [docs/INTEGRACAO.md](docs/INTEGRACAO.md) | Como ligar sistemas fora do catálogo |
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Requisitos do desafio |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Arquitetura em detalhe |
 | [docs/DESIGN.md](docs/DESIGN.md) | Linguagem visual e regras do falcão companheiro |
