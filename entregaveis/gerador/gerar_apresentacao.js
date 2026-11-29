@@ -101,7 +101,7 @@ pres.defineSlideMaster({
 });
 
 const TOTAL = 19;      // slides principais (ordem em docs/STORYBOARD.md; sobe quando A03–A10 entrarem)
-const N_ANEXOS = 8;    // numerados à parte (A1…), fora da contagem principal
+const N_ANEXOS = 9;    // numerados à parte (A1…), fora da contagem principal
 function novo(master, secao, titulo) {
   slideAtual += 1;
   const s = pres.addSlide({ masterName: master, sectionTitle: secao });
@@ -204,6 +204,26 @@ function imagem(s, arq, x, y, w, alt) {
 const eixo = { catAxisLabelColor: HEX.cinza, valAxisLabelColor: HEX.cinza, catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt",
   catAxisLabelFontSize: 11, valAxisLabelFontSize: 11, valGridLine: { color: HEX.linha, size: 0.75 }, catGridLine: { style: "none" },
   legendFontFace: "+mn-lt", legendFontSize: 11, legendColor: HEX.cinza, titleFontFace: "+mn-lt", titleColor: HEX.tinta, titleFontSize: 13 };
+
+// "medido" é só nome interno da planilha: o dado do piloto é simulado
+const nomeCenario = (n) => (n === "Base medido" ? "Base com dados simulados" : n);
+// Resultado acumulado com o nome no fim de cada linha (sem legenda). Devolve as posições para anotar.
+function acumulado(s, g, series) {   // series: [{ nome (da planilha), cor, rotulo, destaque }]
+  const dados = R.g1.slice(1), col = (nome) => dados.map((l) => l[R.g1[0].indexOf(nome)] / 1e6);
+  const todos = series.flatMap((x) => col(x.nome)), min = Math.floor(Math.min(...todos)), max = Math.ceil(Math.max(...todos));
+  const plot = { x: 0.06, y: 0.02, w: 0.68, h: 0.9 };   // fixo, com eixo definido: as anotações caem nos pontos
+  const px = (mes) => g.x + g.w * (plot.x + plot.w * (mes + 0.5) / dados.length);
+  const py = (v) => g.y + g.h * (plot.y + plot.h * (max - v) / (max - min));
+  s.addChart(pres.charts.LINE, series.map((x) => ({ name: nomeCenario(x.nome), labels: dados.map((l) => String(l[0])), values: col(x.nome) })), {
+    ...g, ...eixo, chartColors: series.map((x) => x.cor), lineSize: 2.5, lineDataSymbol: "none", showTitle: false, showLegend: false,
+    valGridLine: { style: "none" }, valAxisMinVal: min, valAxisMaxVal: max, valAxisMajorUnit: 1, valAxisLabelFormatCode: "0",
+    catAxisLabelFrequency: 6, catAxisLabelPos: "low", layout: plot,
+    altText: "Resultado acumulado em R$ milhões, meses 0 a 36: " + series.map((x) => x.rotulo.replace("\n", ", ")).join("; ") });
+  txt(s, "Resultado acumulado, R$ mi (eixo: meses)", { x: g.x, y: g.y - 0.35, w: 5, h: 0.3, fontSize: 12, color: C.accent3 });
+  series.forEach((x) => txt(s, x.rotulo, { x: px(dados.length - 1) + 0.12, y: py(col(x.nome)[dados.length - 1]) - 0.24, w: 2.3, h: 0.48,
+    fontSize: 12, bold: x.destaque, color: x.destaque ? x.cor : C.accent3, valign: "middle" }));
+  return { px, py };
+}
 
 pres.addSection({ title: "Abertura" });
 {
@@ -455,32 +475,29 @@ pres.addSection({ title: "Pedido" });
   s.addNotes("[0:30] Pedimos " + N("piloto_tranche1", "mi") + ". São " + N("investimento_inicial", "mil") + " para o time construir a plataforma, " + N("piloto_conectores", "mil") + " em " + conectores + " conectores e " + N("piloto_operacao", "mil") + " para operar o piloto. Os outros " + N("piloto_tranche2", "mil") + " só saem se as metas passarem.");
 }
 
-// Recorte financeiro 2: quando se paga
+// Recorte financeiro 2: quando se paga (A06: só o base em destaque; os 4 cenários no Anexo I)
 {
   const s = novo("CONTEUDO", "Pedido", () => "O investimento se paga no " + N("payback_base", "mes") + ", com folga na adoção");
-  const g1 = R.g1;
-  const meses = g1.slice(1).map((l) => String(l[0]));
-  const series = g1[0].slice(1).map((nome, j) => ({ name: nome, labels: meses, values: g1.slice(1).map((l) => l[j + 1] / 1e6) }))
-    .filter((x) => x.name !== "Conservador");   // o conservador fica no Anexo E
-  s.addChart(pres.charts.LINE, series, { x: 0.6, y: 1.6, w: 8.0, h: 5.2, chartColors: [HEX.pedra, HEX.falcao, HEX.azul],
-    lineSize: 2.5, lineDataSymbol: "none", showTitle: true, title: "Resultado acumulado por cenário (R$ mi), meses 0 a 36",
-    showLegend: true, legendPos: "b", valAxisLabelFormatCode: "0.0", catAxisLabelFrequency: 6, catAxisTitle: "mês", showCatAxisTitle: false, ...eixo });
-  const cx = 8.95;
-  const linhas = [
-    ["Base", N("payback_base", "mes") + " · VPL " + N("vpl_base", "mi") + " · TIR " + N("tir_base", "pct") + " a.a.", C.accent1],
-    ["Cenário baseado em dados simulados (o que o piloto confirma)", N("payback_medido", "mes") + " · VPL " + N("vpl_medido", "mi"), C.accent4],
-    ["Otimista", N("payback_otimista", "mes") + " · VPL " + N("vpl_otimista", "mi"), C.accent2]];
-  linhas.forEach(([t, d, cor], i) => {
-    const y = 1.65 + i * 0.95;
-    s.addShape(pres.shapes.OVAL, { x: cx, y: y + 0.08, w: 0.2, h: 0.2, fill: { color: cor }, line: { color: cor } });
-    txt(s, t, { x: cx + 0.35, y, w: 3.45, h: 0.45, fontSize: t.length > 30 ? 12 : 14, bold: true });
-    txt(s, d, { x: cx + 0.35, y: y + 0.46, w: 3.45, h: 0.4, fontSize: 13, color: C.accent3 });
-  });
-  cartao(s, cx, 5.55, 3.8, 1.25, C.text1, "equilibrio");
-  txt(s, [{ text: "Folga na adoção: ", options: { bold: true, color: "1FB37A" } },
-    { text: "o equilíbrio é perto de " + N("adocao_minima", "pct") + " de adoção; a premissa é " + adocaoAlvo() + ".", options: { color: C.background1 } }],
-    { x: cx + 0.2, y: 5.65, w: 3.45, h: 1.05, fontSize: 14, valign: "middle" });
-  s.addNotes("[0:30] No cenário base, o acumulado vira positivo no " + N("payback_base", "mes") + ", com VPL de " + N("vpl_base", "mi") + " e TIR de " + N("tir_base", "pct") + ". Com os tempos e custos estimados no protótipo, cai para o " + N("payback_medido", "mes") + ". O equilíbrio é perto de " + N("adocao_minima", "pct") + " de adoção. O conservador está no Anexo E. O modelo põe o investimento no mês 0 e o benefício desde o mês 1.");
+  const cinza = "BFC6C1";
+  const { px, py } = acumulado(s, { x: 0.6, y: 1.85, w: 8.9, h: 4.95 }, [
+    { nome: "Otimista", cor: cinza, rotulo: "Otimista\n" + N("payback_otimista", "mes") },
+    { nome: "Base medido", cor: cinza, rotulo: nomeCenario("Base medido") + "\n" + N("payback_medido", "mes") },
+    { nome: "Base", cor: HEX.pedra, rotulo: "Base", destaque: true }]);
+  const mes = R.numeros.payback_base, x = px(mes), y = py(0);
+  s.addShape(pres.shapes.OVAL, { x: x - 0.09, y: y - 0.09, w: 0.18, h: 0.18, fill: { color: HEX.pedra }, line: { color: HEX.branco, width: 1.5 } });
+  txt(s, [{ text: "se paga no " + N("payback_base", "mes"), options: { bold: true, fontSize: 16, color: C.text2, breakLine: true } },
+    { text: "VPL " + N("vpl_base", "mi") + " · TIR " + N("tir_base", "pct") + " a.a.", options: { color: C.accent3 } }],
+    { x: x - 0.05, y: y + 0.12, w: 3.0, h: 0.55, fontSize: 12 });
+  cartao(s, 9.8, 1.85, 2.9, 4.95, C.background2, "folga");
+  const bloco = (rotulo, numero, yy, c) => {
+    txt(s, rotulo, { x: 10.05, y: yy, w: 2.45, h: 0.35, fontSize: 14, color: C.accent3 });
+    txt(s, numero, { x: 10.05, y: yy + 0.38, w: 2.45, h: 0.85, fontSize: 52, bold: true, color: c });
+  };
+  txt(s, "Folga na adoção", { x: 10.05, y: 2.05, w: 2.45, h: 0.4, fontSize: 18, bold: true, color: C.text2 });
+  bloco("A premissa do base é", adocaoAlvo(), 2.7, C.accent1);
+  bloco("O equilíbrio é perto de", N("adocao_minima", "pct"), 4.2, C.text1);
+  txt(s, "A adoção pode ficar abaixo da premissa e o investimento ainda volta.", { x: 10.05, y: 5.75, w: 2.45, h: 0.8, fontSize: 13, color: C.accent3 });
+  s.addNotes("[0:30] No cenário base, o acumulado vira positivo no " + N("payback_base", "mes") + ", com VPL de " + N("vpl_base", "mi") + " e TIR de " + N("tir_base", "pct") + ". E há folga: a premissa é " + adocaoAlvo() + " de adoção e o equilíbrio é perto de " + N("adocao_minima", "pct") + ". Com os tempos e custos estimados no protótipo, cai para o " + N("payback_medido", "mes") + ". Se perguntarem: o conservador está no Anexo I, e o que move o resultado, no Anexo E. O modelo põe o investimento no mês 0 e o benefício desde o mês 1.");
 }
 
 // Go-to-market interno
@@ -555,7 +572,7 @@ pres.addSection({ title: "Pedido" });
   s.addNotes("[0:05] Obrigado. Vamos às perguntas.");
 }
 
-// ---------- Anexos (A, B, C; depois D a H) ----------
+// ---------- Anexos (A, B, C; depois D a I) ----------
 pres.addSection({ title: "Anexos" });
 {
   const s = novo("CONTEUDO", "Anexos", "Anexo A · O cenário base parte destas premissas");
@@ -696,7 +713,7 @@ pres.addSection({ title: "Anexos" });
     txt(s, d, { x: x + 0.2, y: 2.5, w: 2.5, h: 0.9, fontSize: 13, color: C.accent3 });
   });
   const g2 = R.g2;
-  const nomes = g2[0].slice(1);
+  const nomes = g2[0].slice(1).map(nomeCenario);
   s.addChart(pres.charts.BAR, g2.slice(1).map((l) => ({ name: l[0], labels: nomes, values: l.slice(1).map((v) => v / 1e6) })), {
     x: 0.6, y: 3.7, w: 7.4, h: 3.15, barDir: "col", barGrouping: "stacked", chartColors: [HEX.pedraForte, HEX.cinzaClaro, HEX.falcao],
     showTitle: true, title: "Custo total em 36 meses por cenário (R$ mi)", showLegend: true, legendPos: "r",
@@ -705,6 +722,20 @@ pres.addSection({ title: "Anexos" });
     { text: "Leitura: ", options: { bold: true, color: C.accent2 } }, { text: "o preço do modelo quase não mexe no resultado. Quem decide é a adoção e o valor de cada tarefa." }],
     { x: 8.4, y: 3.95, w: 4.3, h: 2.8, fontSize: 15 });
   s.addNotes("Anexo para perguntas. O investimento é de " + N("investimento_inicial", "mil") + " de plataforma, com 15% de contingência, mais " + N("modulos", "mil") + " em quatro conectores. A operação custa " + N("custo_fixo", "mil") + " por mês. Tokens vão de " + N("tokens_min", "pct") + " a " + N("tokens_max", "pct") + " do custo total. Se perguntarem: os R$ 8,5 mil/mês do documento de custos aparecem convertendo pelo euro; com o dólar, R$ 7,7 mil (aba Tokens).");
+}
+
+// Anexo I: os 4 cenários (A06)
+{
+  const s = novo("CONTEUDO", "Anexos", "Anexo I · Só o cenário conservador não se paga em 36 meses");
+  const cenarios = [["Base", "base", HEX.pedra], ["Base medido", "medido", HEX.azul], ["Otimista", "otimista", HEX.falcao], ["Conservador", "conservador", HEX.cinza]];
+  acumulado(s, { x: 0.6, y: 1.85, w: 8.0, h: 4.95 }, cenarios.map(([nome, , c]) => ({ nome, cor: c, rotulo: nomeCenario(nome), destaque: true })));
+  const cab = (x) => ({ text: x, options: { bold: true, color: HEX.branco, fill: { color: HEX.tinta } } });
+  const rows = [[cab("Cenário"), cab("Se paga"), cab("VPL")]];
+  cenarios.forEach(([nome, k]) => rows.push([{ text: nomeCenario(nome), options: { bold: true } },
+    typeof R.numeros["payback_" + k] === "number" ? N("payback_" + k, "mes") : (N("payback_" + k, "mes"), "não se paga"), N("vpl_" + k, "mi")]));
+  s.addTable(rows, { x: 8.75, y: 1.85, w: 4.0, colW: [1.7, 1.1, 1.2], fontSize: 12, color: HEX.tinta, fontFace: "Calibri",
+    border: { type: "solid", color: HEX.linha, pt: 0.75 }, rowH: 0.55, valign: "middle", margin: 0.06 });
+  s.addNotes("Anexo para perguntas. O conservador não se paga em 36 meses: adoção menor, rampa mais lenta e menos tempo aproveitado ao mesmo tempo, e é o que as metas do piloto evitam escalar. O que mais move o resultado está no Anexo E.");
 }
 
 // ---------- gravar ----------

@@ -4,6 +4,7 @@
 
 **Enquanto os outros tickets não entram:** o deck tem 19 slides principais e 7 min 35 s de notas. O A05 já entrou: o
 slide 18 desta tabela é a cascata do pedido, e o custo em 36 meses está no Anexo H.
+O A06 também: o payback destaca o base, e os 4 cenários estão no Anexo I.
 
 ## Contexto
 

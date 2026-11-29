@@ -46,14 +46,12 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 | 14 | R$ 0,99 mi | Investimento total | Resumo para slides!C7 | Motor (Base) |
 | 14 | R$ 0,91 mi | Pedido: tranche 1 (plataforma + 2 conectores + piloto) | Resumo para slides!C31 | Investimento (CAPEX)!E32 |
 | 15 | mês 21 | Payback do cenário Base (mês) | Resumo para slides!C14 | Cenários!B13 |
+| 15 | mês 11 | Payback do Otimista (mês) | Resumo para slides!C23 | Cenários!D13 |
+| 15 | mês 17 | Payback do Base medido (mês) | Resumo para slides!C18 | Cenários!E13 |
 | 15 | R$ 0,77 mi | VPL do cenário Base (36 meses, 12% a.a.) | Resumo para slides!C15 | Cenários!B14 |
 | 15 | 57% | TIR anual do cenário Base | Resumo para slides!C16 | Cenários!B15 |
-| 15 | mês 17 | Payback do Base medido (mês) | Resumo para slides!C18 | Cenários!E13 |
-| 15 | R$ 1,41 mi | VPL do Base medido | Resumo para slides!C19 | Cenários!E14 |
-| 15 | mês 11 | Payback do Otimista (mês) | Resumo para slides!C23 | Cenários!D13 |
-| 15 | R$ 4,22 mi | VPL do Otimista | Resumo para slides!C22 | Cenários!D14 |
-| 15 | 15% | Adoção mínima para se pagar em 36 meses (acumulado ≥ 0) | Resumo para slides!C24 | Cenários!B35 |
 | 15 | 25% | Fração que usa agentes ao fim da rampa | Premissas!D19 | Premissa a validar |
+| 15 | 15% | Adoção mínima para se pagar em 36 meses (acumulado ≥ 0) | Resumo para slides!C24 | Cenários!B35 |
 | 16 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
 | 17 | R$ 0,91 mi | Pedido: tranche 1 (plataforma + 2 conectores + piloto) | Resumo para slides!C31 | Investimento (CAPEX)!E32 |
 | 17 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
@@ -90,5 +88,13 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 | 27 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
 | 27 | R$ 0,017 | Custo de tokens por execução: modelado (agentes da demo) | Resumo para slides!C10 | Tokens!D40 |
 | 27 | R$ 0,030 | Custo de tokens por execução: premissa do Base | Resumo para slides!C9 | Premissas |
+| 28 | mês 21 | Payback do cenário Base (mês) | Resumo para slides!C14 | Cenários!B13 |
+| 28 | R$ 0,77 mi | VPL do cenário Base (36 meses, 12% a.a.) | Resumo para slides!C15 | Cenários!B14 |
+| 28 | mês 17 | Payback do Base medido (mês) | Resumo para slides!C18 | Cenários!E13 |
+| 28 | R$ 1,41 mi | VPL do Base medido | Resumo para slides!C19 | Cenários!E14 |
+| 28 | mês 11 | Payback do Otimista (mês) | Resumo para slides!C23 | Cenários!D13 |
+| 28 | R$ 4,22 mi | VPL do Otimista | Resumo para slides!C22 | Cenários!D14 |
+| 28 | não se paga em 36 meses | Payback do Conservador | Resumo para slides!C21 | Cenários!C13 |
+| 28 | −R$ 0,77 mi | VPL do Conservador | Resumo para slides!C20 | Cenários!C14 |
 
 Os 5 indicadores aparecem no slide 12 com os nomes exatos dos critérios: Tempo de execução, Custo operacional, Produtividade, Taxa de erros e ROI.

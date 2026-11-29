@@ -58,7 +58,7 @@ Regras para quem executa:
 | A03 | Referências de mercado verificadas | A01 | done |
 | A04 | Fluxos AS IS × TO BE nos slides de caso | A02 | done |
 | A05 | Precificação explicada em cascata | A02 | done |
-| A06 | Payback redesenhado (foco no base) | A02 | todo |
+| A06 | Payback redesenhado (foco no base) | A02 | done |
 | A07 | Valor potencial com números | A02 | todo |
 | A08 | Arquitetura em tabela de blocos | A02 | todo |
 | A09 | Slides do produto novo (qualidade, recibo, escada, onboarding) | A02 | todo |
@@ -210,11 +210,15 @@ paga mesmo com 15% de adoção"). O conservador sai deste slide e vai para o ane
 
 **Bloqueado por:** A02
 
-**Status:** todo
+**Status:** done
 
-- [ ] Uma cor de destaque só; vermelho fora do slide principal.
-- [ ] Margem de segurança (15% × 25%) como mensagem do slide.
-- [ ] Anexo com os 4 cenários e o tornado.
+- [x] Uma cor de destaque só; vermelho fora do slide principal.
+- [x] Margem de segurança (15% × 25%) como mensagem do slide.
+- [x] Anexo com os 4 cenários e o tornado.
+
+Notas da execução: os 4 cenários estão no Anexo I (novo) e o tornado segue no Anexo E. "se paga mesmo com 15% de
+adoção" não foi usado (ver "Cuidados com números" no storyboard). O nome unificado no deck é "Base com dados
+simulados"; a planilha mantém "Base medido" como nome interno.
 
 # A07: Valor potencial com números
 
