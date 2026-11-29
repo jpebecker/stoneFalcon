@@ -101,7 +101,7 @@ pres.defineSlideMaster({
 });
 
 const TOTAL = 19;      // slides principais (ordem em docs/STORYBOARD.md; sobe quando A03–A10 entrarem)
-const N_ANEXOS = 9;    // numerados à parte (A1…), fora da contagem principal
+const N_ANEXOS = 10;    // numerados à parte (A1…), fora da contagem principal
 function novo(master, secao, titulo) {
   slideAtual += 1;
   const s = pres.addSlide({ masterName: master, sectionTitle: secao });
@@ -341,26 +341,21 @@ pres.addSection({ title: "Solução" });
   s.addNotes("[0:20] A criação continua livre, mas dentro da infraestrutura oficial: governança central, permissão de quem executa, dados mascarados e trilha. No protótipo, isso já funciona.");
 }
 
-// A solução em um quadro
+// A solução em um quadro (A08): a tabela de blocos de docs/ARCHITECTURE.md, uma fonte só
 {
   const s = novo("CONTEUDO", "Solução", "Cada módulo ajuda quem usa e protege quem responde");
-  const etapas = [["Estúdio", "Descrição em português vira agente: passos, ferramentas, modelo, risco e custo; canvas editável e sandbox"],
-    ["Catálogo governado", "Cada ferramenta tem classificação e áreas; ações sensíveis pedem confirmação humana"],
-    ["Runtime com roteador", "Passos em sequência e em paralelo; loop pensar → agir → observar; cada passo vai ao modelo mais barato que resolve"],
-    ["Saúde", "Nota por agente e por sistema, 5 regras de alerta ao dono, que fecham sozinhas"],
-    ["Finanças", "Custo por execução, agente, área e modelo; orçamento com corte; ROI e calculadora"]];
-  etapas.forEach(([t, d], i) => {
-    const x = 0.6 + i * 2.47;
-    cartao(s, x, 1.75, 2.22, 3.1, i === 2 ? C.text2 : C.background2, "etapa" + i);
-    txt(s, t, { x: x + 0.18, y: 1.95, w: 1.9, h: 0.75, fontSize: 18, bold: true, color: i === 2 ? C.background1 : C.text2 });
-    txt(s, d, { x: x + 0.18, y: 2.75, w: 1.9, h: 2.0, fontSize: 14, color: i === 2 ? C.background2 : C.accent3 });
-    if (i < 4) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + 2.24, y: 3.38, w: 0.2, h: 0.3, fill: { color: HEX.cinzaClaro }, line: { color: HEX.cinzaClaro } });
-  });
-  cartao(s, 0.6, 5.2, 12.1, 0.95, C.text1, "trilha");
-  txt(s, [{ text: "Trilha de auditoria encadeada por hash  ", options: { bold: true, color: "1FB37A" } },
-    { text: "criação → modificações → execuções → escaladas → deprecação, com dados pessoais só como marcadores", options: { color: C.background1 } }],
-    { x: 0.9, y: 5.27, w: 11.6, h: 0.8, fontSize: 16, valign: "middle" });
-  s.addNotes("[0:25] A pessoa descreve o processo no Estúdio. O agente só usa o catálogo governado. O roteador manda cada passo ao modelo mais barato que resolve. Saúde avisa o dono e Finanças mostra custo e retorno. Tudo fica na trilha de auditoria. Sem chave, roda em modo simulado.");
+  const [cab, , ...linhas] = fs.readFileSync(path.join(AQUI, "..", "..", "docs", "ARCHITECTURE.md"), "utf8")
+    .split("### Visão em blocos")[1].split("\n## ")[0].split("\n").filter((l) => l.startsWith("|"))
+    .map((l) => l.split("|").slice(1, 6).map((x) => x.replace(/[*`]/g, "").trim()));   // sem a coluna de módulos
+  const longas = linhas.flatMap((l) => l.slice(1)).filter((x) => x.split(/\s+/).length > 8);
+  if (cab[3] !== "Como protege" || !linhas.length || linhas.length > 6 || longas.length) throw new Error("Tabela de blocos fora do formato do slide: " + longas.join(" | "));
+  const rows = [[{ text: "", options: { fill: { color: HEX.branco } } },
+    ...linhas.map((l) => ({ text: l[0], options: { bold: true, color: HEX.branco, fill: { color: HEX.pedraForte }, fontSize: 18, align: "center" } }))]];
+  cab.slice(1).forEach((pergunta, i) => rows.push([{ text: pergunta, options: { bold: true, color: HEX.pedraForte, fill: { color: HEX.pedraFundo } } },
+    ...linhas.map((l) => ({ text: l[i + 1] }))]));
+  s.addTable(rows, { x: 0.6, y: 1.5, w: 12.1, colW: [1.85, ...linhas.map(() => 10.25 / linhas.length)], fontSize: 15, color: HEX.tinta, fontFace: "Calibri",
+    border: { type: "solid", color: HEX.linha, pt: 1 }, rowH: [0.6, 1.1, 1.1, 1.1, 1.1], valign: "middle", margin: 0.1 });
+  s.addNotes("[0:25] São cinco blocos. Quem conhece a tarefa cria o agente descrevendo em português. Na execução, dados pessoais são mascarados e ação sensível espera uma pessoa. Sistema novo entra por um caminho com risco e aprovador. Controle avisa, pausa e explica. E a decisão sai de custo, retorno e adoção. O detalhe técnico está no Anexo J.");
 }
 
 pres.addSection({ title: "Demonstração" });
@@ -592,7 +587,7 @@ pres.addSection({ title: "Pedido" });
   s.addNotes("[0:05] Obrigado. Vamos às perguntas.");
 }
 
-// ---------- Anexos (A, B, C; depois D a I) ----------
+// ---------- Anexos (A, B, C; depois D a J) ----------
 pres.addSection({ title: "Anexos" });
 {
   const s = novo("CONTEUDO", "Anexos", "Anexo A · O cenário base parte destas premissas");
@@ -756,6 +751,28 @@ pres.addSection({ title: "Anexos" });
   s.addTable(rows, { x: 8.75, y: 1.85, w: 4.0, colW: [1.7, 1.1, 1.2], fontSize: 12, color: HEX.tinta, fontFace: "Calibri",
     border: { type: "solid", color: HEX.linha, pt: 0.75 }, rowH: 0.55, valign: "middle", margin: 0.06 });
   s.addNotes("Anexo para perguntas. O conservador não se paga em 36 meses: adoção menor, rampa mais lenta e menos tempo aproveitado ao mesmo tempo, e é o que as metas do piloto evitam escalar. O que mais move o resultado está no Anexo E.");
+}
+
+// Anexo J: o caminho técnico
+{
+  const s = novo("CONTEUDO", "Anexos", "Anexo J · Da descrição à trilha, a execução segue um só caminho");
+  const etapas = [["Estúdio", "Descrição em português vira agente: passos, ferramentas, modelo, risco e custo; canvas editável e sandbox"],
+    ["Catálogo governado", "Cada ferramenta tem classificação e áreas; ações sensíveis pedem confirmação humana"],
+    ["Runtime com roteador", "Passos em sequência e em paralelo; loop pensar → agir → observar; cada passo vai ao modelo mais barato que resolve"],
+    ["Saúde", "Nota por agente e por sistema; alertas ao dono, que fecham sozinhos"],
+    ["Finanças", "Custo por execução, agente, área e modelo; orçamento com corte; ROI e calculadora"]];
+  etapas.forEach(([t, d], i) => {
+    const x = 0.6 + i * 2.47;
+    cartao(s, x, 1.75, 2.22, 3.1, i === 2 ? C.text2 : C.background2, "etapa" + i);
+    txt(s, t, { x: x + 0.18, y: 1.95, w: 1.9, h: 0.75, fontSize: 18, bold: true, color: i === 2 ? C.background1 : C.text2 });
+    txt(s, d, { x: x + 0.18, y: 2.75, w: 1.9, h: 2.0, fontSize: 14, color: i === 2 ? C.background2 : C.accent3 });
+    if (i < 4) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + 2.24, y: 3.38, w: 0.2, h: 0.3, fill: { color: HEX.cinzaClaro }, line: { color: HEX.cinzaClaro } });
+  });
+  cartao(s, 0.6, 5.2, 12.1, 0.95, C.text1, "trilha");
+  txt(s, [{ text: "Trilha de auditoria encadeada por hash  ", options: { bold: true, color: "1FB37A" } },
+    { text: "criação → modificações → execuções → escaladas → deprecação, com dados pessoais só como marcadores", options: { color: C.background1 } }],
+    { x: 0.9, y: 5.27, w: 11.6, h: 0.8, fontSize: 16, valign: "middle" });
+  s.addNotes("Anexo para perguntas. A pessoa descreve o processo no Estúdio. O agente só usa o catálogo governado. O roteador manda cada passo ao modelo mais barato que resolve. Saúde avisa o dono e Finanças mostra custo e retorno. Tudo fica na trilha de auditoria. Sem chave, roda em modo simulado.");
 }
 
 // ---------- gravar ----------

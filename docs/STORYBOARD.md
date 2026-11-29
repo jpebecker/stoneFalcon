@@ -6,6 +6,7 @@
 slide 18 desta tabela é a cascata do pedido, e o custo em 36 meses está no Anexo H.
 O A06 também: o payback destaca o base, e os 4 cenários estão no Anexo I.
 O A07 também: o slide 17 mostra as horas do piloto simulado e o fluxograma da triagem.
+O A08 também: o slide 7 é a tabela de blocos de `ARCHITECTURE.md`, e o fluxo técnico está no Anexo J.
 
 ## Contexto
 
@@ -111,7 +112,7 @@ Saem do corpo dos slides e vão para as notas:
   o cenário conservador (15% de adoção) não se paga. A fala certa: "o equilíbrio é perto de 15% de adoção; a premissa
   é 25%".
 - O plano sugere "90% do investimento é o time". **Não usar:** a planilha não tem essa célula.
-- Os títulos 13 e 21 são provisórios. O número e a frase final saem de A07, A09 e A10.
+- Os títulos 13 e 21 são provisórios. O número e a frase final saem de A09 e A10.
 - O título 4 mudou no A03: o relatório de Stanford diz que o uso de agentes ainda é inicial, então não dá para dizer
   que "o mercado adota agentes".
 - Número de mercado passa por `REF()`, com URL, data de publicação e data de conferência (Anexo B).

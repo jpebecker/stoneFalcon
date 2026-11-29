@@ -54,11 +54,13 @@ Para quem não é da área técnica: o que a plataforma faz, em cinco blocos.
 
 | Bloco | Quem usa | O que faz | Como protege | Onde se mede | Módulos (`backend/app`) |
 |---|---|---|---|---|---|
-| **Criar** | Quem conhece a tarefa, sem programar | Descreve o trabalho e monta um agente ou um processo | Só oferece o que o papel da pessoa permite; risco alto passa pela Segurança | Primeiros passos e tempo até o primeiro agente publicado | `studio`, `agents`, `processos`, `observability/onboarding.py` |
-| **Executar** | Quem tem a área e o nível | Roda o processo, na plataforma ou na extensão | Dados pessoais viram marcadores; ação sensível espera uma pessoa | Passos, tempo e custo de cada execução | `runtime`, `llm`, `tools`, `guardrails`, `rotinas` |
-| **Ligar sistemas** | Criadores, Engenharia e Segurança | Integra plugins e pede o que falta | Catálogo com classificação e áreas; cada degrau de integração tem risco e quem aprova | Saúde de cada sistema | `plugins` (degrau em `plugins/degraus.py`) |
-| **Controlar** | Dono, Segurança e CoE | Avisa, pausa, revisa e explica por que a execução decidiu assim | Trilha encadeada por hash e recibo de decisão | Nota de saúde e nota de qualidade | `observability`, `audit`, `runtime/recibo.py` |
-| **Decidir** | CoE de IA e áreas | Mostra custo, retorno, adoção e a recomendação do piloto | Todo número diz a origem; orçamento com corte | Custo, ROI, adoção e metas de saída | `finance`, `observability/uso.py`, `observability/decisao.py`, `roteiros` |
+| **Criar** | Quem conhece a tarefa, sem programar | Transforma a descrição da tarefa em agente | Segurança revisa risco alto; opções seguem o papel | Tempo até publicar o primeiro agente | `studio`, `agents`, `processos`, `observability/onboarding.py` |
+| **Executar** | Quem tem a área e o nível | Roda o processo, na plataforma ou na extensão | Mascara dados pessoais; ação sensível espera aprovação | Passos, tempo e custo de cada execução | `runtime`, `llm`, `tools`, `guardrails`, `rotinas` |
+| **Ligar sistemas** | Criadores, Engenharia e Segurança | Liga sistemas e pede os que faltam | Cada tipo de ligação tem risco e aprovador | Saúde de cada sistema | `plugins` (degrau em `plugins/degraus.py`) |
+| **Controlar** | Dono, Segurança e CoE de IA | Avisa, pausa, revisa e explica cada decisão | Trilha que denuncia alteração e recibo de decisão | Nota de saúde e nota de qualidade | `observability`, `audit`, `runtime/recibo.py` |
+| **Decidir** | CoE de IA e áreas | Mostra custo, retorno, adoção e o que fazer | Todo número diz a origem; orçamento com corte | Custo, ROI, adoção e metas de saída | `finance`, `observability/uso.py`, `observability/decisao.py`, `roteiros` |
+
+O slide de arquitetura da apresentação é gerado a partir desta tabela (até 8 palavras por célula).
 
 ## 2. Back (`backend/app`)
 

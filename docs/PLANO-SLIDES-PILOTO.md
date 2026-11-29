@@ -60,7 +60,7 @@ Regras para quem executa:
 | A05 | Precificação explicada em cascata | A02 | done |
 | A06 | Payback redesenhado (foco no base) | A02 | done |
 | A07 | Valor potencial com números | A02 | done |
-| A08 | Arquitetura em tabela de blocos | A02 | todo |
+| A08 | Arquitetura em tabela de blocos | A02 | done |
 | A09 | Slides do produto novo (qualidade, recibo, escada, onboarding) | A02 | todo |
 | A10 | Tela de decisão e o pedido | A05, A07 | todo |
 | A11 | Regerar, conferir e ensaiar | A03, A04, A06, A08, A09, A10 | todo |
@@ -246,10 +246,14 @@ Runtime e roteador, Saúde e qualidade, Finanças e uso, Auditoria e recibo). Li
 
 **Bloqueado por:** A02
 
-**Status:** todo
+**Status:** done
 
 - [ ] Uma pessoa sem formação técnica explica o slide em 30 s (teste com alguém da equipe de Economia/Química).
-- [ ] No máximo 6 colunas × 4 linhas, ≤ 8 palavras por célula.
+- [x] No máximo 6 colunas × 4 linhas, ≤ 8 palavras por célula.
+
+Notas da execução: o slide segue os 5 blocos de `ARCHITECTURE.md` (Criar, Executar, Ligar sistemas, Controlar,
+Decidir), não os 6 módulos listados acima, e é gerado lendo a própria tabela da doc, que teve as células encurtadas. O
+fluxo técnico foi para o Anexo J. **Pendente (pessoas):** o teste de 30 s com alguém sem formação técnica.
 
 # A09: Slides do produto novo (qualidade, recibo, escada, onboarding)
 
