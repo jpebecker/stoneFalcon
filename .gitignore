@@ -10,3 +10,5 @@ dist/
 
 # GIFs do pitch (~34 MB): gerados por entregaveis/gerador/gravar_gifs.py, ficam fora do Git
 entregaveis/gifs/
+entregaveis/apresentacao-banca-2026-11.pdf
+entregaveis/gerador/gravar_gifs.py
