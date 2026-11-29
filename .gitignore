@@ -16,3 +16,8 @@ entregaveis/gerador/gravar_gifs.py
 # Fotos da equipe e o deck que as contem ficam fora do Git
 entregaveis/telas/equipe/
 entregaveis/apresentacao-com-fotos.pptx
+
+# Planos de trabalho, storyboard e ensaio do pitch: só na máquina da equipe
+docs/PLANO-*.md
+docs/STORYBOARD.md
+docs/ENSAIO-GERAL.md

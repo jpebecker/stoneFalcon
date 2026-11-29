@@ -3,7 +3,7 @@
 | Arquivo | O que é |
 |---|---|
 | `analise-financeira.xlsx` | **F8.** 13 abas com fórmulas vivas (Leia-me, Premissas, Investimento (CAPEX), Operação (OPEX), Tokens, Multimodelo, Benefícios, Fluxo de caixa, Cenários, Sensibilidade, Construir × comprar, Resumo para slides, Motor). Fonte única de premissas na aba Premissas. |
-| `apresentacao.pptx` | **F9.** 24 slides principais + 10 anexos (A1 a A10, que são os Anexos A a J), com notas do apresentador (texto falado e tempo; 9 min 25 s). Gráficos nativos; todo número passa por `N()`, `REF()`, `FL()` ou `PL()`. A ordem e a história estão em [`docs/STORYBOARD.md`](../docs/STORYBOARD.md); falas e checklist, em [`docs/ENSAIO-GERAL.md`](../docs/ENSAIO-GERAL.md). |
+| `apresentacao.pptx` | **F9.** 24 slides principais + 10 anexos (A1 a A10, que são os Anexos A a J), com notas do apresentador (texto falado e tempo; 9 min 25 s). Gráficos nativos; todo número passa por `N()`, `REF()`, `FL()` ou `PL()`. A ordem dos slides está no próprio gerador. |
 | `apresentacao.pdf` | O mesmo deck em PDF (reserva). `apresentacao-banca-2026-11.pdf` é o deck que a banca viu, guardado como registro. |
 | `checagem-numeros.md` | Cada número do deck → célula do Excel, fonte original (mercado) ou `fluxos.json` (sistema). Gerado junto com o deck. |
 | `telas/` | Imagens. O deck usa: 01, 02 e 06 (`capturar_telas.py deck`), 22 e 24 a 28 (`capturar_telas.py novas`), todas capturadas na **8.4.0**, e `personas.png` e `fluxo-suporte.png`, feitas à mão. As demais são prints da v6 e da v7, fora do deck. |

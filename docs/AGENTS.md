@@ -10,7 +10,7 @@ Como trabalhar neste repositório sem ler a história das versões. Comece pelos
 
 Para quem usa: [GUIA-CRIADOR.md](GUIA-CRIADOR.md) (o “Saiba mais” do Início abre este), [TREINAMENTO.md](TREINAMENTO.md) e [INTEGRACAO.md](INTEGRACAO.md); mudou uma tela citada neles, atualize-os.
 
-Outros: [LEIA-ME.md](../LEIA-ME.md) (visão do produto e uso) e, nesta pasta, os planos de trabalho (um `.md` por plano, com os tickets dentro; o da 8.1 é [PLANO-PROCESSOS-ALERTAS.md](PLANO-PROCESSOS-ALERTAS.md), o da 8.2, [PLANO-FALCAO.md](PLANO-FALCAO.md) e o da 8.3, [PLANO-MENU-ALERTAS-FALCAO.md](PLANO-MENU-ALERTAS-FALCAO.md) e o da 8.3.1, [PLANO-ALERTAS-TRANSBORDO.md](PLANO-ALERTAS-TRANSBORDO.md); o da 8.4, [PLANO-PILOTO-SIMULADO.md](PLANO-PILOTO-SIMULADO.md), seguido de [PLANO-SLIDES-PILOTO.md](PLANO-SLIDES-PILOTO.md)).
+Outros: [LEIA-ME.md](../LEIA-ME.md) (visão do produto e uso). Os planos de trabalho (um `.md` por plano, com os tickets dentro) ficam nesta pasta como `PLANO-*.md`, mas só na máquina da equipe: o `.gitignore` os deixa fora do repositório público.
 
 > Protótipo acadêmico (UFSC) para o desafio StoneLab. Não é um produto da Stone. Pessoas, áreas e dados são fictícios.
 

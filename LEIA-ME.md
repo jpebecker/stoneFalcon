@@ -46,7 +46,7 @@ cd backend && uv run pytest -q                   # sem chave nem internet
 
 ## Como contribuir
 
-- **Um ticket = um commit** num branch do plano (um PR por ticket também serve); os planos e os critérios de aceite ficam em [`docs/`](docs/) (o mais recente, da 8.4, é [PLANO-PILOTO-SIMULADO.md](docs/PLANO-PILOTO-SIMULADO.md); a lista completa está em [docs/AGENTS.md](docs/AGENTS.md)); o guia de trabalho é [docs/AGENTS.md](docs/AGENTS.md).
+- **Um ticket = um commit** num branch do plano (um PR por ticket também serve); os planos de trabalho e os critérios de aceite ficam só na máquina da equipe (`docs/PLANO-*.md`, fora do Git); o guia de trabalho é [docs/AGENTS.md](docs/AGENTS.md).
 - **A esteira de CI** (`.github/workflows/ci.yml`) roda em todo PR e em `main` e precisa estar verde para juntar:
   1. **Back:** `pytest` em Python 3.11 e 3.14, em modo simulado (sem chave da API).
   2. **Front:** checagem de tipos e compilação de produção (`npm run build`).
@@ -73,7 +73,7 @@ cd backend && uv run pytest -q                   # sem chave nem internet
 
 ## Novidades da 8.4
 
-Respostas ao retorno da banca. Prints em [`docs/prints/`](docs/prints/) (22 a 28); o plano e os critérios, em [PLANO-PILOTO-SIMULADO.md](docs/PLANO-PILOTO-SIMULADO.md).
+Respostas ao retorno da banca. Prints em [`docs/prints/`](docs/prints/) (22 a 28).
 
 - **AS IS × TO BE em fluxograma.** O AS IS virou passos estruturados (quem, sistema, minutos, origem) e cada bloco do processo diz quais passos substitui. O desenho mostra o que continua humano, o que é novo controle e o tempo liberado: aba **Antes e depois** do processo, cartão **Medir** dos roteiros e tela de decisão.
 - **Linha de base declarada × medida.** Havendo medida, ela vale para o ROI e a tela mostra a correção. A amostra do protótipo vem do piloto (origem *simulado*); não há tela de cronometragem.
@@ -182,7 +182,7 @@ Tudo na meta: escalar. Alguma entre o equilíbrio e a meta: estender 1 mês. Alg
 - **Mapa de IA** (aba só da Helena): quem criou → agentes → modelos por provedor → plugins/ferramentas → plataformas, atualizado sozinho a cada poucos segundos, com pulso por execução, filtros por área e provedor e linha do tempo.
 - **Tarefa de rotina:** o criador agenda um agente publicado (“toda segunda às 9h”) com entrada fixa; roda em nome de quem agendou, com as mesmas permissões, guardrails e orçamento; ação sensível espera a confirmação humana. Na demo, o relógio acelerado e “Rodar agora” mostram isso sem esperar.
 - **Plugin Google Sheets** (só leitura) e a **planilha fictícia local** (`/demo/planilha`, para ensaiar sem internet). O Google Sheets desenha a grade sem texto selecionável, então a extensão lê só o **endereço** da aba e a plataforma importa a versão **publicada na web**.
-- **Roteiro do pitch v7** (aba Roteiros, da Helena) e três Perguntas da Ferramenta novas. Detalhes em [ENSAIO-GERAL.md](docs/ENSAIO-GERAL.md).
+- **Roteiro do pitch v7** (aba Roteiros, da Helena) e três Perguntas da Ferramenta novas.
 
 ## Acesso por perfil e plugins (v6)
 
@@ -226,7 +226,7 @@ Cada roteiro inclui uma avaliação 👍/👎 e termina num cartão **AS IS × T
 
 **Perguntas da Ferramenta** (só da Helena): tela própria (menu, ou **Alt + B** de qualquer lugar) com 3 a 5 perguntas por persona e por tema (segurança, custo, escala, por que não um low-code genérico), cada uma com a resposta curta e o botão **Mostrar na tela**.
 
-**Roteiro do pitch de 8 a 10 minutos e checklist:** [ENSAIO-GERAL.md](docs/ENSAIO-GERAL.md). **Perfis (login simulado):** as seis personas acima; nos campos do agente ninguém digita código: lojista se escolhe pelo nome, colaborador vem como “Eu mesmo” (e o RH busca outros por nome).
+**Roteiro do pitch de 8 a 10 minutos:** na aba Roteiros, da Helena, e nas notas do apresentador do deck. **Perfis (login simulado):** as seis personas acima; nos campos do agente ninguém digita código: lojista se escolhe pelo nome, colaborador vem como “Eu mesmo” (e o RH busca outros por nome).
 
 ## Arquitetura
 
@@ -273,7 +273,7 @@ Cada roteiro inclui uma avaliação 👍/👎 e termina num cartão **AS IS × T
 
 ## Apresentação ao board
 
-O deck tem 24 slides principais e 10 anexos (9 min 25 s, com a demo) e segue três partes: o problema, a solução com a prova e o pedido. A Big Idea abre e fecha: **“A Stone pode democratizar a IA sem descentralizar o controle”**. Ordem e história em [STORYBOARD.md](docs/STORYBOARD.md); falas em [ENSAIO-GERAL.md](docs/ENSAIO-GERAL.md); arquivos e como regerar em [entregaveis/LEIA-ME.md](entregaveis/LEIA-ME.md).
+O deck tem 24 slides principais e 10 anexos (9 min 25 s, com a demo) e segue três partes: o problema, a solução com a prova e o pedido. A Big Idea abre e fecha: **“A Stone pode democratizar a IA sem descentralizar o controle”**. As falas estão nas notas do apresentador; arquivos e como regerar em [entregaveis/LEIA-ME.md](entregaveis/LEIA-ME.md).
 
 **O pedido (tranche 1, R$ 908.700 ≈ R$ 0,91 mi):** plataforma (R$ 690 mil) + 2 conectores (R$ 150 mil) + 3 meses de piloto (R$ 68,7 mil). Os 2 conectores restantes (tranche 2, R$ 150 mil) só vêm se as [metas de saída](docs/REQUIREMENTS.md#metas-de-saída-do-piloto) passarem. No cenário base: payback no mês 21, VPL de R$ 0,77 mi e TIR de 57% a.a.; a premissa é 25% de adoção e o equilíbrio é perto de 15%.
 

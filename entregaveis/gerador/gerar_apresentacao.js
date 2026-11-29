@@ -100,7 +100,7 @@ pres.defineSlideMaster({
   ],
 });
 
-const TOTAL = 24;      // slides principais (ordem em docs/STORYBOARD.md)
+const TOTAL = 24;      // slides principais
 const N_ANEXOS = 10;    // numerados à parte (A1…), fora da contagem principal
 function novo(master, secao, titulo) {
   slideAtual += 1;
@@ -423,7 +423,7 @@ pres.addSection({ title: "Controle" });
   s.addNotes("[0:20] O criador não precisa lembrar de nada: dados pessoais viram marcadores, o agente usa a permissão de quem disparou, risco alto passa pela Segurança e a auditoria é encadeada. No print, a retenção de repasses espera o Rafael.");
 }
 
-// A09: as respostas novas à banca, na ordem de docs/STORYBOARD.md
+// A09: as respostas novas à banca
 {
   const s = novo("CONTEUDO", "Controle", "Todo resultado mostra em que o agente se baseou");
   imagem(s, "24-recibo.png", 0.6, 1.7, 7.6, "Recibo de decisão da triagem: quem disparou, o que rodou e o selo Confere com a trilha", [402, 520, 1356, 599]);
