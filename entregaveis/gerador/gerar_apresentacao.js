@@ -23,6 +23,7 @@ const THEME = { name: "StoneFalcon", headFontFace: "Calibri", bodyFontFace: "Cal
 // ---------- números: formatação pt-BR e rastreio ----------
 const usos = [];
 let slideAtual = 0;
+let slideIndicadores = 0;
 const br = (v, d = 0) => v.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 const F = {
   mi: (v) => (v < 0 ? "−" : "") + "R$ " + br(Math.abs(v) / 1e6, 2) + " mi",
@@ -60,12 +61,13 @@ const C = { text1: HEX.tinta, text2: HEX.pedraForte, background1: HEX.branco, ba
   accent2: HEX.falcao, accent3: HEX.cinza, accent4: HEX.azul, accent5: HEX.erro };
 const W = 13.333;
 
-const RODAPE = "StoneFalcon · protótipo acadêmico (UFSC / StoneLab) · não é um produto da Stone";
+const RODAPE = "Protótipo acadêmico (UFSC / StoneLab) · não é um produto da Stone · piloto simulado; premissas a validar";
+const rodape = (color) => ({ text: { text: RODAPE, options: { x: 0.6, y: 7.0, w: 9, h: 0.3, fontSize: 10, color, margin: 0 } } });
 pres.defineSlideMaster({
   title: "CONTEUDO",
   background: { color: HEX.branco },
   objects: [
-    { text: { text: RODAPE, options: { x: 0.6, y: 7.0, w: 9, h: 0.3, fontSize: 10, color: C.accent3, margin: 0 } } },
+    rodape(C.accent3),
     { placeholder: { options: { name: "titulo", type: "title", x: 0.6, y: 0.35, w: 12.1, h: 1.0, fontSize: 30, bold: true,
       color: C.text1, valign: "top", align: "left", margin: 0 }, text: "" } },
   ],
@@ -74,13 +76,14 @@ pres.defineSlideMaster({
   title: "ESCURO",
   background: { color: HEX.tinta },
   objects: [
+    rodape("A9B8B0"),
     { placeholder: { options: { name: "titulo", type: "title", x: 0.8, y: 0.6, w: 11.7, h: 1.6, fontSize: 34, bold: true,
       color: C.background1, valign: "top", align: "left", margin: 0 }, text: "" } },
   ],
 });
 
-const TOTAL = 22;      // slides principais (a capa é o 1, "Obrigado" é o último)
-const N_ANEXOS = 3;    // numerados à parte (A1…), fora da contagem principal
+const TOTAL = 18;      // slides principais (ordem em docs/STORYBOARD.md; sobe quando A03–A10 entrarem)
+const N_ANEXOS = 6;    // numerados à parte (A1…), fora da contagem principal
 function novo(master, secao, titulo) {
   slideAtual += 1;
   const s = pres.addSlide({ masterName: master, sectionTitle: secao });
@@ -119,22 +122,20 @@ const eixo = { catAxisLabelColor: HEX.cinza, valAxisLabelColor: HEX.cinza, catAx
   catAxisLabelFontSize: 11, valAxisLabelFontSize: 11, valGridLine: { color: HEX.linha, size: 0.75 }, catGridLine: { style: "none" },
   legendFontFace: "+mn-lt", legendFontSize: 11, legendColor: HEX.cinza, titleFontFace: "+mn-lt", titleColor: HEX.tinta, titleFontSize: 13 };
 
-// =========================================================================================
-// Capa
-// =========================================================================================
 pres.addSection({ title: "Abertura" });
 {
   const s = novo("ESCURO", "Abertura");
   marca(s, 0.8, 0.8, 1.1);
-  txt(s, "StoneFalcon", { x: 0.8, y: 2.35, w: 11, h: 1.1, fontSize: 60, bold: true, color: C.background1 });
-  txt(s, "A fábrica governada de agentes de IA", { x: 0.8, y: 3.45, w: 11, h: 0.7, fontSize: 28, color: "1FB37A" });
-  txt(s, "Desafio StoneLab · UFSC · 2026", { x: 0.8, y: 4.4, w: 11, h: 0.5, fontSize: 18, color: C.background2 });
-  s.addNotes("[0:30] Boa tarde. Somos o StoneFalcon: uma plataforma para qualquer colaborador da Stone criar agentes de IA, com governança, segurança e custo sob controle. O nome junta Stone, a patrocinadora, e Falcon, do nosso grupo PinkFalcon. Somos um protótipo acadêmico: pessoas, áreas e dados são fictícios, e não é um produto da Stone.");
+  txt(s, [{ text: "A " }, cor("Stone", "1FB37A"), { text: " pode democratizar a IA sem descentralizar o controle" }],
+    { x: 0.8, y: 2.25, w: 11, h: 1.9, fontSize: 44, bold: true, color: C.background1 });
+  txt(s, "StoneFalcon: a fábrica governada de agentes de IA", { x: 0.8, y: 4.45, w: 11, h: 0.6, fontSize: 24, color: "1FB37A" });
+  txt(s, "Desafio StoneLab · UFSC · 2026", { x: 0.8, y: 5.2, w: 11, h: 0.5, fontSize: 18, color: C.background2 });
+  s.addNotes("[0:15] A Stone pode democratizar a IA sem descentralizar o controle. É isso que vamos mostrar. Somos o StoneFalcon, um protótipo acadêmico: pessoas e dados são fictícios.");
 }
 
 // Equipe (iniciais; com --com-fotos, usa telas/equipe/*.jpg)
 {
-  const s = novo("ESCURO", "Abertura", [{ text: "Equipe " }, cor("PinkFalcon", HEX.falcao), { text: ": Quem somos?" }]);
+  const s = novo("ESCURO", "Abertura", [{ text: "A equipe " }, cor("PinkFalcon", HEX.falcao), { text: " une informação, química e economia" }]);
   const equipe = [["Abraham Felix", "Ciência da Informação", "abraham"], ["João Pedro", "Ciência da Informação", "joao-pedro"],
     ["Kananda", "Química tecnológica", "kananda"], ["Victor", "Economia", "victor"], ["Yanne", "Ciência da Informação", "yanne"]];
   equipe.forEach(([nome, curso, arq], i) => {
@@ -146,12 +147,13 @@ pres.addSection({ title: "Abertura" });
     txt(s, nome, { x, y: y + 0.28, w: 2.19, h: 0.35, fontSize: 18, bold: true, color: "1FB37A", align: "center" });
     txt(s, curso + "\nUFSC", { x, y: y + 0.85, w: 2.19, h: 0.6, fontSize: 14, color: C.background1, align: "center" });
   });
-  s.addNotes("[0:15] A equipe PinkFalcon: Ciência da Informação, Química tecnológica e Economia, todos da UFSC.");
+  s.addNotes("[0:10] Somos a PinkFalcon, da UFSC: Ciência da Informação, Química tecnológica e Economia.");
 }
 
+pres.addSection({ title: "Problema" });
 // Contexto
 {
-  const s = novo("CONTEUDO", "Abertura", "IA é o “jeito de ser” da Stone; o time GenAI precisa servir a empresa inteira:");
+  const s = novo("CONTEUDO", "Abertura", "A Stone fez da IA seu jeito de ser; agora toda área quer criar");
   const marcos = [["2023", "Nasce a área de Generative AI, com casos de uso em operações core, junto das áreas de negócio"],
     ["2025", "O sucesso dos casos internos leva a Stone a adotar “IA como jeito de ser” como pilar de crescimento"],
     ["Agora", "Reestruturar o time de GenAI para uma adoção descentralizada, com ownership nas áreas e uso consistente e seguro"]];
@@ -166,13 +168,12 @@ pres.addSection({ title: "Abertura" });
   txt(s, [{ text: "A meta da Stone: ", options: { bold: true, color: C.text2 } },
     { text: "qualquer colaborador, sem saber programar, cria agentes autônomos para a própria rotina (atendimento, operações, logística, RH), sem acionar um AI Engineer para cada nova demanda." }],
     { x: 0.95, y: 5.42, w: 11.4, h: 0.9, fontSize: 17, valign: "middle" });
-  s.addNotes("[0:45] Em 2023 a Stone criou a área de GenAI. Em 2025, IA virou pilar: 'IA como jeito de ser'. Isso muda a escala: o time de GenAI não consegue fazer cada agente sob medida. A meta é que qualquer pessoa crie os próprios agentes, sem esperar um AI Engineer. Fonte: contexto do desafio, seção 1 e 2.1.");
+  s.addNotes("[0:20] Em 2023 nasceu a área de GenAI. Em 2025, IA virou pilar. Agora toda área quer os próprios agentes, sem esperar um AI Engineer. Fonte: desafio, seções 1 e 2.1.");
 }
 
 // A dor
-pres.addSection({ title: "Problema" });
 {
-  const s = novo("CONTEUDO", "Problema", "Três forças puxam em direções opostas, e sem plataforma o resultado é shadow IT");
+  const s = novo("CONTEUDO", "Problema", "Sem plataforma, a pressa das áreas vira shadow IT");
   const forcas = [
     ["1", "Operações e Negócio", "Querem automatizar processos com IA, com agilidade, sem fila de engenharia.", C.accent1],
     ["2", "Engenharia e Segurança", "Não podem liberar acessos sem governança e não têm headcount para um agente sob medida por time.", C.text2],
@@ -187,47 +188,31 @@ pres.addSection({ title: "Problema" });
   txt(s, [{ text: "O risco de não decidir: ", options: { bold: true, color: C.accent2 } },
     { text: "cada time liga uma ferramenta low-code por conta própria, sem controle de acesso, sem auditoria e com dados sensíveis saindo da empresa." }],
     { x: 0.6, y: 5.45, w: 12.1, h: 0.9, fontSize: 17 });
-  s.addNotes("[0:45] A dor tem três lados. Operações quer agilidade. Engenharia e Segurança não podem liberar acesso sem governança e não têm gente para fazer um agente por time. E a escala precisa fechar a conta, no custo e na segurança. Se ninguém resolver, o mercado resolve do pior jeito: shadow IT. Fonte: desafio, seção 2.1.");
+  s.addNotes("[0:20] Operações quer agilidade. Engenharia e Segurança não podem liberar acesso sem governança. A escala precisa fechar no custo e na segurança. Sem plataforma, cada área resolve por fora. Fonte: desafio, seção 2.1.");
 }
 
-// Objetivo
-{
-  const s = novo("ESCURO", "Problema", [cor("Objetivo", HEX.falcao), { text: ": uma plataforma institucional no-code para criar, gerir e sustentar agentes de IA com segurança" }]);
-  const caps = [["Decidir", "com o contexto fornecido"], ["Usar ferramentas", "APIs e sistemas internos"], ["Executar", "em sequência ou em paralelo"],
-    ["Raciocinar", "loop que escolhe o próximo passo"], ["Gerir", "custo, retorno e manutenção"]];
-  caps.forEach(([t, d], i) => {
-    const x = 0.8 + i * 2.38;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 3.0, w: 2.18, h: 2.0, fill: { color: "1B3A2E" }, line: { color: "2E4A3E" }, rectRadius: 0.12 });
-    txt(s, t, { x: x + 0.2, y: 3.2, w: 1.85, h: 0.8, fontSize: 19, bold: true, color: "1FB37A" });
-    txt(s, d, { x: x + 0.2, y: 4.05, w: 1.85, h: 0.85, fontSize: 15, color: C.background2 });
-  });
-  txt(s, "Sem gerar débito técnico e sem sobrecarregar os times de IA: Engenharia e Segurança governam o catálogo, não cada agente.",
-    { x: 0.8, y: 5.6, w: 11.7, h: 0.8, fontSize: 18, color: C.background1, italic: true });
-  s.addNotes("[0:30] O objetivo, nas palavras do desafio: uma plataforma agêntica institucional, no-code, em que não técnicos criam agentes que decidem, usam ferramentas, executam fluxos em sequência e em paralelo, raciocinam e são geridos em custo e retorno. Nossa tese: a governança fica no catálogo, não em cada agente.");
-}
-
-// Por que institucional
 pres.addSection({ title: "Solução" });
+// Por que institucional
 {
-  const s = novo("CONTEUDO", "Solução", [{ text: "Por que construir uma plataforma institucional, e não liberar low-code genérico" }, cor("?", HEX.falcao)]);
+  const s = novo("CONTEUDO", "Solução", "Low-code genérico solta a criação; o StoneFalcon também a controla");
   const cab = (t, fill, cor) => ({ text: t, options: { bold: true, color: cor, fill: { color: fill }, fontSize: 15 } });
   const linhas = [
     ["Quem constrói", "Colaboradores isolados (shadow IT)", "Qualquer colaborador, na infraestrutura oficial; o Estúdio monta o agente a partir de uma descrição em português"],
     ["Governança", "Limitada ou inexistente", "Catálogo governado, ciclo de vida com versões, revisão em quatro olhos para risco alto e pausa de emergência"],
     ["Escala e integração", "Casos isolados, sem integração", "Conectores aos sistemas internos, rodando com as permissões de quem disparou o agente"],
     ["Segurança e compliance", "Risco de vazamento de dados", "Guardrails silenciosos: dados pessoais viram marcadores antes do modelo; trilha de auditoria encadeada"]];
-  const rows = [[cab("Dimensão", HEX.tinta, HEX.branco), cab("Low-code genérico", HEX.cinza, HEX.branco), cab("StoneFalcon (proposta e demonstração)", HEX.falcao, HEX.branco)]];
+  const rows = [[cab("Dimensão", HEX.tinta, HEX.branco), cab("Low-code genérico", HEX.cinza, HEX.branco), cab("StoneFalcon", HEX.falcao, HEX.branco)]];
   linhas.forEach(([d, g, f]) => rows.push([{ text: d, options: { bold: true } }, { text: g, options: { color: HEX.cinza } }, { text: f }]));
   s.addTable(rows, { x: 0.6, y: 1.65, w: 12.1, colW: [2.6, 3.2, 6.3], fontSize: 15, color: HEX.tinta, fontFace: "Calibri",
     border: { type: "solid", color: HEX.linha, pt: 1 }, rowH: [0.5, 0.95, 0.95, 0.95, 0.95], valign: "middle", margin: 0.1 });
-  txt(s, "Tabela do desafio, preenchida com o que a plataforma entrega. Custo comparado no slide 11.",
+  txt(s, "Tabela do desafio, preenchida com o que a plataforma entrega. Custo comparado no Anexo E.",
     { x: 0.6, y: 6.45, w: 12.1, h: 0.35, fontSize: 12, color: C.accent3 });
-  s.addNotes("[0:50] Esta é a pergunta central do desafio: por que não liberar uma ferramenta de mercado? Em cada dimensão da tabela, o genérico deixa um buraco e o StoneFalcon já tem a resposta funcionando no protótipo: quem constrói é qualquer pessoa, mas dentro da infraestrutura oficial; a governança é central; a integração respeita a permissão de quem disparou; e os guardrails funcionam sem o criador configurar nada.");
+  s.addNotes("[0:20] A criação continua livre, mas dentro da infraestrutura oficial: governança central, permissão de quem executa, dados mascarados e trilha. No protótipo, isso já funciona.");
 }
 
 // A solução em um quadro
 {
-  const s = novo("CONTEUDO", "Solução", "A solução em um quadro: do pedido em português ao custo por agente, tudo na trilha");
+  const s = novo("CONTEUDO", "Solução", "Cada módulo ajuda quem usa e protege quem responde");
   const etapas = [["Estúdio", "Descrição em português vira agente: passos, ferramentas, modelo, risco e custo; canvas editável e sandbox"],
     ["Catálogo governado", "Cada ferramenta tem classificação e áreas; ações sensíveis pedem confirmação humana"],
     ["Runtime com roteador", "Passos em sequência e em paralelo; loop pensar → agir → observar; cada passo vai ao modelo mais barato que resolve"],
@@ -244,22 +229,13 @@ pres.addSection({ title: "Solução" });
   txt(s, [{ text: "Trilha de auditoria encadeada por hash  ", options: { bold: true, color: "1FB37A" } },
     { text: "criação → modificações → execuções → escaladas → deprecação, com dados pessoais só como marcadores", options: { color: C.background1 } }],
     { x: 0.9, y: 5.27, w: 11.6, h: 0.8, fontSize: 16, valign: "middle" });
-  s.addNotes("[0:50] Em um quadro: a pessoa descreve o processo no Estúdio e recebe o agente montado. O agente só enxerga ferramentas do catálogo governado. O runtime executa os passos, em paralelo quando dá, e o roteador manda cada passo ao modelo mais barato que resolve: Haiku para o simples, Sonnet para análise. Saúde avisa o dono quando algo degrada, e Finanças mostra custo e retorno por agente. Tudo fica numa trilha de auditoria encadeada por hash. Modelos: Claude Haiku 5.5 e Sonnet 5.5; sem chave, roda em modo simulado.");
+  s.addNotes("[0:25] A pessoa descreve o processo no Estúdio. O agente só usa o catálogo governado. O roteador manda cada passo ao modelo mais barato que resolve. Saúde avisa o dono e Finanças mostra custo e retorno. Tudo fica na trilha de auditoria. Sem chave, roda em modo simulado.");
 }
 
-// Personas
 pres.addSection({ title: "Demonstração" });
-{
-  const s = novo("CONTEUDO", "Demonstração", "Personas: A StoneFalcon IA no dia a dia");
-  subtitulo(s, "Mais pessoas. Mais autonomia. Mais resultados", C.accent2);
-  const h = 5.55, w = h * 1536 / 793;
-  s.addImage({ path: path.join(TELAS, "personas.png"), x: (W - w) / 2, y: 1.35, w, h, altText: "Seis personas fictícias: Marina (Atendimento), Thiago (Logística), Carla Nogueira (RH), Carla Mendes (Financeiro, expansão proposta), Rafael (Risco) e Helena (CoE de IA), com cenário, ferramentas, uso da plataforma e ganho esperado" });
-  s.addNotes("[0:30] Quem usa no dia a dia: Atendimento, Logística, RH, Risco e o CoE de IA; Financeiro é expansão proposta. Personas fictícias e ganhos esperados, não medidos.");
-}
-
 // Da ideia à execução (demo)
 {
-  const s = novo("CONTEUDO", "Demonstração", [{ text: "Da ideia à execução: criação de agentes no " }, cor("Stone", HEX.pedra), { text: "Falcon IA" }]);
+  const s = novo("CONTEUDO", "Demonstração", "A pessoa da área cria e publica um agente em três passos");
   imagem(s, "01-estudio-canvas.png", 0.6, 1.65, 7.6, "Estúdio do StoneFalcon com o canvas do agente de troca de maquininha");
   s.addShape(pres.shapes.LINE, { x: 8.95, y: 3.3, w: 0, h: 2.6, line: { color: HEX.linha, width: 2 } });
   const passos = [["1", "Marina cria um agente", "Descreve a troca de maquininha; o Estúdio monta o fluxo, mostra risco médio e custo por execução; ela testa e publica"],
@@ -271,30 +247,31 @@ pres.addSection({ title: "Demonstração" });
     txt(s, t, { x: 9.39, y: y + 0.02, w: 3.5, h: 0.4, fontSize: 17, bold: true });
     txt(s, d, { x: 9.39, y: y + 0.42, w: 3.5, h: 0.85, fontSize: 13, color: C.accent3 });
   });
-  s.addNotes("[2:00 – DEMO] Antes: Helena → Início → Reiniciar a demo. 1) Marina: Estúdio → exemplo 'Pedido de troca de maquininha' → Montar meu agente; mostrar canvas (dois passos na mesma coluna rodam juntos), risco e custo; testar com L1001; publicar. 2) Rafael: Agentes → Triagem de chargebacks → executar com L1003; abrir o passo da análise ('por que este modelo'); Confirmar ação. 3) Lucas: Ferramentas → Consultar cadastro do lojista → fora do ar; Marina executa Resposta a dúvidas → escala; sino acende; Saúde mostra a nota caindo; Lucas normaliza. Se algo falhar, trocar para o vídeo.");
+  s.addNotes("[1:15 – DEMO] Antes: Helena → Início → Reiniciar a demo. 1) Marina: Estúdio → exemplo 'Pedido de troca de maquininha' → Montar meu agente; mostrar canvas, risco e custo; testar com L1001; publicar. 2) Rafael: Agentes → Triagem de chargebacks → executar com L1003 → Confirmar ação. Se algo falhar, trocar para o vídeo.");
 }
 
 // Caso RH
 {
-  const s = novo("CONTEUDO", "Demonstração", "RH: solicitação sobre férias e benefícios");
+  const s = novo("CONTEUDO", "Demonstração", [{ text: "No RH, o agente orienta o recorrente e devolve a exceção a uma pessoa", options: { fontSize: 27 } }]);   // uma linha: há subtítulo
   subtitulo(s, "Carla cria um agente para orientar colaboradores sobre dúvidas recorrentes");
   s.addImage({ path: path.join(TELAS, "fluxo-rh.png"), x: 0.53, y: 1.77, w: 12.27, h: 12.27 * 583 / 1536, altText: "Fluxo do RH: Carla descreve a rotina, seleciona ferramentas autorizadas, testa e publica. No atendimento, a dúvida passa por políticas e dados autorizados e mascaramento; sem informação suficiente, vai ao RH" });
   txt(s, "casos sem informação suficiente seguem para o RH.", { x: 9.9, y: 6.15, w: 2.7, h: 0.55, fontSize: 14, bold: true, color: C.accent2 });
-  s.addNotes("[0:30] Caso de RH: a Carla cria o agente sem código; quando falta informação, o caso segue para uma pessoa do RH.");
+  s.addNotes("[0:20] A Carla cria o agente sem código. Ele orienta o que é recorrente. Quando falta informação, o caso segue para uma pessoa do RH.");
 }
 
 // Caso Suporte
 {
-  const s = novo("CONTEUDO", "Demonstração", "Suporte: do bloqueio à resolução");
+  const s = novo("CONTEUDO", "Demonstração", "No suporte, nenhum acesso muda sem aprovação humana");
   subtitulo(s, "Marina precisa consultar o Power BI antes de uma reunião");
   s.addImage({ path: path.join(TELAS, "fluxo-suporte.png"), x: 0.67, y: 1.5, w: 10.3, h: 10.3 * 381 / 730, altText: "Fluxo do suporte: erro relatado no Teams, contexto coletado, chamado no Jira; correção automatizável só com aprovação humana, senão o suporte trata; ao funcionar, encerra no Jira e notifica" });
   txt(s, "Alterações de acesso dependem de autorização e aprovação humana.", { x: 11.15, y: 5.55, w: 1.75, h: 1.2, fontSize: 13, bold: true, color: C.accent2 });
-  s.addNotes("[0:30] Caso de suporte: o agente coleta contexto e registra o chamado; mudança de acesso só com autorização e aprovação humana.");
+  s.addNotes("[0:20] O agente coleta o contexto e registra o chamado. Mudança de acesso só com autorização e aprovação humana.");
 }
 
+pres.addSection({ title: "Controle" });
 // Governança e segurança
 {
-  const s = novo("CONTEUDO", "Demonstração", "Governança e segurança vêm de fábrica: o criador não configura nada");
+  const s = novo("CONTEUDO", "Controle", "A segurança vem de fábrica: o criador não configura nada");
   const h = imagem(s, "02-execucao-acao-sensivel.png", 0.6, 1.65, 6.6, "Execução da triagem de chargebacks aguardando confirmação para reter repasses");
   txt(s, "A ação restrita (reter repasses) espera a confirmação de quem disparou; os dados consultados já chegam mascarados.",
     { x: 0.6, y: 1.65 + h + 0.2, w: 6.6, h: 0.7, fontSize: 13, color: C.accent3 });
@@ -310,13 +287,46 @@ pres.addSection({ title: "Demonstração" });
     txt(s, t, { x: x + 0.15, y: y + 0.1, w: 2.2, h: 0.55, fontSize: 14, bold: true, color: C.text2, valign: "middle" });
     txt(s, d, { x: x + 0.15, y: y + 0.72, w: 2.2, h: 0.7, fontSize: 12, color: C.accent3 });
   });
-  s.addNotes("[0:50] Segurança não é um passo que o criador precisa lembrar. Os dados pessoais viram marcadores antes de chegar ao modelo; o agente roda com a permissão de quem disparou; o dado confidencial só volta a um sistema que tenha a mesma classificação; risco alto passa pela Segurança; existe pausa de emergência; e a auditoria é encadeada por hash, então qualquer adulteração aparece. No print: a ação de reter repasses parou esperando o Rafael.");
+  s.addNotes("[0:20] O criador não precisa lembrar de nada: dados pessoais viram marcadores, o agente usa a permissão de quem disparou, risco alto passa pela Segurança e a auditoria é encadeada. No print, a retenção de repasses espera o Rafael.");
 }
 
-// Recorte financeiro 1: quanto custa
-pres.addSection({ title: "Finanças" });
+// Os 5 indicadores
 {
-  const s = novo("CONTEUDO", "Finanças", () => "Quanto custa: o investimento é a equipe; os tokens são só " + N("tokens_min", "pct") + " a " + N("tokens_max", "pct") + " do custo");
+  const s = novo("CONTEUDO", "Controle", "A própria plataforma mede os cinco indicadores, por agente e por área");
+  slideIndicadores = slideAtual;
+  imagem(s, "06-painel-executivo.png", 0.6, 1.65, 7.5, "Painel executivo com os cinco indicadores");
+  const ind = [["Tempo de execução", "redução do tempo por tarefa: minutos à mão × execução + conferência"],
+    ["Custo operacional", "economia por operação: trabalho à mão × custo de modelos por execução"],
+    ["Produtividade", "tarefas concluídas sem intervenção e horas liberadas"],
+    ["Taxa de erros", "escaladas e falhas, com o motivo, contra o retrabalho manual"],
+    ["ROI", "valor gerado ÷ custo no período e projeção de 36 meses"]];
+  ind.forEach(([t, d], i) => {
+    const y = 1.65 + i * 0.98;
+    circulo(s, 8.45, y + 0.02, 0.48, String(i + 1), C.accent1);
+    txt(s, t, { x: 9.1, y, w: 3.6, h: 0.35, fontSize: 16, bold: true });
+    txt(s, d, { x: 9.1, y: y + 0.36, w: 3.6, h: 0.6, fontSize: 12, color: C.accent3 });
+  });
+  s.addNotes("[0:20] Os cinco critérios, com os nomes exatos: tempo de execução, custo operacional, produtividade, taxa de erros e ROI, por agente e por área. Na imagem, os números vêm do histórico de demonstração, que é sintético; no piloto, viram medição. Nela, a economia do roteador é de 79%; a planilha calcula " + N("economia_roteador", "pct") + ".");
+}
+
+// Valor potencial
+{
+  const s = novo("CONTEUDO", "Controle", "O tempo liberado nas áreas vira valor medido");
+  s.addShape(pres.shapes.LINE, { x: 1.0, y: 2.93, w: 11.2, h: 0, line: { color: HEX.linha, width: 2 } });
+  [["Capacidade operacional", "Menos tarefas repetitivas"], ["Valor econômico potencial", "Capacidade liberada"],
+    ["Governança e visibilidade", "Acesso, custos e auditoria"], ["Escala de criação", "Criação de agentes pelas áreas"]].forEach(([t, d], i) => {
+    const x = 0.61 + i * 3.08, y = i % 2 ? 2.63 : 2.16, h = i === 1 ? 2.45 : 2.19;
+    cartao(s, x, y, 2.87, h, C.background2, "valor" + i);
+    txt(s, t, { x: x + 0.22, y: y + 0.18, w: 2.5, h: h - 0.75, fontSize: 27, bold: true, color: i % 2 ? C.accent2 : C.text2 });
+    txt(s, d, { x: x + 0.25, y: y + h - 0.5, w: 2.55, h: 0.35, fontSize: 13, color: C.accent3 });
+  });
+  s.addNotes("[0:30] A Stone ganha capacidade operacional, valor econômico, governança e escala de criação. Os ganhos são projetados: o piloto mede tempo, adoção, custo e aproveitamento.");
+}
+
+pres.addSection({ title: "Pedido" });
+// Recorte financeiro 1: quanto custa
+{
+  const s = novo("CONTEUDO", "Pedido", "A operação pesa mais que os tokens no custo total");
   const stats = [
     [N("investimento_total", "mi"), "investimento: " + N("investimento_inicial", "mil") + " de plataforma + " + N("modulos", "mil") + " de conectores", C.text2],
     [N("custo_fixo", "mil"), "por mês de operação (hospedagem + time de sustentação)", C.text2],
@@ -334,27 +344,27 @@ pres.addSection({ title: "Finanças" });
     x: 0.6, y: 3.7, w: 7.4, h: 3.15, barDir: "col", barGrouping: "stacked", chartColors: [HEX.pedraForte, HEX.cinzaClaro, HEX.falcao],
     showTitle: true, title: "Custo total em 36 meses por cenário (R$ mi)", showLegend: true, legendPos: "r",
     valAxisLabelFormatCode: "0.0", valAxisMinVal: 0, ...eixo });
-  txt(s, [{ text: "Custo por execução: ", options: { bold: true } }, { text: N("cpe_modelado", "brl4") + " modelado nos agentes da demo; a análise usa " + N("cpe_premissa", "brl4") + " (conservador).\n\n" },
+  txt(s, [{ text: "Custo por execução: ", options: { bold: true } }, { text: N("cpe_modelado", "brl4") + " modelado nos agentes da demo; a análise usa " + N("cpe_premissa", "brl4") + ".\n\n" },
     { text: "Leitura: ", options: { bold: true, color: C.accent2 } }, { text: "o preço do modelo quase não mexe no resultado. Quem decide é a adoção e o valor de cada tarefa." }],
     { x: 8.4, y: 3.95, w: 4.3, h: 2.8, fontSize: 15 });
-  s.addNotes("[0:50] Quanto custa. O grosso é o investimento: " + N("investimento_inicial", "mil") + " de desenvolvimento e implantação, com 15% de contingência, mais " + N("modulos", "mil") + " em quatro conectores. A operação custa " + N("custo_fixo", "mil") + " por mês. Os tokens são só " + N("tokens_min", "pct") + " a " + N("tokens_max", "pct") + " do custo total, e o roteador corta " + N("economia_roteador", "pct") + " do custo de tokens. Fonte: abas Investimento, Operação e Tokens da planilha. Se perguntarem do documento de custos: os R$ 8,5 mil/mês de tokens reaparecem convertendo pelo euro; com o dólar dá R$ 7,7 mil (aba Tokens).");
+  s.addNotes("[0:30] O investimento é de " + N("investimento_inicial", "mil") + " de plataforma, com 15% de contingência, mais " + N("modulos", "mil") + " em quatro conectores. A operação custa " + N("custo_fixo", "mil") + " por mês. Tokens vão de " + N("tokens_min", "pct") + " a " + N("tokens_max", "pct") + " do custo total. Se perguntarem: os R$ 8,5 mil/mês do documento de custos aparecem convertendo pelo euro; com o dólar, R$ 7,7 mil (aba Tokens).");
 }
 
 // Recorte financeiro 2: quando se paga
 {
-  const s = novo("CONTEUDO", "Finanças", () => "Quando se paga: no cenário base, no " + N("payback_base", "mes") + ", com VPL de " + N("vpl_base", "mi"));
+  const s = novo("CONTEUDO", "Pedido", () => "O investimento se paga no " + N("payback_base", "mes") + ", com folga na adoção");
   const g1 = R.g1;
   const meses = g1.slice(1).map((l) => String(l[0]));
-  const series = g1[0].slice(1).map((nome, j) => ({ name: nome, labels: meses, values: g1.slice(1).map((l) => l[j + 1] / 1e6) }));
-  s.addChart(pres.charts.LINE, series, { x: 0.6, y: 1.6, w: 8.0, h: 5.2, chartColors: [HEX.pedra, HEX.erro, HEX.falcao, HEX.azul],
+  const series = g1[0].slice(1).map((nome, j) => ({ name: nome, labels: meses, values: g1.slice(1).map((l) => l[j + 1] / 1e6) }))
+    .filter((x) => x.name !== "Conservador");   // o conservador fica no Anexo E
+  s.addChart(pres.charts.LINE, series, { x: 0.6, y: 1.6, w: 8.0, h: 5.2, chartColors: [HEX.pedra, HEX.falcao, HEX.azul],
     lineSize: 2.5, lineDataSymbol: "none", showTitle: true, title: "Resultado acumulado por cenário (R$ mi), meses 0 a 36",
     showLegend: true, legendPos: "b", valAxisLabelFormatCode: "0.0", catAxisLabelFrequency: 6, catAxisTitle: "mês", showCatAxisTitle: false, ...eixo });
   const cx = 8.95;
   const linhas = [
     ["Base", N("payback_base", "mes") + " · VPL " + N("vpl_base", "mi") + " · TIR " + N("tir_base", "pct") + " a.a.", C.accent1],
     ["Cenário baseado em dados simulados (o que o piloto confirma)", N("payback_medido", "mes") + " · VPL " + N("vpl_medido", "mi"), C.accent4],
-    ["Otimista", N("payback_otimista", "mes") + " · VPL " + N("vpl_otimista", "mi"), C.accent2],
-    ["Conservador", "não se paga em 36 meses · VPL " + N("vpl_conservador", "mi"), C.accent5]];
+    ["Otimista", N("payback_otimista", "mes") + " · VPL " + N("vpl_otimista", "mi"), C.accent2]];
   linhas.forEach(([t, d, cor], i) => {
     const y = 1.65 + i * 0.95;
     s.addShape(pres.shapes.OVAL, { x: cx, y: y + 0.08, w: 0.2, h: 0.2, fill: { color: cor }, line: { color: cor } });
@@ -362,63 +372,15 @@ pres.addSection({ title: "Finanças" });
     txt(s, d, { x: cx + 0.35, y: y + 0.46, w: 3.45, h: 0.4, fontSize: 13, color: C.accent3 });
   });
   cartao(s, cx, 5.55, 3.8, 1.25, C.text1, "equilibrio");
-  txt(s, [{ text: "Ponto de equilíbrio: ", options: { bold: true, color: "1FB37A" } },
-    { text: "o projeto se paga em 36 meses com adoção a partir de " + N("adocao_minima", "pct") + " (hoje supomos " + adocaoAlvo() + ").", options: { color: C.background1 } }],
+  txt(s, [{ text: "Folga na adoção: ", options: { bold: true, color: "1FB37A" } },
+    { text: "o equilíbrio é perto de " + N("adocao_minima", "pct") + " de adoção; a premissa é " + adocaoAlvo() + ".", options: { color: C.background1 } }],
     { x: cx + 0.2, y: 5.65, w: 3.45, h: 1.05, fontSize: 14, valign: "middle" });
-  s.addNotes("[0:50] Quando se paga. No cenário base, com as premissas da equipe, o acumulado vira positivo no " + N("payback_base", "mes") + ", VPL de " + N("vpl_base", "mi") + " a 12% ao ano e TIR de " + N("tir_base", "pct") + ". Com o tempo e o custo por execução estimados no protótipo, o payback cai para o " + N("payback_medido", "mes") + ": é isso que o piloto vai confirmar. Sendo honestos: o conservador, com 15% de adoção e menos aproveitamento, não se paga em 36 meses. Por isso a adoção mínima, " + N("adocao_minima", "pct") + ", vira meta de saída do piloto. Limite do modelo: como a calculadora, ele põe o investimento no mês 0 e o benefício desde o mês 1.");
-}
-
-// Recorte financeiro 3: o que move o resultado
-{
-  const s = novo("CONTEUDO", "Finanças", "O que move o resultado: adoção e valor por tarefa; o preço dos tokens quase não pesa");
-  const g3 = R.g3.slice(1, 9);
-  const rot = g3.map((l, i) => String(i + 1));
-  s.addChart(pres.charts.BAR, [{ name: "Premissa 20% menor", labels: rot, values: g3.map((l) => l[1] / 1e6) },
-    { name: "Premissa 20% maior", labels: rot, values: g3.map((l) => l[2] / 1e6) }], {
-    x: 0.5, y: 1.6, w: 6.6, h: 5.2, barDir: "bar", barGrouping: "stacked", chartColors: [HEX.erro, HEX.pedra], catAxisLabelPos: "low",
-    showTitle: true, title: "Variação do VPL do cenário base (R$ mi) com ±20% em cada premissa", showLegend: true, legendPos: "b",
-    valAxisLabelFormatCode: "0.0", ...eixo });
-  const nomes = g3.map((l, i) => i + 1 + ": " + l[0]).reverse();
-  txt(s, nomes.map((n, k) => ({ text: n, options: { bullet: true, breakLine: k < nomes.length - 1 } })),
-    { x: 7.25, y: 1.7, w: 2.75, h: 2.4, fontSize: 13, bold: true, color: C.text2 });
-  const ult = R.g3.find((l) => /tokens/i.test(l[0]));
-  const impTok = "R$ " + br(Math.abs(ult[2]) / 1e3, 0) + " mil";
-  usos.push({ slide: slideAtual, chave: "g3 (tornado)", txt: impTok, rotulo: "Δ VPL com custo de tokens +20%", celula: "Resumo para slides, tabela do gráfico 3 (Sensibilidade!L)", origem: "Sensibilidade" });
-  txt(s, "Minutos por tarefa, custo-hora, aproveitamento e adoção movem o VPL em centenas de milhares de reais. O custo de tokens, ±20%, mexe em " + impTok + ".",
-    { x: 10.2, y: 1.8, w: 2.55, h: 2.3, fontSize: 14 });
-  cartao(s, 8.6, 4.25, 4.1, 2.65, C.background2, "cxc");
-  const dif = R.numeros.custo_36m_stonefalcon - R.numeros.custo_36m_copilot;
-  const mult = R.numeros.cpe_copilot / R.numeros.cpe_modelado;
-  txt(s, [{ text: "Construir × comprar\n", options: { bold: true, color: C.text2, fontSize: 16 } },
-    { text: "No volume do base, um SaaS como o Copilot Studio custa " + D("diferença 36m", F.mi(dif), ["custo_36m_stonefalcon", "custo_36m_copilot"]) + " a menos em 36 meses, mas cobra " + N("cpe_copilot", "brl2") + " por execução (" + D("múltiplo", br(mult, 0) + "×", ["cpe_copilot", "cpe_modelado"]) + " o nosso). Com " + N("empate_copilot_x", "x") + " o volume, construir fica mais barato, e só a plataforma própria mantém dados, permissões e auditoria na Stone." }],
-    { x: 8.85, y: 4.37, w: 3.65, h: 2.45, fontSize: 13 });
-  s.addNotes("[0:50] O tornado mostra o que move o VPL quando cada premissa varia 20%. No topo: minutos por tarefa, custo-hora, aproveitamento e adoção. Lá embaixo, o preço dos tokens. Ou seja, o risco do projeto é de adoção, não de preço de modelo. Construir ou comprar: no volume do cenário base, comprar sai um pouco mais barato em 36 meses porque evita o desenvolvimento, mas o custo por execução é muito maior; com cerca de " + N("empate_copilot_x", "x") + " o volume, construir vence. E comprar não resolve integração, permissões nem auditoria. Preços públicos consultados em 15/11/2026 (aba Construir × comprar).");
-}
-
-// Os 5 indicadores
-{
-  const s = novo("CONTEUDO", "Finanças", "Indicadores de desempenho saem medidos da própria plataforma, por agente e por área");
-  imagem(s, "06-painel-executivo.png", 0.6, 1.65, 7.5, "Painel executivo com os cinco indicadores");
-  const ind = [["Tempo de execução", "redução do tempo por tarefa: minutos à mão × execução + conferência"],
-    ["Custo operacional", "economia por operação: trabalho à mão × custo de modelos por execução"],
-    ["Produtividade", "tarefas concluídas sem intervenção e horas liberadas"],
-    ["Taxa de erros", "escaladas e falhas, com o motivo, contra o retrabalho manual"],
-    ["ROI", "valor gerado ÷ custo no período e projeção de 36 meses"]];
-  ind.forEach(([t, d], i) => {
-    const y = 1.65 + i * 0.98;
-    circulo(s, 8.45, y + 0.02, 0.48, String(i + 1), C.accent1);
-    txt(s, t, { x: 9.1, y, w: 3.6, h: 0.35, fontSize: 16, bold: true });
-    txt(s, d, { x: 9.1, y: y + 0.36, w: 3.6, h: 0.6, fontSize: 12, color: C.accent3 });
-  });
-  txt(s, "Na imagem, os números vêm do histórico de demonstração (sintético); no piloto, viram medição real.",
-    { x: 0.6, y: 5.45, w: 7.5, h: 0.5, fontSize: 12, color: C.accent3 });
-  s.addNotes("[0:40] Os cinco critérios de avaliação, com os nomes exatos: tempo de execução, custo operacional, produtividade, taxa de erros e ROI. A plataforma mede cada um nas execuções, por agente e por área, porque tudo passa pela trilha. Atenção: o painel do print usa o histórico de demonstração, que é sintético; ele mostra 79% de economia do roteador, enquanto a planilha calcula " + N("economia_roteador", "pct") + " pela estrutura dos agentes. No piloto, esses números passam a ser medição.");
+  s.addNotes("[0:30] No cenário base, o acumulado vira positivo no " + N("payback_base", "mes") + ", com VPL de " + N("vpl_base", "mi") + " e TIR de " + N("tir_base", "pct") + ". Com os tempos e custos estimados no protótipo, cai para o " + N("payback_medido", "mes") + ". O equilíbrio é perto de " + N("adocao_minima", "pct") + " de adoção. O conservador está no Anexo E. O modelo põe o investimento no mês 0 e o benefício desde o mês 1.");
 }
 
 // Go-to-market interno
-pres.addSection({ title: "Plano" });
 {
-  const s = novo("CONTEUDO", "Plano", "Estratégia de implantação (Go-to-market interno): piloto com metas de saída, e escala em ondas por área");
+  const s = novo("CONTEUDO", "Pedido", "Começamos em duas áreas e só ampliamos quando as metas passam");
   const fases = [["Piloto", "Atendimento e Risco · " + N("piloto_meses", "num") + " meses",
       ["Agentes reais nas 2 áreas, com 2 conectores", "Medir adoção, minutos por tarefa e custo por execução", "Metas de saída decidem a próxima tranche"], C.accent1],
     ["Ondas por área", "uma área por vez",
@@ -435,54 +397,15 @@ pres.addSection({ title: "Plano" });
       { x: x + 0.3, y: 2.85, w: 3.3, h: 2.0, fontSize: 14, paraSpaceAfter: 6 });
     if (i < 2) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + 3.85, y: 3.18, w: 0.2, h: 0.3, fill: { color: HEX.cinzaClaro }, line: { color: HEX.cinzaClaro } });
   });
-  txt(s, [{ text: "O piloto valida as premissas marcadas “a validar”: ", options: { bold: true, color: C.text2 } },
+  txt(s, [{ text: "O piloto mede: ", options: { bold: true, color: C.text2 } },
     { text: "adoção, minutos de cada tarefa à mão, quanto do tempo liberado vira ganho real, custo por execução com modelos reais e taxa de escalada." }],
     { x: 0.6, y: 5.35, w: 12.1, h: 0.9, fontSize: 16 });
-  s.addNotes("[0:50] Como levar para dentro da Stone. Começamos com um piloto em Atendimento e Prevenção a Fraudes, as áreas dos agentes da demo, por " + N("piloto_meses", "num") + " meses e com dois conectores. O piloto existe para trocar premissa por medição: adoção, minutos por tarefa, aproveitamento e custo real por execução. Se as metas forem atingidas, expandimos por ondas, área a área, com embaixadores formados no piloto. No fim, um CoE de IA mantém catálogo, revisões e orçamento.");
-}
-
-// Riscos e próximos passos
-{
-  const s = novo("CONTEUDO", "Plano", "Riscos e como reduzimos cada um");
-  const cab = (t) => ({ text: t, options: { bold: true, color: HEX.branco, fill: { color: HEX.tinta } } });
-  const riscos = [["Adoção abaixo do esperado", "É o que mais move o VPL", "Piloto com metas de saída; embaixadores; galeria de agentes prontos; tranche 2 condicionada"],
-    ["Qualidade do modelo", "Respostas erradas ou ações indevidas", "Escalada para humano com motivo; confirmação nas ações sensíveis; sandbox antes de publicar"],
-    ["Integração real (n8n e APIs)", "Conectores do protótipo são simulados", "Mesmo contrato dos conectores; n8n só para integrações; saúde e alertas por sistema"],
-    ["LGPD e dados sensíveis", "Dado pessoal fora do lugar", "Mascaramento antes do modelo; fluxo por classificação; auditoria; DLP e SSO em produção"]];
-  const rows = [[cab("Risco"), cab("Por que importa"), cab("Mitigação")]];
-  riscos.forEach(([r, p, m]) => rows.push([{ text: r, options: { bold: true } }, { text: p, options: { color: HEX.cinza } }, { text: m }]));
-  s.addTable(rows, { x: 0.6, y: 1.55, w: 12.1, colW: [3.0, 3.3, 5.8], fontSize: 14, color: HEX.tinta, fontFace: "Calibri",
-    border: { type: "solid", color: HEX.linha, pt: 1 }, rowH: [0.45, 0.78, 0.78, 0.78, 0.78], valign: "middle", margin: 0.08 });
-  const marcos = [["Meses 1 a 5", "Construção: plataforma, SSO, Postgres e 2 conectores"], ["Meses 6 a 8", "Piloto em Atendimento e Risco"],
-    ["Mês 9 em diante", "Ondas por área e conectores restantes"]];
-  marcos.forEach(([t, d], i) => {
-    const x = 0.6 + i * 4.1;
-    cartao(s, x, 5.45, 3.8, 1.1, i === 1 ? C.text2 : C.background2, "marco" + i);
-    txt(s, t, { x: x + 0.2, y: 5.55, w: 3.4, h: 0.35, fontSize: 15, bold: true, color: i === 1 ? C.background1 : C.text2 });
-    txt(s, d, { x: x + 0.2, y: 5.92, w: 3.4, h: 0.55, fontSize: 13, color: i === 1 ? C.background2 : C.accent3 });
-  });
-  s.addNotes("[0:40] Os quatro riscos que mais nos preocupam. Adoção é o principal, e o piloto com metas de saída existe para isso. Qualidade do modelo: escalada com motivo e confirmação humana nas ações sensíveis. Integração: no protótipo os sistemas são simulados, mas o contrato do conector é o mesmo. LGPD: os dados pessoais nunca chegam ao modelo, e em produção somamos DLP e SSO. Cronograma: cinco meses de construção, três de piloto, depois ondas.");
-}
-
-// Valor potencial
-{
-  const s = novo("CONTEUDO", "Plano", [{ text: "Valor " }, { text: "potencial", options: { fontSize: 36 } }, { text: " para a " }, cor("Stone", "1FB37A")]);
-  s.addShape(pres.shapes.LINE, { x: 1.0, y: 2.93, w: 11.2, h: 0, line: { color: HEX.linha, width: 2 } });
-  [["Capacidade operacional", "Menos tarefas repetitivas"], ["Valor econômico potencial", "Capacidade liberada"],
-    ["Governança e visibilidade", "Acesso, custos e auditoria"], ["Escala de criação", "Criação de agentes pelas áreas"]].forEach(([t, d], i) => {
-    const x = 0.61 + i * 3.08, y = i % 2 ? 2.63 : 2.16, h = i === 1 ? 2.45 : 2.19;
-    cartao(s, x, y, 2.87, h, C.background2, "valor" + i);
-    txt(s, t, { x: x + 0.22, y: y + 0.18, w: 2.5, h: h - 0.75, fontSize: 27, bold: true, color: i % 2 ? C.accent2 : C.text2 });
-    txt(s, d, { x: x + 0.25, y: y + h - 0.5, w: 2.55, h: 0.35, fontSize: 13, color: C.accent3 });
-  });
-  cartao(s, 0.67, 5.57, 12.1, 0.96, C.text1, "ganhos");
-  txt(s, "Ganhos projetados; o piloto medirá tempo, adoção, custos e aproveitamento.", { x: 1.03, y: 5.57, w: 11.4, h: 0.96, fontSize: 16, color: C.background1, valign: "middle" });
-  s.addNotes("[0:30] O que a Stone ganha: capacidade operacional, valor econômico, governança e escala de criação. São ganhos projetados; o piloto mede.");
+  s.addNotes("[0:25] O piloto é em Atendimento e Prevenção a Fraudes, por " + N("piloto_meses", "num") + " meses, com dois conectores. Se as metas passarem, vamos área a área, com embaixadores. No fim, o CoE de IA mantém catálogo, revisões e orçamento.");
 }
 
 // A proposta
 {
-  const s = novo("ESCURO", "Plano", () => [cor("A proposta", HEX.falcao), { text: ": " + N("piloto_tranche1", "mi") + " para construir e pilotar em 8 meses, com a escala condicionada a metas" }]);
+  const s = novo("ESCURO", "Pedido", () => [cor("Aprovem " + N("piloto_tranche1", "mi"), HEX.falcao), { text: " para construir e provar; a escala vem depois" }]);
   const col = [["Investimento", ["Entregável 1: plataforma, 2 conectores e " + N("piloto_meses", "num") + " meses de operação no piloto", "Entregável 2: (conectores restantes) só depois das metas"]],
     ["Prazo", ["5 meses de construção", N("piloto_meses", "num") + " meses de piloto em Atendimento e Risco", "Decisão de escala no mês 9"]],
     ["Metas de saída do piloto", ["Adoção: pelo menos " + adocaoAlvo() + " dos participantes elegíveis usando a plataforma semanalmente.",
@@ -495,12 +418,12 @@ pres.addSection({ title: "Plano" });
     txt(s, itens.map((it, k) => ({ text: it, options: { bullet: true, breakLine: k < itens.length - 1 } })),
       { x: x + 0.25, y: 3.4, w: 3.25, h: i === 2 ? 3.35 : 2.2, fontSize: 14, color: C.background1, paraSpaceAfter: 8 });
   });
-  s.addNotes("[0:40] O pedido. " + N("piloto_tranche1", "mi") + " na primeira entrega: construir a plataforma, entregar dois conectores e operar " + N("piloto_meses", "num") + " meses de piloto. A escala só vem se as metas forem atingidas: adoção semanal, ganho de tempo medido, qualidade acompanhada e segurança testada.");
+  s.addNotes("[0:30] Pedimos " + N("piloto_tranche1", "mi") + ": construir a plataforma, entregar dois conectores e operar " + N("piloto_meses", "num") + " meses de piloto. A escala só vem com as metas de adoção, tempo, qualidade e segurança.");
 }
 
 // Fechamento
 {
-  const s = novo("ESCURO", "Plano", [{ text: "A " }, cor("Stone", "1FB37A"), { text: " pode democratizar a IA sem descentralizar o controle" }]);
+  const s = novo("ESCURO", "Pedido", [{ text: "A " }, cor("Stone", "1FB37A"), { text: " pode democratizar a IA sem descentralizar o controle" }]);
   txt(s, "Com StoneFalcon, propomos:", { x: 0.8, y: 2.2, w: 8, h: 0.35, fontSize: 17, bold: true, color: HEX.falcao });
   s.addShape(pres.shapes.LINE, { x: 3.0, y: 3.36, w: 7.4, h: 0, line: { color: HEX.linha, width: 2 } });
   [["Autonomia para as áreas", "colaboradores descrevem processos e criam agentes sem programar"],
@@ -514,23 +437,23 @@ pres.addSection({ title: "Plano" });
   });
   txt(s, [{ text: "StoneFalcon", options: { bold: true } }, { text: " leva a criação de agentes para perto de quem conhece o processo, mantendo a governança onde ela precisa estar: na " },
     { text: "Stone", options: { bold: true } }, { text: "." }], { x: 2.33, y: 5.7, w: 8.7, h: 0.8, fontSize: 17, italic: true, color: C.background1 });
-  s.addNotes("[0:30] Fechando: autonomia para as áreas, governança institucional, escala acompanhada e investimento por etapas.");
+  s.addNotes("[0:20] A Stone pode democratizar a IA sem descentralizar o controle: autonomia para as áreas, governança institucional, escala acompanhada e investimento por etapas.");
 }
 
 // Obrigado
 {
-  const s = novo("ESCURO", "Plano");
+  const s = novo("ESCURO", "Pedido");
   marca(s, 0.8, 0.8, 1.1);
-  txt(s, "Obrigado!", { x: 0.8, y: 2.85, w: 11, h: 1.1, fontSize: 60, bold: true, color: C.background1 });
+  txt(s, "Obrigado! Vamos às perguntas", { x: 0.8, y: 2.85, w: 11.7, h: 1.1, fontSize: 48, bold: true, color: C.background1 });
   txt(s, "StoneFalcon: A fábrica governada de agentes de IA", { x: 0.8, y: 3.95, w: 11, h: 0.6, fontSize: 28, color: "1FB37A" });
   txt(s, "Desafio StoneLab · UFSC · 2026", { x: 0.8, y: 4.9, w: 11, h: 0.5, fontSize: 18, color: C.background2 });
-  s.addNotes("Obrigado; abrimos para perguntas.");
+  s.addNotes("[0:05] Obrigado. Vamos às perguntas.");
 }
 
-// ---------- Anexos ----------
+// ---------- Anexos (A, B, C; depois D, E, F) ----------
 pres.addSection({ title: "Anexos" });
 {
-  const s = novo("CONTEUDO", "Anexos", "Anexo A · Premissas do cenário base e de onde vêm");
+  const s = novo("CONTEUDO", "Anexos", "Anexo A · O cenário base parte destas premissas");
   const chaves = ["investimento_inicial", "modulos_integracao", "hospedagem_mensal", "sustentacao_mensal", "usuarios", "adocao_alvo", "meses_rampa",
     "tarefas_por_usuario_dia", "dias_uteis", "minutos_por_tarefa", "minutos_revisao_humana", "custo_hora", "aproveitamento", "custo_por_execucao",
     "taxa_desconto_anual", "cotacao_dolar"];
@@ -553,7 +476,7 @@ pres.addSection({ title: "Anexos" });
   s.addNotes("Anexo para perguntas. Lista completa, com fonte de cada célula, na aba Premissas da planilha.");
 }
 {
-  const s = novo("CONTEUDO", "Anexos", "Anexo B · Fontes e data de conferência");
+  const s = novo("CONTEUDO", "Anexos", "Anexo B · Cada número tem fonte e data");
   const fontes = [
     ["Desafio", "contexto-desafio.pdf (StoneLab) e critérios de avaliação (5 indicadores)"],
     ["Custos da equipe", "docs/custos-estimados.txt: equipe, contingência, módulos, hospedagem, sustentação, tokens (out. e nov. de 2026)"],
@@ -571,12 +494,71 @@ pres.addSection({ title: "Anexos" });
   s.addNotes("Anexo de fontes. Conferir preços e câmbio na véspera.");
 }
 {
-  const s = novo("CONTEUDO", "Anexos", "Anexo C · Declaração de uso de IA");
+  const s = novo("CONTEUDO", "Anexos", "Anexo C · A equipe usou IA e responde pelo resultado");
   marca(s, 0.6, 1.6, 0.9);
   txt(s, [{ text: "O desenvolvimento em código do protótipo, o modelo de slides e a planilha financeira foram produzidos com o Claude (Anthropic), a pedido da equipe.", options: { breakLine: true } },
     { text: "A equipe definiu o problema, as premissas de negócio e o documento de custos, revisou os resultados e responde por eles." }],
     { x: 1.8, y: 1.6, w: 10.9, h: 3.0, fontSize: 18, paraSpaceAfter: 12 });
   s.addNotes("Registrar também na declaração de uso de IA do trabalho escrito.");
+}
+
+// Personas
+{
+  const s = novo("CONTEUDO", "Anexos", "Anexo D · Seis pessoas usam a plataforma no dia a dia");
+  subtitulo(s, "Mais pessoas. Mais autonomia. Mais resultados", C.accent2);
+  const h = 5.55, w = h * 1536 / 793;
+  s.addImage({ path: path.join(TELAS, "personas.png"), x: (W - w) / 2, y: 1.35, w, h, altText: "Seis personas fictícias: Marina (Atendimento), Thiago (Logística), Carla Nogueira (RH), Carla Mendes (Financeiro, expansão proposta), Rafael (Risco) e Helena (CoE de IA), com cenário, ferramentas, uso da plataforma e ganho esperado" });
+  s.addNotes("Anexo para perguntas. Personas fictícias; ganhos esperados, não medidos. Financeiro é expansão proposta.");
+}
+
+// Recorte financeiro 3: o que move o resultado
+{
+  const s = novo("CONTEUDO", "Anexos", "Anexo E · A adoção move o resultado mais que o preço do modelo");
+  const g3 = R.g3.slice(1, 9);
+  const rot = g3.map((l, i) => String(i + 1));
+  s.addChart(pres.charts.BAR, [{ name: "Premissa 20% menor", labels: rot, values: g3.map((l) => l[1] / 1e6) },
+    { name: "Premissa 20% maior", labels: rot, values: g3.map((l) => l[2] / 1e6) }], {
+    x: 0.5, y: 1.6, w: 6.6, h: 5.2, barDir: "bar", barGrouping: "stacked", chartColors: [HEX.erro, HEX.pedra], catAxisLabelPos: "low",
+    showTitle: true, title: "Variação do VPL do cenário base (R$ mi) com ±20% em cada premissa", showLegend: true, legendPos: "b",
+    valAxisLabelFormatCode: "0.0", ...eixo });
+  const nomes = g3.map((l, i) => i + 1 + ": " + l[0]).reverse();
+  txt(s, nomes.map((n, k) => ({ text: n, options: { bullet: true, breakLine: k < nomes.length - 1 } })),
+    { x: 7.25, y: 1.7, w: 2.75, h: 2.4, fontSize: 13, bold: true, color: C.text2 });
+  const ult = R.g3.find((l) => /tokens/i.test(l[0]));
+  const impTok = "R$ " + br(Math.abs(ult[2]) / 1e3, 0) + " mil";
+  usos.push({ slide: slideAtual, chave: "g3 (tornado)", txt: impTok, rotulo: "Δ VPL com custo de tokens +20%", celula: "Resumo para slides, tabela do gráfico 3 (Sensibilidade!L)", origem: "Sensibilidade" });
+  txt(s, "Minutos por tarefa, custo-hora, aproveitamento e adoção movem o VPL em centenas de milhares de reais. O custo de tokens, ±20%, mexe em " + impTok + ".\n\nCenário conservador: " + N("payback_conservador", "mes") + " (VPL " + N("vpl_conservador", "mi") + ").",
+    { x: 10.2, y: 1.7, w: 2.55, h: 2.5, fontSize: 12 });
+  cartao(s, 8.6, 4.25, 4.1, 2.65, C.background2, "cxc");
+  const dif = R.numeros.custo_36m_stonefalcon - R.numeros.custo_36m_copilot;
+  const mult = R.numeros.cpe_copilot / R.numeros.cpe_modelado;
+  txt(s, [{ text: "Construir × comprar\n", options: { bold: true, color: C.text2, fontSize: 16 } },
+    { text: "No volume do base, um SaaS como o Copilot Studio custa " + D("diferença 36m", F.mi(dif), ["custo_36m_stonefalcon", "custo_36m_copilot"]) + " a menos em 36 meses, mas cobra " + N("cpe_copilot", "brl2") + " por execução (" + D("múltiplo", br(mult, 0) + "×", ["cpe_copilot", "cpe_modelado"]) + " o nosso). Com " + N("empate_copilot_x", "x") + " o volume, construir fica mais barato, e só a plataforma própria mantém dados, permissões e auditoria na Stone." }],
+    { x: 8.85, y: 4.37, w: 3.65, h: 2.45, fontSize: 13 });
+  s.addNotes("Anexo para perguntas. Cada premissa varia 20%. O preço dos tokens quase não move o VPL. Comprar sai mais barato no volume do base; com cerca de " + N("empate_copilot_x", "x") + " o volume, construir vence, e comprar não resolve integração, permissões nem auditoria. Preços públicos de 15/11/2026.");
+}
+
+// Riscos e próximos passos
+{
+  const s = novo("CONTEUDO", "Anexos", "Anexo F · Cada risco principal tem um freio previsto");
+  const cab = (t) => ({ text: t, options: { bold: true, color: HEX.branco, fill: { color: HEX.tinta } } });
+  const riscos = [["Adoção abaixo do esperado", "É o que mais move o VPL", "Piloto com metas de saída; embaixadores; galeria de agentes prontos; tranche 2 condicionada"],
+    ["Qualidade do modelo", "Respostas erradas ou ações indevidas", "Escalada para humano com motivo; confirmação nas ações sensíveis; sandbox antes de publicar"],
+    ["Integração real (n8n e APIs)", "Conectores do protótipo são simulados", "Mesmo contrato dos conectores; n8n só para integrações; saúde e alertas por sistema"],
+    ["LGPD e dados sensíveis", "Dado pessoal fora do lugar", "Mascaramento antes do modelo; fluxo por classificação; auditoria; DLP e SSO em produção"]];
+  const rows = [[cab("Risco"), cab("Por que importa"), cab("Mitigação")]];
+  riscos.forEach(([r, p, m]) => rows.push([{ text: r, options: { bold: true } }, { text: p, options: { color: HEX.cinza } }, { text: m }]));
+  s.addTable(rows, { x: 0.6, y: 1.55, w: 12.1, colW: [3.0, 3.3, 5.8], fontSize: 14, color: HEX.tinta, fontFace: "Calibri",
+    border: { type: "solid", color: HEX.linha, pt: 1 }, rowH: [0.45, 0.78, 0.78, 0.78, 0.78], valign: "middle", margin: 0.08 });
+  const marcos = [["Meses 1 a 5", "Construção: plataforma, SSO, Postgres e 2 conectores"], ["Meses 6 a 8", "Piloto em Atendimento e Risco"],
+    ["Mês 9 em diante", "Ondas por área e conectores restantes"]];
+  marcos.forEach(([t, d], i) => {
+    const x = 0.6 + i * 4.1;
+    cartao(s, x, 5.45, 3.8, 1.1, i === 1 ? C.text2 : C.background2, "marco" + i);
+    txt(s, t, { x: x + 0.2, y: 5.55, w: 3.4, h: 0.35, fontSize: 15, bold: true, color: i === 1 ? C.background1 : C.text2 });
+    txt(s, d, { x: x + 0.2, y: 5.92, w: 3.4, h: 0.55, fontSize: 13, color: i === 1 ? C.background2 : C.accent3 });
+  });
+  s.addNotes("Anexo para perguntas. Adoção é o principal risco; o piloto com metas existe para isso. Em produção somamos DLP e SSO.");
 }
 
 // ---------- gravar ----------
@@ -597,7 +579,7 @@ if (slideAtual !== TOTAL + N_ANEXOS) throw new Error("Contador: " + slideAtual +
     vistos.add(k);
     linhas.push(`| ${u.slide} | ${u.txt} | ${u.rotulo} | ${u.celula} | ${u.origem} |`);
   });
-  linhas.push("", "Os 5 indicadores aparecem no slide 16 com os nomes exatos dos critérios: Tempo de execução, Custo operacional, Produtividade, Taxa de erros e ROI.");
+  linhas.push("", "Os 5 indicadores aparecem no slide " + slideIndicadores + " com os nomes exatos dos critérios: Tempo de execução, Custo operacional, Produtividade, Taxa de erros e ROI.");
   fs.writeFileSync(path.join(AQUI, "..", "checagem-numeros.md"), linhas.join("\n") + "\n", "utf8");
   console.log("ok", SAIDA, "·", slideAtual, "slides ·", vistos.size, "números rastreados");
 })();

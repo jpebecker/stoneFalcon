@@ -4,12 +4,13 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 
 | Slide | Texto no slide | Número | Célula de origem | Calculado em |
 |---|---|---|---|---|
-| 13 | 1% | Tokens no custo total: menor entre os cenários | Resumo para slides!C11 | Cenários (linha 20) |
-| 13 | 4% | Tokens no custo total: maior entre os cenários | Resumo para slides!C12 | Cenários (linha 20) |
+| 11 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
 | 13 | R$ 0,99 mi | Investimento total | Resumo para slides!C7 | Motor (Base) |
 | 13 | R$ 690 mil | Investimento inicial (desenvolvimento + implantação + 15%) | Resumo para slides!C5 | Investimento (CAPEX)!D14 |
 | 13 | R$ 300 mil | Módulos de integração (4 conectores) | Resumo para slides!C6 | Investimento (CAPEX)!E24 |
 | 13 | R$ 22,9 mil | Operação mensal (hospedagem + sustentação) | Resumo para slides!C8 | Operação (OPEX)!C10 |
+| 13 | 1% | Tokens no custo total: menor entre os cenários | Resumo para slides!C11 | Cenários (linha 20) |
+| 13 | 4% | Tokens no custo total: maior entre os cenários | Resumo para slides!C12 | Cenários (linha 20) |
 | 13 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
 | 13 | R$ 0,017 | Custo de tokens por execução: modelado (agentes da demo) | Resumo para slides!C10 | Tokens!D40 |
 | 13 | R$ 0,030 | Custo de tokens por execução: premissa do Base | Resumo para slides!C9 | Premissas |
@@ -20,34 +21,34 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 | 14 | R$ 1,41 mi | VPL do Base medido | Resumo para slides!C19 | Cenários!E14 |
 | 14 | mês 11 | Payback do Otimista (mês) | Resumo para slides!C23 | Cenários!D13 |
 | 14 | R$ 4,22 mi | VPL do Otimista | Resumo para slides!C22 | Cenários!D14 |
-| 14 | −R$ 0,77 mi | VPL do Conservador | Resumo para slides!C20 | Cenários!C14 |
 | 14 | 15% | Adoção mínima para se pagar em 36 meses (acumulado ≥ 0) | Resumo para slides!C24 | Cenários!B35 |
 | 14 | 25% | Fração que usa agentes ao fim da rampa | Premissas!D19 | Premissa a validar |
-| 15 | R$ 5 mil | Δ VPL com custo de tokens +20% | Resumo para slides, tabela do gráfico 3 (Sensibilidade!L) | Sensibilidade |
-| 15 | R$ 0,24 mi | diferença 36m | derivado de Resumo para slides!C27, Resumo para slides!C28 | conta simples no slide |
-| 15 | R$ 0,53 | Copilot Studio: custo por execução | Resumo para slides!C30 | Construir × comprar!C6 |
-| 15 | 31× | múltiplo | derivado de Resumo para slides!C30, Resumo para slides!C10 | conta simples no slide |
-| 15 | 1,5× | Volume em que construir empata com o Copilot (× o Base) | Resumo para slides!C29 | Construir × comprar!C17 |
-| 16 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
-| 17 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
-| 20 | R$ 0,91 mi | Pedido: tranche 1 (plataforma + 2 conectores + piloto) | Resumo para slides!C31 | Investimento (CAPEX)!E32 |
-| 20 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
-| 20 | 25% | Fração que usa agentes ao fim da rampa | Premissas!D19 | Premissa a validar |
-| 23 | R$ 690.000 | Desenvolvimento + implantação, com contingência | Premissas!D9 | Documento da equipe |
-| 23 | R$ 300.000 | Pacote de módulos de integração (conectores do catálogo) | Premissas!D10 | Documento da equipe |
-| 23 | R$ 6.900 | Hospedagem + domínio + n8n (teto da faixa R$ 2,8 a 6,9 mil) | Premissas!D14 | Documento da equipe |
-| 23 | R$ 16.000 | Time de sustentação | Premissas!D15 | Documento da equipe |
-| 23 | 6.000 pessoas | Colaboradores com acesso | Premissas!D18 | Documento da equipe |
-| 23 | 25,0% | Fração que usa agentes ao fim da rampa | Premissas!D19 | Premissa a validar |
-| 23 | 12 meses | Meses até atingir a adoção-alvo | Premissas!D20 | Premissa a validar |
-| 23 | 1 exec/dia | Execuções de agente por usuário ativo por dia útil | Premissas!D21 | Premissa a validar |
-| 23 | 22 dias | Dias úteis por mês | Premissas!D22 | Documento da equipe |
-| 23 | 10 min | Tempo da tarefa feita à mão (média) | Premissas!D25 | Premissa a validar |
-| 23 | 2 min | Tempo que a pessoa ainda gasta conferindo o resultado | Premissas!D26 | Premissa a validar |
-| 23 | R$ 45,00 | Custo da hora de trabalho (salário + encargos, média) | Premissas!D27 | Premissa a validar |
-| 23 | 50,0% | Fração do tempo liberado que vira ganho real | Premissas!D28 | Premissa a validar |
-| 23 | R$ 0,030 | Custo de tokens por execução de agente | Premissas!D29 | Premissa a validar |
-| 23 | 12,0% | Taxa de desconto (custo de capital) | Premissas!D33 | Premissa a validar |
-| 23 | R$ 5,52 | Dólar usado no modelo (igual ao protótipo) | Premissas!D43 | Documento da equipe |
+| 15 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
+| 16 | R$ 0,91 mi | Pedido: tranche 1 (plataforma + 2 conectores + piloto) | Resumo para slides!C31 | Investimento (CAPEX)!E32 |
+| 16 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
+| 16 | 25% | Fração que usa agentes ao fim da rampa | Premissas!D19 | Premissa a validar |
+| 19 | R$ 690.000 | Desenvolvimento + implantação, com contingência | Premissas!D9 | Documento da equipe |
+| 19 | R$ 300.000 | Pacote de módulos de integração (conectores do catálogo) | Premissas!D10 | Documento da equipe |
+| 19 | R$ 6.900 | Hospedagem + domínio + n8n (teto da faixa R$ 2,8 a 6,9 mil) | Premissas!D14 | Documento da equipe |
+| 19 | R$ 16.000 | Time de sustentação | Premissas!D15 | Documento da equipe |
+| 19 | 6.000 pessoas | Colaboradores com acesso | Premissas!D18 | Documento da equipe |
+| 19 | 25,0% | Fração que usa agentes ao fim da rampa | Premissas!D19 | Premissa a validar |
+| 19 | 12 meses | Meses até atingir a adoção-alvo | Premissas!D20 | Premissa a validar |
+| 19 | 1 exec/dia | Execuções de agente por usuário ativo por dia útil | Premissas!D21 | Premissa a validar |
+| 19 | 22 dias | Dias úteis por mês | Premissas!D22 | Documento da equipe |
+| 19 | 10 min | Tempo da tarefa feita à mão (média) | Premissas!D25 | Premissa a validar |
+| 19 | 2 min | Tempo que a pessoa ainda gasta conferindo o resultado | Premissas!D26 | Premissa a validar |
+| 19 | R$ 45,00 | Custo da hora de trabalho (salário + encargos, média) | Premissas!D27 | Premissa a validar |
+| 19 | 50,0% | Fração do tempo liberado que vira ganho real | Premissas!D28 | Premissa a validar |
+| 19 | R$ 0,030 | Custo de tokens por execução de agente | Premissas!D29 | Premissa a validar |
+| 19 | 12,0% | Taxa de desconto (custo de capital) | Premissas!D33 | Premissa a validar |
+| 19 | R$ 5,52 | Dólar usado no modelo (igual ao protótipo) | Premissas!D43 | Documento da equipe |
+| 23 | R$ 5 mil | Δ VPL com custo de tokens +20% | Resumo para slides, tabela do gráfico 3 (Sensibilidade!L) | Sensibilidade |
+| 23 | não se paga em 36 meses | Payback do Conservador | Resumo para slides!C21 | Cenários!C13 |
+| 23 | −R$ 0,77 mi | VPL do Conservador | Resumo para slides!C20 | Cenários!C14 |
+| 23 | R$ 0,24 mi | diferença 36m | derivado de Resumo para slides!C27, Resumo para slides!C28 | conta simples no slide |
+| 23 | R$ 0,53 | Copilot Studio: custo por execução | Resumo para slides!C30 | Construir × comprar!C6 |
+| 23 | 31× | múltiplo | derivado de Resumo para slides!C30, Resumo para slides!C10 | conta simples no slide |
+| 23 | 1,5× | Volume em que construir empata com o Copilot (× o Base) | Resumo para slides!C29 | Construir × comprar!C17 |
 
-Os 5 indicadores aparecem no slide 16 com os nomes exatos dos critérios: Tempo de execução, Custo operacional, Produtividade, Taxa de erros e ROI.
+Os 5 indicadores aparecem no slide 11 com os nomes exatos dos critérios: Tempo de execução, Custo operacional, Produtividade, Taxa de erros e ROI.

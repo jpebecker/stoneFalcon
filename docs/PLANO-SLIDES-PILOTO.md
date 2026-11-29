@@ -54,7 +54,7 @@ Regras para quem executa:
 |---|---|---|---|
 | **Slides** | | | |
 | A01 | Deck final como linha de base do gerador | plano do piloto `done` | done |
-| A02 | Big Idea, storyboard e títulos-conclusão | A01 | todo |
+| A02 | Big Idea, storyboard e títulos-conclusão | A01 | done |
 | A03 | Referências de mercado verificadas | A01 | todo |
 | A04 | Fluxos AS IS × TO BE nos slides de caso | A02 | todo |
 | A05 | Precificação explicada em cascata | A02 | todo |
@@ -122,12 +122,15 @@ plataforma"). Concentrar as ressalvas no rodapé padrão.
 
 **Bloqueado por:** A01
 
-**Status:** todo
+**Status:** done
 
-- [ ] Storyboard aprovado pela equipe antes de mexer no gerador.
-- [ ] Nenhum título-rótulo ("Quanto custa", "Riscos"); todos são frases com verbo.
-- [ ] Ressalvas fora do corpo dos slides (só rodapé e notas).
-- [ ] Notas do apresentador reescritas com tempo por slide (soma 8–10 min).
+- [x] Storyboard aprovado pela equipe antes de mexer no gerador.
+- [x] Nenhum título-rótulo ("Quanto custa", "Riscos"); todos são frases com verbo.
+- [x] Ressalvas fora do corpo dos slides (só rodapé e notas).
+- [x] Notas do apresentador reescritas com tempo por slide (soma 8–10 min).
+
+Notas da execução: storyboard em [`STORYBOARD.md`](STORYBOARD.md). As notas somam 7 min 15 s; os 9 min 25 s
+fecham quando os slides de A03, A09 e A10 entrarem (conferir em A11).
 
 # A03: Referências de mercado verificadas
 
