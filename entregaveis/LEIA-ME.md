@@ -7,7 +7,7 @@
 | `apresentacao.pdf` | O mesmo deck em PDF (reserva). `apresentacao-banca-2026-11.pdf` é o deck que a banca viu, guardado como registro. |
 | `checagem-numeros.md` | Cada número do deck → célula do Excel, fonte original (mercado) ou `fluxos.json` (sistema). Gerado junto com o deck. |
 | `telas/` | Imagens. O deck usa: 01, 02 e 06 (`capturar_telas.py deck`), 22 e 24 a 28 (`capturar_telas.py novas`), todas capturadas na **8.4.0**, e `personas.png` e `fluxo-suporte.png`, feitas à mão. As demais são prints da v6 e da v7, fora do deck. |
-| `gifs/` | Vídeo de reserva (13 GIFs, fora do Git), gravado por `gravar_gifs.py`; os da demo são o 02 e o 04. |
+| `gifs/` | Vídeo de reserva (13 GIFs), gravado por `gravar_gifs.py`; os da demo são o 02 e o 04. Os GIFs e o script ficam só na máquina da equipe, fora do Git. |
 | `gerador/` | Scripts que reproduzem tudo a partir das premissas. |
 
 > **Versão dos entregáveis:** **8.4.0**.
@@ -60,7 +60,7 @@ npm install
 node gerar_apresentacao.js                        # deck + checagem-numeros.md (--com-fotos para a versão com a equipe)
 ```
 
-O PDF é exportado do PowerPoint. O vídeo de reserva usa outras dependências (ver o cabeçalho de `gravar_gifs.py`).
+O PDF é exportado do PowerPoint. O vídeo de reserva é gravado por `gravar_gifs.py`, que fica só na máquina da equipe (fora do Git, como os GIFs).
 
 ## Decisões tomadas
 
