@@ -236,6 +236,10 @@
    "saude": "quebra quando a tela do sistema muda"
   }
  ],
+ "painel": {
+  "payback": 23,
+  "roteador_pct": 0.3764
+ },
  "decisao": {
   "metas": [
    {

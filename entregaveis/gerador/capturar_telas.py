@@ -4,6 +4,7 @@ Na v6 as telas mostram as fotos das personas e as abas novas: Roteiros e Pergunt
 
 Pré-requisito: o app rodando em http://localhost:8765 (iniciar.bat). Modo simulado: sem chave nem internet.
 Uso:  .venv/Scripts/python.exe capturar_telas.py          (todas)
+      .venv/Scripts/python.exe capturar_telas.py deck     (Estúdio, ação sensível e Painel, que o deck usa)
       .venv/Scripts/python.exe capturar_telas.py novas    (só as telas da 8.4.0, que também vão para docs/prints/)
 Saída: entregaveis/telas/*.png (1600×900). No fim, reinicia a demo de novo para deixar o app limpo.
 """
@@ -121,6 +122,36 @@ def novas():
     time.sleep(1)
     foto_nova("28-tela-de-decisao", quadro)
     nav.set_window_size(1600, 900)
+
+
+def deck():
+    """Os prints antigos que o deck ainda usa (Estúdio, ação sensível e Painel), na versão atual e com o piloto simulado."""
+    api("POST", "/demo/reiniciar", "helena")
+    abrir("/estudio", "marina", "Montar meu agente")
+    clicar_texto("Troca de maquininha com estoque", "button")
+    clicar_texto("Montar o processo", "button")
+    espera.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".react-flow__node")))
+    time.sleep(2)
+    nav.execute_script("document.querySelector('.react-flow').scrollIntoView({block:'center'});")
+    time.sleep(1.5)
+    foto("01-estudio-canvas")
+    api("POST", "/demo/piloto", "helena")
+    triagem = next(p["id"] for p in api("GET", "/processos", "rafael") if p["nome"] == "Triagem de chargebacks")
+    exe = api("POST", "/processos/%s/executar" % triagem, "rafael", {"entrada": {"lojista_id": "L1003"}})
+    abrir("/execucoes/%s" % exe["id"], "rafael", "Confirmar", pausa=2)
+    rolar_ate("//button[contains(normalize-space(.), 'Confirmar')]")
+    foto("02-execucao-acao-sensivel")
+    abrir("/painel", "helena", "ROI", pausa=3)
+    foto("06-painel-executivo")
+
+
+if "deck" in sys.argv[1:]:
+    try:
+        deck()
+    finally:
+        nav.quit()
+        api("POST", "/demo/reiniciar", "helena")
+    sys.exit(0)
 
 
 if "novas" in sys.argv[1:]:

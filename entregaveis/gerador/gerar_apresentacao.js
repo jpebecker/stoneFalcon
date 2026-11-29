@@ -113,6 +113,10 @@ function novo(master, secao, titulo) {
 }
 function subtitulo(s, texto, cor = C.text2) { txt(s, texto, { x: 0.67, y: 0.85, w: 12, h: 0.4, fontSize: 18, bold: true, color: cor }); }
 const cor = (text, color) => ({ text, options: { color } });
+function mes(rotulo, deslocamento, comPiloto = true) {   // mês do cronograma: construção + piloto + deslocamento
+  const v = R.numeros.projeto_meses + (comPiloto ? R.numeros.piloto_meses : 0) + deslocamento;
+  return D(rotulo, br(v), comPiloto ? ["projeto_meses", "piloto_meses"] : ["projeto_meses"]);
+}
 function premissa(nome, fmt) {   // premissa citada no corpo do slide, com origem registrada
   const p = R.premissas.find((x) => x.nome === nome);
   const t = F[fmt](p.valor);
@@ -369,7 +373,7 @@ pres.addSection({ title: "Demonstração" });
 // Da ideia à execução (demo)
 {
   const s = novo("CONTEUDO", "Demonstração", "A pessoa da área cria e publica um agente em três passos");
-  imagem(s, "01-estudio-canvas.png", 0.6, 1.65, 7.6, "Estúdio do StoneFalcon com o canvas do agente de troca de maquininha");
+  imagem(s, "01-estudio-canvas.png", 0.6, 3.05, 7.6, "Canvas do processo de troca de maquininha, montado a partir do Estúdio", [491, 408, 1172, 302]);
   s.addShape(pres.shapes.LINE, { x: 8.95, y: 3.3, w: 0, h: 2.6, line: { color: HEX.linha, width: 2 } });
   const passos = [["1", "Descreve", "Marina conta a troca de maquininha em português, sem código"],
     ["2", "Testa", "Roda no sandbox e vê o fluxo, o risco e o custo"],
@@ -380,7 +384,7 @@ pres.addSection({ title: "Demonstração" });
     txt(s, t, { x: 9.39, y: y + 0.02, w: 3.5, h: 0.4, fontSize: 17, bold: true });
     txt(s, d, { x: 9.39, y: y + 0.42, w: 3.5, h: 0.85, fontSize: 13, color: C.accent3 });
   });
-  s.addNotes("[1:15 – DEMO] Antes: Helena → Início → Reiniciar a demo. 1) Marina: Estúdio → exemplo 'Pedido de troca de maquininha' → Montar meu agente; mostrar canvas, risco e custo; testar com L1001; publicar. 2) Rafael: Agentes → Triagem de chargebacks → executar com L1003 → Confirmar ação. Se algo falhar, trocar para o vídeo.");
+  s.addNotes("[1:15 – DEMO] Antes: Helena → Início → Reiniciar a demo → Simular os 3 meses do piloto. 1) Marina: Estúdio → exemplo 'Troca de maquininha com estoque' → Testar no sandbox (Padaria L1001, escolher o modelo, escrever o relato) → Publicar. 2) Rafael: Processos → Triagem de chargebacks → Eletrônicos Relâmpago (L1003) → Executar → Confirmar ação. Para mostrar o canvas deste slide: Estúdio → mesmo exemplo → Montar o processo, sem publicar. Se algo falhar, trocar para o vídeo.");
 }
 
 // Caso RH
@@ -401,7 +405,7 @@ pres.addSection({ title: "Demonstração" });
 pres.addSection({ title: "Controle" });
 {
   const s = novo("CONTEUDO", "Controle", "A segurança vem de fábrica: o criador não configura nada");
-  const h = imagem(s, "02-execucao-acao-sensivel.png", 0.6, 1.65, 6.6, "Execução da triagem de chargebacks aguardando confirmação para reter repasses");
+  const h = imagem(s, "02-execucao-acao-sensivel.png", 0.6, 1.65, 6.6, "Execução da triagem de chargebacks aguardando confirmação para reter repasses", [402, 130, 1355, 880]);
   txt(s, "A ação restrita (reter repasses) espera a confirmação de quem disparou; os dados consultados já chegam mascarados.",
     { x: 0.6, y: 1.65 + h + 0.2, w: 6.6, h: 0.7, fontSize: 13, color: C.accent3 });
   const itens = [["Guardrails silenciosos", "CPF, CNPJ, cartão, e-mail e segredos viram marcadores antes do modelo"],
@@ -469,7 +473,7 @@ pres.addSection({ title: "Controle" });
 {
   const s = novo("CONTEUDO", "Controle", "A própria plataforma mede os cinco indicadores, por agente e por área");
   slideIndicadores = slideAtual;
-  imagem(s, "06-painel-executivo.png", 0.6, 1.65, 7.5, "Painel executivo com os cinco indicadores");
+  imagem(s, "06-painel-executivo.png", 0.6, 1.7, 7.5, "Painel executivo com os cinco indicadores", [402, 148, 1923, 971]);
   const ind = [["Tempo de execução", "redução do tempo por tarefa: minutos à mão × execução + conferência"],
     ["Custo operacional", "economia por operação: trabalho à mão × custo de modelos por execução"],
     ["Produtividade", "tarefas concluídas sem intervenção e horas liberadas"],
@@ -481,7 +485,8 @@ pres.addSection({ title: "Controle" });
     txt(s, t, { x: 9.1, y, w: 3.6, h: 0.35, fontSize: 16, bold: true });
     txt(s, d, { x: 9.1, y: y + 0.36, w: 3.6, h: 0.6, fontSize: 12, color: C.accent3 });
   });
-  s.addNotes("[0:20] Os cinco critérios, com os nomes exatos: tempo de execução, custo operacional, produtividade, taxa de erros e ROI, por agente e por área. Na imagem, os números vêm do histórico de demonstração, que é sintético; no piloto, viram medição. Nela, a economia do roteador é de 79%; a planilha calcula " + N("economia_roteador", "pct") + ".");
+  const doPainel = (campo, txt, rotulo) => { usos.push({ slide: slideAtual, chave: "painel." + campo, txt, rotulo, celula: "fluxos.json: painel." + campo, origem: "simulado" }); return txt; };
+  s.addNotes("[0:20] Os cinco critérios, com os nomes exatos: tempo de execução, custo operacional, produtividade, taxa de erros e ROI, por agente e por área. Na imagem, os números vêm do histórico simulado; no piloto, viram medição. Se perguntarem: o painel projeta payback no mês " + doPainel("payback", br(FLUXOS.painel.payback), "Payback projetado pelo Painel") + " porque usa o tempo e o custo do histórico; o deck usa as premissas da equipe, " + N("payback_base", "mes") + ". O roteador ali economiza " + doPainel("roteador_pct", F.pct(FLUXOS.painel.roteador_pct), "Economia do roteador no Painel") + "; a planilha calcula " + N("economia_roteador", "pct") + " no mix de agentes da demo.");
 }
 
 // Valor potencial (A07): o mês do piloto simulado e o processo de maior ganho
@@ -572,7 +577,7 @@ pres.addSection({ title: "Pedido" });
 {
   const s = novo("CONTEUDO", "Pedido", "Começamos em duas áreas e só ampliamos quando as metas passam");
   const fases = [["Piloto", "Atendimento e Risco · " + N("piloto_meses", "num") + " meses",
-      ["Agentes reais nas 2 áreas, com 2 conectores", "Medir adoção, minutos por tarefa e custo por execução", "Metas de saída decidem a próxima tranche"], C.accent1],
+      ["Agentes reais nas duas áreas, com " + N("piloto_modulos", "num") + " conectores", "Medir adoção, minutos por tarefa e custo por execução", "Metas de saída decidem a próxima tranche"], C.accent1],
     ["Ondas por área", "uma área por vez",
       ["Conectores restantes do catálogo", "Embaixadores formados no piloto treinam a próxima área", "Galeria de agentes que já funcionam"], C.text2],
     ["CoE de IA", "escala sustentável",
@@ -595,7 +600,7 @@ pres.addSection({ title: "Pedido" });
 
 // A decisão do mês 9 (A10): o print da tela que o board vai usar
 {
-  const s = novo("CONTEUDO", "Pedido", "No mês 9, o board decide a escala olhando uma tela");
+  const s = novo("CONTEUDO", "Pedido", () => "No mês " + mes("mês da decisão", 1) + ", o board decide a escala olhando uma tela");
   imagem(s, "28-tela-de-decisao.png", 0.64, 1.38, 12.05, "Tela de decisão: adoção semanal por área, as quatro metas de saída e a recomendação",
     [36, 240, 2328, 1050], [2400, 1350]);
   s.addNotes("[0:25] No mês 9, o board abre esta tela: quatro metas por área, com os mesmos limiares do pedido. A tarefa precisa medir pelo menos o alvo em minutos à mão para o ganho pagar a conta. No piloto simulado, o Atendimento já pode escalar e Prevenção a Fraudes ainda não. A escala segue o número, área por área.");
@@ -610,7 +615,7 @@ pres.addSection({ title: "Pedido" });
   });
   const col = [["Investimento", ["Tranche 1: plataforma, " + N("piloto_modulos", "num") + " conectores e " + N("piloto_meses", "num") + " meses de piloto",
       "Tranche 2, " + N("piloto_tranche2", "mil") + ": os " + N("modulos_restantes", "num") + " conectores restantes, só com as metas"]],
-    ["Prazo", [N("projeto_meses", "num") + " meses de construção", N("piloto_meses", "num") + " meses de piloto em Atendimento e Risco", "Decisão de escala no mês 9"]],
+    ["Prazo", [N("projeto_meses", "num") + " meses de construção", N("piloto_meses", "num") + " meses de piloto em Atendimento e Risco", "Decisão de escala no mês " + mes("mês da decisão", 1)]],
     ["Metas de saída do piloto", metas]];
   col.forEach(([t, itens], i) => {
     const x = 0.8 + i * 3.95;
@@ -757,8 +762,9 @@ pres.addSection({ title: "Anexos" });
   riscos.forEach(([r, p, m]) => rows.push([{ text: r, options: { bold: true } }, { text: p, options: { color: HEX.cinza } }, { text: m }]));
   s.addTable(rows, { x: 0.6, y: 1.55, w: 12.1, colW: [3.0, 3.3, 5.8], fontSize: 14, color: HEX.tinta, fontFace: "Calibri",
     border: { type: "solid", color: HEX.linha, pt: 1 }, rowH: [0.45, 0.78, 0.78, 0.78, 0.78], valign: "middle", margin: 0.08 });
-  const marcos = [["Meses 1 a 5", "Construção: plataforma, SSO, Postgres e 2 conectores"], ["Meses 6 a 8", "Piloto em Atendimento e Risco"],
-    ["Mês 9 em diante", "Ondas por área e conectores restantes"]];
+  const marcos = [["Meses 1 a " + N("projeto_meses", "num"), "Construção: plataforma, SSO, Postgres e " + N("piloto_modulos", "num") + " conectores"],
+    ["Meses " + mes("início do piloto", 1, false) + " a " + mes("fim do piloto", 0), "Piloto em Atendimento e Risco"],
+    ["Mês " + mes("mês da decisão", 1) + " em diante", "Ondas por área e conectores restantes"]];
   marcos.forEach(([t, d], i) => {
     const x = 0.6 + i * 4.1;
     cartao(s, x, 5.45, 3.8, 1.1, i === 1 ? C.text2 : C.background2, "marco" + i);

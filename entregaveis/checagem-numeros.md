@@ -29,6 +29,9 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 | 10 | 81% | Tempo liberado | fluxos.json: marina.fluxo.delta_pct | estimado (agente) + hipótese (conferência humana) |
 | 13 | 43 | Triagem de chargebacks: nota da v1 | fluxos.json: qualidade.versoes | simulado |
 | 13 | 87 | Triagem de chargebacks: nota da v2 | fluxos.json: qualidade.versoes | simulado |
+| 16 | 23 | Payback projetado pelo Painel | fluxos.json: painel.payback | simulado |
+| 16 | mês 21 | Payback do cenário Base (mês) | Resumo para slides!C14 | Cenários!B13 |
+| 16 | 38% | Economia do roteador no Painel | fluxos.json: painel.roteador_pct | simulado |
 | 16 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
 | 17 | 147 | Horas liberadas em 30 dias | fluxos.json: piloto.horas_liberadas | simulado |
 | 17 | R$ 3,3 mil | Tempo liberado que vira ganho, em 30 dias | fluxos.json: piloto.ganho_brl | simulado |
@@ -64,6 +67,8 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 | 19 | 25% | Fração que usa agentes ao fim da rampa | Premissas!D19 | Premissa a validar |
 | 19 | 15% | Adoção mínima para se pagar em 36 meses (acumulado ≥ 0) | Resumo para slides!C24 | Cenários!B35 |
 | 20 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
+| 20 | 2 | Cascata: conectores entregues antes do piloto | Resumo para slides!C49 | Premissas |
+| 21 | 9 | mês da decisão | derivado de Resumo para slides!C47, Resumo para slides!C32 | conta simples no slide |
 | 22 | R$ 0,91 mi | Pedido: tranche 1 (plataforma + 2 conectores + piloto) | Resumo para slides!C31 | Investimento (CAPEX)!E32 |
 | 22 | meta 25%, equilíbrio 15% | Adoção semanal | fluxos.json: decisao.metas (backend observability/decisao.py) | premissa |
 | 22 | meta 7 min, equilíbrio 6,9 min | Tarefa à mão, medida | fluxos.json: decisao.metas (backend observability/decisao.py) | premissa |
@@ -74,6 +79,7 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 | 22 | R$ 150 mil | Tranche 2: conectores restantes | Resumo para slides!C43 | Investimento (CAPEX)!E33 |
 | 22 | 2 | Cascata: conectores da tranche 2 | Resumo para slides!C51 | Premissas |
 | 22 | 5 | Cascata: meses de desenvolvimento + implantação | Resumo para slides!C47 | Premissas |
+| 22 | 9 | mês da decisão | derivado de Resumo para slides!C47, Resumo para slides!C32 | conta simples no slide |
 | 25 | R$ 690.000 | Desenvolvimento + implantação, com contingência | Premissas!D9 | Documento da equipe |
 | 25 | R$ 300.000 | Pacote de módulos de integração (conectores do catálogo) | Premissas!D10 | Documento da equipe |
 | 25 | R$ 6.900 | Hospedagem + domínio + n8n (teto da faixa R$ 2,8 a 6,9 mil) | Premissas!D14 | Documento da equipe |
@@ -97,6 +103,11 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 | 29 | R$ 0,53 | Copilot Studio: custo por execução | Resumo para slides!C30 | Construir × comprar!C6 |
 | 29 | 31× | múltiplo | derivado de Resumo para slides!C30, Resumo para slides!C10 | conta simples no slide |
 | 29 | 1,5× | Volume em que construir empata com o Copilot (× o Base) | Resumo para slides!C29 | Construir × comprar!C17 |
+| 30 | 5 | Cascata: meses de desenvolvimento + implantação | Resumo para slides!C47 | Premissas |
+| 30 | 2 | Cascata: conectores entregues antes do piloto | Resumo para slides!C49 | Premissas |
+| 30 | 6 | início do piloto | derivado de Resumo para slides!C47 | conta simples no slide |
+| 30 | 8 | fim do piloto | derivado de Resumo para slides!C47, Resumo para slides!C32 | conta simples no slide |
+| 30 | 9 | mês da decisão | derivado de Resumo para slides!C47, Resumo para slides!C32 | conta simples no slide |
 | 32 | R$ 0,99 mi | Investimento total | Resumo para slides!C7 | Motor (Base) |
 | 32 | R$ 690 mil | Investimento inicial (desenvolvimento + implantação + 15%) | Resumo para slides!C5 | Investimento (CAPEX)!D14 |
 | 32 | R$ 300 mil | Módulos de integração (4 conectores) | Resumo para slides!C6 | Investimento (CAPEX)!E24 |

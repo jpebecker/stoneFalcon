@@ -303,10 +303,18 @@ cronometrado.
 
 **Status:** todo
 
-- [ ] `testar_consistencia.py` verde (tolerância de R$ 1).
-- [ ] `checagem-numeros.md` sem número órfão.
-- [ ] PDF exportado e conferido página a página (imagem de cada slide revisada).
+- [x] `testar_consistencia.py` verde (tolerância de R$ 1).
+- [x] `checagem-numeros.md` sem número órfão.
+- [x] PDF exportado e conferido página a página (imagem de cada slide revisada).
 - [ ] Ensaio entre 8 e 10 min, com o vídeo de reserva atualizado (`gravar_gifs.py`).
+
+Notas da execução: PDF em `entregaveis/apresentacao.pdf` (34 páginas, conferidas). Os prints dos slides 8, 11 e 16 eram da
+versão 7.0 e foram recapturados (`capturar_telas.py deck`). O roteiro da demo nas notas foi corrigido e percorrido na
+tela. Sem registro de origem ficam só numeração de passos, anos, datas, "n8n" e o horizonte de 36 meses.
+**Pendente:** o ensaio cronometrado (as notas somam 9 min 25 s) e o vídeo de reserva (`gravar_gifs.py` precisa do
+Playwright, que não está instalado).
+**Para a equipe:** a imagem do Anexo G (`telas/fluxo-suporte.png`, feita à mão) diz "Mariana" onde é Marina. O Painel
+(slide 16) projeta payback no mês 23 com o histórico da demo; o deck usa o mês 21 das premissas.
 
 ---
 

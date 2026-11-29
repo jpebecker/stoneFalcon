@@ -44,6 +44,8 @@ with TestClient(app) as api:
     saida["qualidade"] = decisao["qualidade"]   # a triagem reprovada e corrigida
     saida["degraus"] = [DEGRAUS[n] for n in sorted(DEGRAUS)]
     # as metas com os mesmos nomes e alvos da tela de decisão
+    ind = pedir("GET", "/financas/indicadores?dias=30")   # o Painel do print: o que as falas explicam
+    saida["painel"] = {"payback": ind["roi"]["projecao_payback_mes"], "roteador_pct": ind["custo_operacional"]["economia_roteador_pct"]}
     saida["decisao"] = {"metas": [{"nome": m["nome"], "alvo": m["alvo"]} for m in decisao["areas"][0]["metas"]]}
     saida["piloto"] = {"horas_liberadas": round(sum(x["horas_liberadas"] for x in donos), 1),
                        "ganho_brl": round(sum(x["ganho_brl"] for x in donos), 2),
