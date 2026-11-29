@@ -1,4 +1,4 @@
-"""A04, A07 e A09: grava fluxos.json com os fluxogramas, as horas liberadas, a nota por versão e a escada, com o piloto simulado.
+"""A04, A07, A09 e A10: grava fluxos.json com os fluxogramas, as horas, a nota por versão, a escada e as metas, com o piloto simulado.
 
 Pede ao próprio sistema (num banco temporário, sem chave e sem internet), então o slide e a demo mostram os mesmos números.
 Uso (na pasta backend):  uv run --frozen python ../entregaveis/gerador/exportar_fluxos.py
@@ -43,6 +43,8 @@ with TestClient(app) as api:
     maior = decisao["fluxo"]
     saida["qualidade"] = decisao["qualidade"]   # a triagem reprovada e corrigida
     saida["degraus"] = [DEGRAUS[n] for n in sorted(DEGRAUS)]
+    # as metas com os mesmos nomes e alvos da tela de decisão
+    saida["decisao"] = {"metas": [{"nome": m["nome"], "alvo": m["alvo"]} for m in decisao["areas"][0]["metas"]]}
     saida["piloto"] = {"horas_liberadas": round(sum(x["horas_liberadas"] for x in donos), 1),
                        "ganho_brl": round(sum(x["ganho_brl"] for x in donos), 2),
                        "elegiveis": sum(ELEGIVEIS[a] for a in AREAS),

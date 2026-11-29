@@ -62,7 +62,7 @@ Regras para quem executa:
 | A07 | Valor potencial com números | A02 | done |
 | A08 | Arquitetura em tabela de blocos | A02 | done |
 | A09 | Slides do produto novo (qualidade, recibo, escada, onboarding) | A02 | done |
-| A10 | Tela de decisão e o pedido | A05, A07 | todo |
+| A10 | Tela de decisão e o pedido | A05, A07 | done |
 | A11 | Regerar, conferir e ensaiar | A03, A04, A06, A08, A09, A10 | todo |
 | **Ajustes de documentação** | | | |
 | DS01 | LEIA-ME dos entregáveis e ENSAIO-GERAL | A11 | todo |
@@ -282,10 +282,15 @@ decidir a tranche 2**, e o slide do pedido traz as metas de saída idênticas à
 
 **Bloqueado por:** A05, A07
 
-**Status:** todo
+**Status:** done
 
-- [ ] Metas do slide = metas da tela = metas do `REQUIREMENTS.md` (conferido em DS02 e DS03).
-- [ ] Big Idea retorna no último slide (fecha o arco).
+- [x] Metas do slide = metas da tela = metas do `REQUIREMENTS.md` (conferido em DS02 e DS03).
+- [x] Big Idea retorna no último slide (fecha o arco).
+
+Notas da execução: o slide 21 usa o print 28 do S11 (capturado num sábado). **Defeito encontrado, em aberto:** a escalada
+de Prevenção a Fraudes muda com o dia da semana, porque `seed/historico.py` pula fins de semana a partir de hoje. De
+domingo a quinta a tela diz "não escalar"; sexta e sábado, "estender 1 mês" (o que o print mostra), e
+`tests/test_decisao.py` falha nos outros dias. Resolver antes do A11.
 
 # A11: Regerar, conferir e ensaiar
 

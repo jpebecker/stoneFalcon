@@ -236,9 +236,29 @@
    "saude": "quebra quando a tela do sistema muda"
   }
  ],
+ "decisao": {
+  "metas": [
+   {
+    "nome": "Adoção semanal",
+    "alvo": "meta 25%, equilíbrio 15%"
+   },
+   {
+    "nome": "Tarefa à mão, medida",
+    "alvo": "meta 7 min, equilíbrio 6,9 min"
+   },
+   {
+    "nome": "Escalada para humano",
+    "alvo": "meta até 8%"
+   },
+   {
+    "nome": "Dado pessoal fora dos marcadores",
+    "alvo": "meta zero"
+   }
+  ]
+ },
  "piloto": {
-  "horas_liberadas": 162.5,
-  "ganho_brl": 3659.4,
+  "horas_liberadas": 162.2,
+  "ganho_brl": 3651.9,
   "elegiveis": 62,
   "processo": "Triagem de chargebacks",
   "fluxo": {

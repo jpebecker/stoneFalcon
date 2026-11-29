@@ -100,7 +100,7 @@ pres.defineSlideMaster({
   ],
 });
 
-const TOTAL = 23;      // slides principais (ordem em docs/STORYBOARD.md; sobe quando A10 entrar)
+const TOTAL = 24;      // slides principais (ordem em docs/STORYBOARD.md)
 const N_ANEXOS = 10;    // numerados à parte (A1…), fora da contagem principal
 function novo(master, secao, titulo) {
   slideAtual += 1;
@@ -203,11 +203,11 @@ function fluxograma(s, chave) {
 function marca(s, x, y, t) {   // ícone do StoneFalcon (o mesmo da extensão)
   s.addImage({ path: path.join(AQUI, "..", "..", "extensao", "icones", "icone128.png"), x, y, w: t, h: t, altText: "Ícone do StoneFalcon" });
 }
-function imagem(s, arq, x, y, w, alt, recorte) {   // recorte [x, y, w, h] em pixels do print (2367 × 1119): mesma tela, só o trecho
-  const [px, py, pw, ph] = recorte || [0, 0, 2367, 1119], escala = w / pw, h = ph * escala;
+function imagem(s, arq, x, y, w, alt, recorte, [larg, altura] = [2367, 1119]) {   // recorte [x, y, w, h] em pixels do print: mesma tela, só o trecho
+  const [px, py, pw, ph] = recorte || [0, 0, larg, altura], escala = w / pw, h = ph * escala;
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: HEX.linha }, line: { color: HEX.linha }, rectRadius: 0.06 });
   const arquivo = { path: path.join(TELAS, arq), x, y, altText: alt };
-  s.addImage(recorte ? { ...arquivo, w: 2367 * escala, h: 1119 * escala, sizing: { type: "crop", x: px * escala, y: py * escala, w, h } } : { ...arquivo, w, h });
+  s.addImage(recorte ? { ...arquivo, w: larg * escala, h: altura * escala, sizing: { type: "crop", x: px * escala, y: py * escala, w, h } } : { ...arquivo, w, h });
   return h;
 }
 function numerados(s, itens, x, y, dy, w) {   // passos numerados, um embaixo do outro
@@ -593,22 +593,33 @@ pres.addSection({ title: "Pedido" });
   s.addNotes("[0:25] O piloto é em Atendimento e Prevenção a Fraudes, por " + N("piloto_meses", "num") + " meses, com dois conectores. Se as metas passarem, vamos área a área, com embaixadores. No fim, o CoE de IA mantém catálogo, revisões e orçamento.");
 }
 
+// A decisão do mês 9 (A10): o print da tela que o board vai usar
+{
+  const s = novo("CONTEUDO", "Pedido", "No mês 9, o board decide a escala olhando uma tela");
+  imagem(s, "28-tela-de-decisao.png", 0.64, 1.38, 12.05, "Tela de decisão: adoção semanal por área, as quatro metas de saída e a recomendação",
+    [36, 240, 2328, 1050], [2400, 1350]);
+  s.addNotes("[0:25] No mês 9, o board abre esta tela: quatro metas por área, com os mesmos limiares do pedido. A tarefa precisa medir pelo menos o alvo em minutos à mão para o ganho pagar a conta. No piloto simulado, o Atendimento já pode escalar e Prevenção a Fraudes ainda não. A escala segue o número, área por área.");
+}
+
 // A proposta
 {
   const s = novo("ESCURO", "Pedido", () => [cor("Aprovem " + N("piloto_tranche1", "mi"), HEX.falcao), { text: " para construir e provar; a escala vem depois" }]);
-  const col = [["Investimento", ["Entregável 1: plataforma, 2 conectores e " + N("piloto_meses", "num") + " meses de operação no piloto", "Entregável 2: (conectores restantes) só depois das metas"]],
-    ["Prazo", ["5 meses de construção", N("piloto_meses", "num") + " meses de piloto em Atendimento e Risco", "Decisão de escala no mês 9"]],
-    ["Metas de saída do piloto", ["Adoção: pelo menos " + premissa("adocao_alvo", "pct") + " dos participantes elegíveis usando a plataforma semanalmente.",
-      "Ganho de tempo: medir o tempo das tarefas antes e depois do uso do agente, incluindo a conferência humana.",
-      "Qualidade: acompanhar falhas e encaminhamentos para pessoas.", "Segurança: testar os controles de acesso e mascaramento de dados."]]];
+  const metas = FLUXOS.decisao.metas.map((m) => {   // mesmos nomes e alvos da tela de decisão
+    usos.push({ slide: slideAtual, chave: "decisao.metas", txt: m.alvo, rotulo: m.nome, celula: "fluxos.json: decisao.metas (backend observability/decisao.py)", origem: "premissa" });
+    return m.nome + ": " + m.alvo;
+  });
+  const col = [["Investimento", ["Tranche 1: plataforma, " + N("piloto_modulos", "num") + " conectores e " + N("piloto_meses", "num") + " meses de piloto",
+      "Tranche 2, " + N("piloto_tranche2", "mil") + ": os " + N("modulos_restantes", "num") + " conectores restantes, só com as metas"]],
+    ["Prazo", [N("projeto_meses", "num") + " meses de construção", N("piloto_meses", "num") + " meses de piloto em Atendimento e Risco", "Decisão de escala no mês 9"]],
+    ["Metas de saída do piloto", metas]];
   col.forEach(([t, itens], i) => {
     const x = 0.8 + i * 3.95;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.65, w: 3.7, h: i === 2 ? 4.2 : 3.1, fill: { color: "1B3A2E" }, line: { color: "2E4A3E" }, rectRadius: 0.12 });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.65, w: 3.7, h: 3.1, fill: { color: "1B3A2E" }, line: { color: "2E4A3E" }, rectRadius: 0.12 });
     txt(s, t, { x: x + 0.25, y: 2.85, w: 3.2, h: 0.45, fontSize: 20, bold: true, color: "1FB37A" });
     txt(s, itens.map((it, k) => ({ text: it, options: { bullet: true, breakLine: k < itens.length - 1 } })),
-      { x: x + 0.25, y: 3.4, w: 3.25, h: i === 2 ? 3.35 : 2.2, fontSize: 14, color: C.background1, paraSpaceAfter: 8 });
+      { x: x + 0.25, y: 3.4, w: 3.25, h: 2.25, fontSize: 14, color: C.background1, paraSpaceAfter: 8 });
   });
-  s.addNotes("[0:30] Pedimos " + N("piloto_tranche1", "mi") + ": construir a plataforma, entregar dois conectores e operar " + N("piloto_meses", "num") + " meses de piloto. A escala só vem com as metas de adoção, tempo, qualidade e segurança.");
+  s.addNotes("[0:30] Pedimos " + N("piloto_tranche1", "mi") + ": construir a plataforma, entregar dois conectores e operar " + N("piloto_meses", "num") + " meses de piloto. A escala só vem com as quatro metas que vocês acabaram de ver na tela.");
 }
 
 // Fechamento

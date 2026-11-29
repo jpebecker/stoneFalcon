@@ -2,13 +2,14 @@
 
 **Estado:** aprovado em 28/11/2026 e aplicado no gerador (ver [`PLANO-SLIDES-PILOTO.md`](PLANO-SLIDES-PILOTO.md)).
 
-**Estado do deck (A09):** 23 slides principais e 9 min de notas. Falta o slide 21 (A10).
+**Estado do deck (A10):** os 24 slides principais, com 9 min 25 s de notas.
 
 - A05: o slide 18 é a cascata do pedido; o custo em 36 meses está no Anexo H.
 - A06: o payback destaca o base; os 4 cenários estão no Anexo I.
 - A07: o slide 17 mostra as horas do piloto simulado e o fluxograma da triagem.
 - A08: o slide 7 é a tabela de blocos de `ARCHITECTURE.md`; o fluxo técnico está no Anexo J.
 - A09: os slides 12 a 15 são recibo, qualidade, escada de integração e onboarding.
+- A10: o slide 21 é a tela de decisão, e o pedido (22) usa as metas dela.
 
 ## Contexto
 
@@ -114,7 +115,6 @@ Saem do corpo dos slides e vão para as notas:
   o cenário conservador (15% de adoção) não se paga. A fala certa: "o equilíbrio é perto de 15% de adoção; a premissa
   é 25%".
 - O plano sugere "90% do investimento é o time". **Não usar:** a planilha não tem essa célula.
-- Os títulos 13 e 21 são provisórios. O número e a frase final saem de A09 e A10.
 - O título 4 mudou no A03: o relatório de Stanford diz que o uso de agentes ainda é inicial, então não dá para dizer
   que "o mercado adota agentes".
 - Número de mercado passa por `REF()`, com URL, data de publicação e data de conferência (Anexo B).
