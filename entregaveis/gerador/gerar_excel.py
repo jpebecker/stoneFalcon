@@ -1101,6 +1101,18 @@ numeros = [
     ("mm_mais_barato", "Mix da demo no modelo mais barato (R$ por execução)", "=%s!%s" % (q(S_MM), MM_RES["mais_barato"]), BRL4, "Multimodelo"),
     ("mm_mais_caro", "Mix da demo no modelo mais caro (R$ por execução)", "=%s!%s" % (q(S_MM), MM_RES["mais_caro"]), BRL4, "Multimodelo"),
     ("mm_razao", "Mais caro ÷ Claude com balanceador", "=%s!%s" % (q(S_MM), MM_RES["razao"]), '0.0"×"', "Multimodelo"),
+    # cascata do pedido (A05): as parcelas de Investimento (CAPEX)!E32, com os mesmos nomes da fórmula
+    ("piloto_conectores", "Cascata: conectores antes do piloto", "=piloto_modulos*modulo_valor", BRL, "Investimento (CAPEX)!E32 (parcela)"),
+    ("piloto_operacao", "Cascata: operação durante o piloto", "=piloto_meses*custo_fixo_mensal", BRL, "Investimento (CAPEX)!E32 (parcela)"),
+    ("piloto_tranche2", "Tranche 2: conectores restantes", "=%s!$E$33" % q(S_CAPEX), BRL, "Investimento (CAPEX)!E33"),
+    ("equipe_devs", "Cascata: desenvolvedores", "=devs_qtd", NUM, "Premissas"),
+    ("equipe_gp", "Cascata: gerentes de projeto", "=gp_qtd", NUM, "Premissas"),
+    ("equipe_qa", "Cascata: analistas de qualidade", "=qa_qtd", NUM, "Premissas"),
+    ("projeto_meses", "Cascata: meses de desenvolvimento + implantação", "=meses_projeto", NUM, "Premissas"),
+    ("contingencia", "Cascata: contingência sobre o desenvolvimento", "=contingencia", PCT, "Premissas"),
+    ("piloto_modulos", "Cascata: conectores entregues antes do piloto", "=piloto_modulos", NUM, "Premissas"),
+    ("modulos_qtd", "Cascata: conectores no pacote", "=modulos_qtd", NUM, "Premissas"),
+    ("modulos_restantes", "Cascata: conectores da tranche 2", "=modulos_qtd-piloto_modulos", NUM, "Premissas"),
 ]
 RES_ROW = {}
 for i, (chave_n, rot, f_, fmt, orig) in enumerate(numeros):

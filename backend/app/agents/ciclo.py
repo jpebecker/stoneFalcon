@@ -28,6 +28,7 @@ from .blueprint import Blueprint
 from .diff import comparar, ferramentas_novas
 from .dono import AGENTE, Dono, TipoDono, registrar_tipo
 from .governanca import ALTO, avaliar_risco, ferramentas_sem_permissao
+from ..plugins import degraus
 
 
 class ErroCiclo(Exception):
@@ -64,13 +65,20 @@ def _normalizar_agente(s: Session, p: Persona, bp: Blueprint) -> Blueprint:
     return bp.model_copy(update={"area": p.area})
 
 
+def _executavel_agente(bp: Blueprint) -> Blueprint:
+    if degraus.sem_aprovacao(bp):
+        raise ErroCiclo("Agente de risco alto que depende de pedido humano (degrau 4) só roda dentro de um processo com "
+                        "aprovação humana.", 422)
+    return bp
+
+
 # O tipo AGENTE: como se avalia, se compara e se executa o blueprint dele.
 TIPO_AGENTE = registrar_tipo(TipoDono(
     nome=AGENTE, entidade=m.Agente, versao_cls=m.VersaoAgente, fk="agente_id", modelo=Blueprint, slug_padrao="agente",
     risco=lambda s, bp: avaliar_risco(bp),
     sem_permissao=lambda s, p, bp: ferramentas_sem_permissao(p, bp),
     comparar=comparar, ferramentas_novas=ferramentas_novas,
-    executavel=lambda s, p, dono, bp: Blueprint.model_validate(bp), normalizar=_normalizar_agente,
+    executavel=lambda s, p, dono, bp: _executavel_agente(Blueprint.model_validate(bp)), normalizar=_normalizar_agente,
 ))
 
 

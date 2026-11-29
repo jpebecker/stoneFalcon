@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { api, type Agente, type Persona } from "../api/cliente";
+import Vazio from "../components/falcao/Vazio";
 import { COR_ESTADO, COR_RISCO, NOME_ESTADO, NOME_RISCO, reais } from "../components/formato";
 
 export default function Agentes({ pessoa }: { pessoa: Persona }) {
@@ -34,7 +35,12 @@ export default function Agentes({ pessoa }: { pessoa: Persona }) {
           </Link>
         ))}
       </div>
-      {q.data?.length === 0 && <p className="text-tinta-3">Nenhum agente visível para você ainda.</p>}
+      {q.data?.length === 0 && (
+        <Vazio>
+          Nenhum agente visível ainda. Descreva uma tarefa sua e o Estúdio monta o primeiro.
+          {pessoa.papeis.includes("criador") && <Link to="/estudio" className="botao-pedra ml-3">Criar agente</Link>}
+        </Vazio>
+      )}
     </div>
   );
 }

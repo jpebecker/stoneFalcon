@@ -88,7 +88,10 @@ export type Validacao =
   | { valido: false; erros: string[] }
   | { valido: true; erros: []; niveis: string[][]; sem_permissao: Record<string, string>; risco: Risco; estimativa: Estimativa; explicacao: Explicacao[] };
 
+export type Degrau = { n: number; nome: string; risco: "baixo" | "médio" | "alto"; aprova: string; saude: string };
+
 export type Ferramenta = {
+  degrau: Degrau;
   id: string; nome: string; descricao: string; modulo: string; modulo_nome: string; classificacao: string;
   areas: string[]; acao: string; exige_aprovacao: boolean; limite_por_minuto: number; ativo: boolean;
   falha: string | null; disponivel_para_mim: boolean; motivo: string; origem: string; plugin: string | null;
@@ -110,6 +113,21 @@ export type Pendencia = { passo: string; tipo: "ferramenta" | "aprovacao"; conec
 
 /** O `agente_id`/`dono_id` das execuções de teste do Estúdio (o "Testar" de um rascunho). */
 export const SANDBOX = "sandbox";
+
+export type PassoRecibo = {
+  numero: number; id: string; titulo: string; tipo: string; status: string; motivo: string | null;
+  agente: { id: string; nome: string; versao: number } | null; modelo: string | null; motivos_modelo: string[];
+  ferramentas: { conector: string; ok: boolean; erro: string | null; marcadores: number; suspeitas: number;
+    permissao: { pessoa: string; area: string; nivel: string; classificacao: string } | null }[];
+  condicao: { fonte: string; operador: string; esperado: string; visto: unknown; resultado: string } | null;
+  aprovacoes: { quem: string; quando: string; decisao: string }[]; marcadores: number; dados_removidos: number; saida: unknown;
+};
+export type Recibo = {
+  execucao: string; inicio: string; fim: string | null; status: string; motivo: string | null; simulado: boolean; disparada_por: string;
+  dono: { tipo: string; id: string | null; nome: string; versao: number | null }; hash_blueprint: string;
+  entrada: Record<string, unknown>; marcadores_na_entrada: number; passos: PassoRecibo[]; resultado: string | null;
+  hash: string; hash_na_trilha: string | null; integro: boolean | null;
+};
 
 export type Execucao = {
   id: string; agente_id: string | null; dono_tipo?: "agente" | "processo"; dono_id?: string | null; versao?: number | null; agente_nome: string; area: string; persona: string; status: string;
@@ -157,6 +175,7 @@ export type NoMapa = {
   id: string; tipo: "criador" | "processo" | "agente" | "modelo" | "ferramenta" | "plugin" | "sistema";
   provedor?: string; provedor_nome?: string; simulado?: boolean; chamadas?: number; coluna: string; rotulo: string;
   detalhe?: string; area?: string; estado?: string; risco?: string; dono?: string; execucoes: number; custo_brl?: number;
+  degrau?: Degrau;
   rota?: string; usada_por?: number; integrado?: boolean; externo?: boolean; classificacao?: string; ferramentas?: string[] | number;
 };
 export type MapaIA = {
@@ -202,6 +221,8 @@ export type Regra = { fonte: string; operador: "igual" | "contem" | "maior"; val
 export type Bloco = {
   id: string; tipo: TipoBloco; titulo: string; depende_de: string[]; ramo: { condicao: string; valor: "sim" | "nao" } | null;
   agente_id: string | null; ferramenta: string | null; entrada: Record<string, unknown>; regra: Regra | null; texto: string;
+  /** ids dos passos do AS IS que o bloco automatiza ou encurta */
+  substitui?: string[];
 };
 export type ProcessoBlueprint = {
   nome: string; objetivo: string; area: string; campos: Campo[]; blocos: Bloco[];
@@ -218,7 +239,7 @@ export type Processo = {
   alertas_agentes?: { id: string; nome: string; estado: string; motivo: string | null }[];
 };
 export type VersaoProcesso = Omit<VersaoAgente, "blueprint" | "agente_id"> & { processo_id: string; blueprint: ProcessoBlueprint };
-export type ProcessoDetalhe = Processo & { versoes: VersaoProcesso[]; pode_executar: boolean; pode_editar: boolean; historico: EventoAuditoria[] };
+export type ProcessoDetalhe = Processo & { fluxo: Fluxo | null; versoes: VersaoProcesso[]; pode_executar: boolean; pode_editar: boolean; historico: EventoAuditoria[] };
 export type AgenteDisponivel = {
   id: string; nome: string; objetivo: string; estado: string; area: string; publicado: boolean; trabalhador: boolean;
   ferramentas: string[]; modelo: string | null; motivo: string | null;
@@ -229,7 +250,7 @@ export type ValidacaoProcesso =
       estimativa: Estimativa & { duracao_ms: number }; blocos?: Record<string, string[]> };
 
 export type Alerta = {
-  id: string; regra: string; severidade: "atencao" | "critico"; agente_id: string | null; processo_id?: string | null; conector: string | null;
+  id: string; regra: string; severidade: "info" | "atencao" | "critico"; agente_id: string | null; processo_id?: string | null; conector: string | null;
   titulo: string; detalhe: string; destinatarios: string[]; ocorrencias: number; aberto_em: string; atualizado_em: string;
   resolvido_em: string | null; lido?: boolean;
   tratando_por?: string | null; tratando_nome?: string | null; tratando_nota?: string | null; tratando_desde?: string | null;
@@ -242,7 +263,12 @@ export type MetricasAgente = {
   latencia_p50_ms: number; latencia_p95_ms: number; custo_brl: number; custo_medio_brl: number;
 };
 
+export type Qualidade = { versao: number; nota: number; avaliacoes: number; negativas: number; motivo_comum: string | null };
+export type MinhaAvaliacao = { minha: { boa: boolean; motivo: string | null } | null; motivos: string[]; papel: "autor" | "revisor" | null };
+export type AmostraQualidade = { tipo: "agente" | "processo"; id: string; nome: string; itens: { id: string; inicio: string; persona: string; versao: number | null }[] };
+
 export type SaudeAgente = {
+  qualidade: { atual: Qualidade | null; por_versao: Qualidade[]; frase: string | null };
   agente: { id: string; nome: string; area: string; dono: string; estado: string; risco: string; tipo?: "agente" | "processo" };
   metricas: MetricasAgente; score: { nota: number; status: "saudavel" | "atencao" | "critico" }; alertas: Alerta[];
 };
@@ -254,8 +280,39 @@ export type SaudeConector = {
 
 export type FinancasAgente = {
   id: string; tipo: "agente" | "processo"; agentes?: { id: string; nome: string; execucoes: number; custo_brl: number }[]; nome: string; area: string; estado: string; minutos_manual: number; execucoes: number; concluidas: number;
+  minutos_declarado: number; origem_medicao: string | null;
   custo_brl: number; ganho_brl: number; horas_liberadas: number; roi: number | null; custo_medio_brl: number;
   orcamento_mensal_brl: number; gasto_mes_brl: number; uso_orcamento: number | null;
+};
+
+export type PrimeirosPassos = {
+  passos: { id: string; titulo: string; ajuda: string; rota: string; feito: boolean }[];
+  feitos: number; total: number; guia: string | null;
+};
+
+export type Piloto = { quando: string; recibos: { v1: string; v2: string }; plugin: string; execucoes: number };
+
+export type SituacaoMeta = "meta" | "parcial" | "abaixo";
+export type Decisao = {
+  piloto: Piloto | null; big_idea: string;
+  contexto?: string; conclusao?: string; recomendacao?: string; titulo_metas?: string;
+  areas?: { area: string; nome: string; metas: { id: string; nome: string; texto: string; alvo: string; situacao: SituacaoMeta }[];
+    recomendacao: { acao: "escalar" | "estender" | "parar"; texto: string; porque: string[] } }[];
+  adocao?: { titulo: string; meta: number; equilibrio: number; series: { nome: string; pontos: number[] }[] };
+  qualidade?: { titulo: string; processo: string; versoes: { versao: number; nota: number }[] } | null;
+  fluxo?: { titulo: string; fluxo: Fluxo } | null;
+};
+
+export type UsoArea = {
+  area: string; nome: string; elegiveis: number; ativos: number; adocao: number | null;
+  semanas: { fim: string; ativos: number; adocao: number | null }[];
+  execucoes: number; custo_brl: number; cota_brl: number; gasto_mes_brl: number;
+};
+export type ResumoUso = {
+  dias: number; escopo: "empresa" | "area" | "proprio"; tem_demo: boolean; meta: number; equilibrio: number;
+  areas: UsoArea[]; criadores: string[]; primeiro_publicado: { id: string; nome: string; minutos: number }[];
+  pessoas: { id: string; nome: string; area: string; execucoes: number; custo_brl: number }[];
+  top: { id: string; tipo: "agente" | "processo"; nome: string; area: string; execucoes: number; custo_brl: number }[];
 };
 
 export type ResumoFinancas = {
@@ -301,7 +358,10 @@ export type PassoRoteiro = {
   alvo?: string | null;
 };
 
-export type AsIs = { minutos: number; hipotese: boolean; dor: string; passos: string[]; erros: string[] };
+export type PassoAsIs = { id: string; titulo: string; quem: string; sistema: string; minutos: number; origem: "declarado" | "medido" | "hipotese";
+  /** só nas respostas com linha de base: a amostra cronometrada do passo, quando houver */
+  minutos_medido?: number | null; origem_medida?: string | null; amostras?: number };
+export type AsIs = { minutos: number; hipotese: boolean; dor: string; passos: PassoAsIs[]; erros: string[] };
 export type ToBe = { conferencia_min: number; passos: string[]; nota: string };
 
 export type Roteiro = {
@@ -316,7 +376,14 @@ export type LinhaResultado = {
   origem_as_is: string; origem_to_be: string; melhor: "menor" | "maior";
 };
 
+/** Dados do fluxograma AS IS × TO BE (components/FluxoAntesDepois). */
+export type Fluxo = {
+  passos: PassoAsIs[]; blocos: { id: string; tipo: TipoBloco; titulo: string; substitui: string[] }[];
+  as_is_min: number; as_is_declarado_min: number; to_be_min: number; delta_min: number; delta_pct: number; origem_as_is: string; origem_to_be: string;
+};
+
 export type ResultadoRoteiro = {
+  fluxo: Fluxo | null;
   roteiro: string; titulo: string; processo: string; agente: { id: string; nome: string; estado: string; tipo?: "agente" | "processo" } | null;
   execucao: { id: string; status: string; custo_brl: number; duracao_min: number; simulado: boolean } | null;
   origem: "medido" | "estimado"; linhas: LinhaResultado[]; ganho_por_tarefa_brl: number; aviso: string | null;
@@ -327,7 +394,7 @@ export type ResultadoRoteiro = {
 export type Consolidado = {
   processos: {
     roteiro: string; persona: string; processo: string; as_is_min: number; to_be_min: number; reducao_pct: number | null;
-    custo_tokens_brl: number; ganho_por_tarefa_brl: number; origem_to_be: string; origem_as_is: string;
+    custo_tokens_brl: number; ganho_por_tarefa_brl: number; origem_to_be: string; origem_as_is: string; as_is_declarado_min: number;
     calculadora: { minutos_por_tarefa: number; minutos_revisao_humana: number; custo_por_execucao: number };
   }[];
   totais: { as_is_min: number; to_be_min: number; reducao_pct: number | null; ganho_por_rodada_brl: number };
@@ -365,7 +432,7 @@ export type PedidoMeu = { id: string; estado: "pendente" | "aprovado" | "recusad
 
 export type Plugin = {
   id: string; nome: string; categoria: string; categoria_nome: string; descricao: string; simulado: boolean; real?: boolean; interno?: boolean; janela: boolean;
-  classificacao: string; sensivel: boolean; areas: string[]; areas_nomes: string[];
+  classificacao: string; sensivel: boolean; areas: string[]; areas_nomes: string[]; degrau: Degrau;
   estado: "disponivel" | "integrado" | "aguardando_aprovacao"; vale_para_minha_area: boolean;
   ferramentas: FerramentaPlugin[]; exige_aprovacao_para_integrar: boolean; integrado_por: string | null; integrado_em: string | null;
   pode_integrar: boolean; pode_pedir: boolean; pode_remover: boolean;
@@ -378,12 +445,12 @@ export type EspecFerramenta = {
 };
 export type EspecPlugin = {
   nome: string; categoria: string; resumo: string; capacidades: string[]; ferramentas: EspecFerramenta[]; classificacao: string; areas: string[];
-  riscos: string[]; avisos?: string[];
+  riscos: string[]; avisos?: string[]; degrau: number;
   comprar_ou_construir: { usuarios_estimados: number; licenca_anual_brl: number; construir_inicial_brl: number; operar_por_ano_brl: number;
     custo_3_anos_comprar_brl: number; custo_3_anos_construir_brl: number; recomendacao: "comprar" | "construir"; premissas: string[] };
 };
 export type RascunhoPlugin = { spec: EspecPlugin; origem: string; aviso_publico: string; suspeitas: string[] };
-export type RegrasPluginInterno = { pode_pedir: boolean; aviso_publico: string; max_descricao: number; min_descricao: number; max_ferramentas: number };
+export type RegrasPluginInterno = { degraus: Degrau[] } & { pode_pedir: boolean; aviso_publico: string; max_descricao: number; min_descricao: number; max_ferramentas: number };
 export type DecisaoPluginInterno = { por: string; por_nome?: string; aprovar: boolean; parecer: string; quando: string };
 export type PedidoPluginInterno = {
   id: string; estado: "aguardando_analista" | "aguardando_seguranca" | "aprovado" | "publicado" | "recusado" | "removido"; solicitante: string;

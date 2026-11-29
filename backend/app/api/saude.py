@@ -11,7 +11,7 @@ from ..agents import modelos as am
 from ..agents.blueprint import Blueprint
 from ..core.db import sessao
 from ..core.identidade import PERSONAS, Persona, usuario_atual
-from ..observability import alertas, metricas, tratamento
+from ..observability import alertas, metricas, qualidade, tratamento
 from ..processos import modelos as pm
 from ..processos.tipo import ciclo as ciclo_processos
 from ..tools import executor
@@ -29,8 +29,9 @@ def _saude_agente(s: Session, a: am.Agente, abertos: list[alertas.Alerta]) -> di
     execs = metricas.execucoes(s, a.id)
     r = metricas.resumo_execucoes(execs)
     meus = [al for al in abertos if al.agente_id == a.id]
+    q = qualidade.resumo(s, a)
     return {"agente": {"id": a.id, "nome": a.nome, "area": a.area, "dono": a.dono, "estado": a.estado, "risco": a.risco},
-            "metricas": r, "score": alertas.score(r["taxa_sucesso"], meus),
+            "metricas": r, "score": alertas.score(r["taxa_sucesso"], meus, (q["atual"] or {}).get("nota")), "qualidade": q,
             "alertas": [_dump(al) for al in meus]}
 
 
@@ -38,8 +39,9 @@ def _saude_processo(s: Session, p: pm.Processo, abertos: list[alertas.Alerta]) -
     """A saúde de um PROCESSO (v8.1): as execuções são do processo, e os alertas abertos dele entram na nota."""
     r = metricas.resumo_execucoes(metricas.execucoes(s, p.id, tipo="processo"))
     meus = [al for al in abertos if al.processo_id == p.id]
+    q = qualidade.resumo(s, p)
     return {"agente": {"id": p.id, "nome": p.nome, "area": p.area, "dono": p.dono, "estado": p.estado, "risco": p.risco, "tipo": "processo"},
-            "metricas": r, "score": alertas.score(r["taxa_sucesso"], meus),
+            "metricas": r, "score": alertas.score(r["taxa_sucesso"], meus, (q["atual"] or {}).get("nota")), "qualidade": q,
             "alertas": [_dump(al) for al in meus]}
 
 

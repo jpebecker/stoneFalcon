@@ -9,8 +9,8 @@ from ..core.identidade import GESTOR_IA, Persona, exigir, exigir_aba, usuario_at
 from ..finance import calculadora, resumo
 from ..finance.premissas import Premissas
 from ..llm import registro
-from ..observability import avaliar_seguro
-from ..seed import historico
+from ..observability import avaliar_seguro, decisao, uso
+from ..seed import historico, piloto, selo
 
 rotas = APIRouter(prefix="/api/v1", tags=["financas"])
 
@@ -18,6 +18,17 @@ rotas = APIRouter(prefix="/api/v1", tags=["financas"])
 @rotas.get("/financas/resumo")
 def financas_resumo(dias: int = 30, pessoa: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
     return resumo.resumo(s, pessoa, min(max(dias, 1), 365))
+
+
+@rotas.get("/decisao")
+def tela_de_decisao(pessoa: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
+    exigir_aba(pessoa, "decisao")
+    return decisao.montar(s)
+
+
+@rotas.get("/financas/uso")
+def financas_uso(dias: int = 30, pessoa: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
+    return uso.resumo(s, pessoa, min(max(dias, 1), 365))
 
 
 @rotas.post("/financas/exportar-planilha")
@@ -106,9 +117,31 @@ def orcamento_processo(processo_id: str, pedido: PedidoOrcamento, pessoa: Person
     return p.model_dump()
 
 
+def _sem_piloto(s: Session) -> None:
+    """Apagar o histórico levaria junto o do piloto, deixando o selo e as avaliações soltos."""
+    if selo.piloto(s):
+        raise HTTPException(status_code=409, detail="O piloto simulado está ligado: use \"Reiniciar a demo\".")
+
+
+@rotas.get("/demo/piloto")
+def ver_piloto(_p: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
+    return {"piloto": selo.piloto(s)}
+
+
+@rotas.post("/demo/piloto")
+def simular_piloto(pessoa: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
+    """"Simular os 3 meses do piloto" (só o CoE de IA). Desfaz com /demo/reiniciar."""
+    exigir(pessoa, GESTOR_IA)
+    try:
+        return {"piloto": piloto.simular(s)}
+    except piloto.ErroPiloto as e:
+        raise HTTPException(status_code=409, detail=str(e))
+
+
 @rotas.post("/demo/historico")
 def demo_historico(pessoa: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
     exigir(pessoa, GESTOR_IA)
+    _sem_piloto(s)
     historico.apagar(s)
     return {"execucoes": historico.gerar(s)}
 
@@ -124,4 +157,5 @@ def demo_reiniciar(pessoa: Persona = Depends(usuario_atual), s: Session = Depend
 @rotas.delete("/demo/historico")
 def demo_apagar(pessoa: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
     exigir(pessoa, GESTOR_IA)
+    _sem_piloto(s)
     return {"apagadas": historico.apagar(s)}

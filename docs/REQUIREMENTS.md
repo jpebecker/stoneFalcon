@@ -1,6 +1,6 @@
 # StoneFalcon — Requisitos
 
-O que a plataforma precisa fazer e respeitar (estado da v8). Como ela é montada: [ARCHITECTURE.md](ARCHITECTURE.md). Linguagem visual: [DESIGN.md](DESIGN.md). Como trabalhar no repositório: [AGENTS.md](AGENTS.md).
+O que a plataforma precisa fazer e respeitar (estado da 8.4). Como ela é montada: [ARCHITECTURE.md](ARCHITECTURE.md). Linguagem visual: [DESIGN.md](DESIGN.md). Como trabalhar no repositório: [AGENTS.md](AGENTS.md).
 
 > Protótipo acadêmico (UFSC) para o desafio StoneLab. Não é um produto da Stone. Pessoas, áreas e dados são fictícios.
 
@@ -28,7 +28,7 @@ Todos têm também o papel `usuario` (executa o que foi publicado e a que tem ac
 | `revisor_seguranca` | Aprova a publicação de versões de risco alto e de plugins confidenciais ou restritos. |
 | `engenharia` | Registra conectores no catálogo e integra plugins. |
 | `consulta_colaboradores` | Busca outros colaboradores por nome (RH). |
-| `gestor_ia` | Vê custos, retorno, saúde e auditoria de toda a empresa; reinicia a demonstração. |
+| `gestor_ia` | Vê custos, retorno, saúde e auditoria de toda a empresa; reinicia a demonstração; liga o piloto simulado. |
 | `ai_analyst` | Decide os pedidos “Crie o seu plugin”. |
 
 **Nível de acesso** (`publica < interna < confidencial < restrita`) é um eixo separado dos papéis: diz até que classificação de *dado* a pessoa toca.
@@ -44,6 +44,7 @@ Decidida no back (`ABAS` em `identidade.py`); o front só lê (`abas` em `/api/v
 | Painel executivo | | | | | | ✔ |
 | Perguntas da Ferramenta (Alt + B) | | | | | | ✔ |
 | Mapa de IA | | | | | | ✔ |
+| Decisão do piloto | | | | | | ✔ |
 | Plugins | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | Estúdio | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | Agentes | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
@@ -117,7 +118,7 @@ Regras além das abas:
 - **RF-50** Cada persona tem um roteiro: a mesma jornada, do mesmo jeito sempre, com entradas pré-determinadas e sem chave da API.
 - **RF-51** A barra do roteiro mostra o passo, a ação esperada e a fala sugerida; avançar troca de perfil sozinho e abre a tela do passo.
 - **RF-52** Reiniciar devolve a plataforma ao estado exato do início do roteiro.
-- **RF-53** O roteiro termina num cartão AS IS × TO BE nos cinco critérios (tempo, custo, produtividade, erros, ROI), e cada número diz de onde vem: medido, estimado, premissa ou hipótese.
+- **RF-53** O roteiro termina num cartão AS IS × TO BE nos cinco critérios (tempo, custo, produtividade, erros, ROI), e cada número diz de onde vem: medido, estimado, premissa, hipótese ou simulado. O cartão traz o fluxograma (RF-90) e o roteiro inclui uma avaliação 👍/👎.
 - **RF-54** Perguntas da Ferramenta (só da Helena): perguntas por persona e tema, com resposta curta e botão “Mostrar na tela”.
 
 ### 3.7 Finanças e painel
@@ -131,7 +132,7 @@ Regras além das abas:
 ### 3.8 Saúde, alertas e auditoria
 
 - **RF-70** Métricas e nota de saúde por agente, por sistema integrado e por provedor.
-- **RF-71** Alertas automáticos ao responsável, sem configuração, para **agentes que rodam sozinhos e para processos**: falhando, lento, sistema fora, sistema lento, orçamento (80% atenção, 100% corte) e provedor fora. O alerta de processo vai ao dono, aos criadores das áreas com quem o processo é compartilhado (sem repetir ninguém) e, no caso de sistema, à Engenharia; mudar o compartilhamento atualiza os destinatários dos alertas abertos; vale uma vez por processo (não por trabalhador) e leva a “Abrir o processo”. Cada alerta abre uma vez e fecha sozinho quando a condição some; abertura e fechamento ficam na trilha.
+- **RF-71** Alertas automáticos ao responsável, sem configuração, para **agentes que rodam sozinhos e para processos**: falhando, lento, sistema fora, sistema lento, orçamento (80% atenção, 100% corte), provedor fora e qualidade baixa. O alerta de processo vai ao dono, aos criadores das áreas com quem o processo é compartilhado (sem repetir ninguém) e, no caso de sistema, à Engenharia; mudar o compartilhamento atualiza os destinatários dos alertas abertos; vale uma vez por processo (não por trabalhador) e leva a “Abrir o processo”. Cada alerta abre uma vez e fecha sozinho quando a condição some; abertura e fechamento ficam na trilha.
 - **RF-75** Tratar o alerta: quem o recebe pode **assumi-lo** com uma nota curta (“em tratamento · por X”, com nota e hora, para todos os destinatários) e **devolvê-lo**; o alerta resolvido sozinho guarda quem estava tratando. Assumir, devolver e a ação ficam na trilha.
 - **RF-76** Cada regra de alerta tem uma **ação primária** que respeita o perfil e usa as mesmas funções das telas atuais (pausa de emergência, orçamento, abrir o sistema em Saúde, abrir o processo ou o agente lento, restaurar o provedor); executá-la assume o alerta. Em alerta assumido por outra pessoa, só o CoE de IA tem a ação, e ela o assume no lugar (a trilha guarda quem tratava antes); nada é executado antes de todas as checagens passarem.
 - **RF-77b** Processo compartilhado: as áreas com quem ele é compartilhado veem o processo, o histórico e as execuções dele (nas duas pontas), podem executá-lo mas não editá-lo, e as duas pontas veem o selo “Compartilhado” com o sentido certo (“com Engenharia” para o dono, “de Logística · Thiago” para quem recebe). O dono, ou um criador da área dona, compartilha e para de compartilhar pela tela; a mudança vai para a trilha e vale na hora. O compartilhamento não estende o acesso aos arquivos que o processo lê.
@@ -148,6 +149,45 @@ Regras além das abas:
 - **RF-83** Atalho “Criar Agente de IA” abre o Estúdio no mesmo perfil por passe de uso único (60 s, vale uma vez); quem não tem a aba Estúdio vê que o perfil não cria agentes.
 - **RF-84** Helpdesk e planilha fictícios (`/demo/helpdesk`, `/demo/planilha`) permitem ensaiar sem instalar a extensão e sem internet.
 
+### 3.10 Piloto com atrito (8.4)
+
+- **RF-90** AS IS estruturado por passo (quem, sistema, minutos, origem) e fluxograma AS IS × TO BE que marca o que continua humano, o que é novo controle e o tempo liberado; com texto alternativo e uso por teclado.
+- **RF-91** Linha de base declarada × medida: havendo medida, ela vale no ROI e a tela mostra a correção.
+- **RF-92** Recibo de decisão por execução (versão e hash do desenho, entradas mascaradas, modelo e motivos, ferramentas e permissões, condições, aprovações), exportável em JSON e imprimível; só marcadores; adulteração acusada pela trilha.
+- **RF-93** Avaliação 👍/👎 com motivo de lista fixa, uma por pessoa por execução (quem executou, ou o dono na amostra semanal de até 20); nota por versão; alerta `qualidade_baixa`.
+- **RF-94** Uso e adoção por semana, pessoa e área, com meta e equilíbrio; o CoE vê a empresa, quem cria vê a própria área, os demais veem o próprio uso.
+- **RF-95** Escada de integração (1 API, 2 n8n, 3 arquivo/planilha, 4 pedido humano, 5 RPA só documentado) como selo no catálogo e no Mapa; pedir integração do que falta; dado confidencial nos degraus 3 e 4 pede confirmação; degrau 4 em fluxo de risco alto exige aprovação humana.
+- **RF-96** Primeiros passos no Início, com progresso lido do que aconteceu na trilha e zerado ao reiniciar a demo.
+- **RF-97** Piloto simulado (Atendimento e Prevenção a Fraudes, 3 meses), determinístico, com quatro atritos, selo visível nas telas afetadas, ligado só pelo CoE e desfeito ao reiniciar.
+- **RF-98** Tela de decisão do mês 9 (só o CoE): metas de saída, recomendação por regra com os números que a sustentam e quadro imprimível em 1600×900.
+
+#### Metas de saída do piloto
+
+Premissas, por área; os números do piloto são simulados. Os nomes são os da tela de decisão e do slide do pedido. A fonte é `backend/app/observability/decisao.py` (e `uso.py` para a adoção).
+
+| Meta | Como se mede | Alvo | Equilíbrio |
+|---|---|---|---|
+| Adoção semanal | ativos na semana ÷ elegíveis | 25% | 15% |
+| Tarefa à mão, medida | tarefa média à mão (ganho de tempo) | 7 min | 6,9 min |
+| Escalada para humano | execuções escaladas ou com falha, últimas 4 semanas | até 8% | sem meio-termo |
+| Dado pessoal fora dos marcadores | dado pessoal em claro na trilha e nas execuções | zero | sem meio-termo |
+
+Tudo na meta: escalar. Alguma entre o equilíbrio e a meta: estender o piloto por 1 mês. Alguma abaixo: não escalar e corrigir.
+
+#### Do retorno da banca aos requisitos
+
+| Retorno | Requisitos |
+|---|---|
+| Fluxograma AS IS × TO BE | RF-90, RF-91 |
+| Controle de uso (quantidade) e qualidade | RF-93, RF-94 |
+| Pior caso no produto, não no pitch | RF-97 |
+| Storytelling com dados na tela C-Level | RF-98 |
+| Ideias complexas em passos bem determinados | RF-90, RF-96 |
+| Arquitetura simples para qualquer leitor | [Visão em blocos](ARCHITECTURE.md#visão-em-blocos) |
+| Aprendizado guiado | RF-96 e os guias: [criador](GUIA-CRIADOR.md), [treinamento](TREINAMENTO.md), [integração](INTEGRACAO.md) |
+| Integrar sistemas não homologáveis | RF-95 |
+| Auditar agentes, artefatos e escolhas | RF-92 |
+
 ## 4. Requisitos não funcionais
 
 - **RNF-01 Offline em modo simulado.** Sem `ANTHROPIC_API_KEY`, tudo roda sem chave, sem custo e sem internet. Runtime, permissões, guardrails, auditoria, alertas e custos funcionam como no modo real; só o texto dos modelos é de exemplo, e tokens e custos são estimados com a mesma régua. O selo “Modo simulado” ou “Modelos reais” aparece no topo.
@@ -158,7 +198,7 @@ Regras além das abas:
 - **RNF-06 Auditoria íntegra.** Todo evento relevante é registrado e a cadeia é verificável; dados chegam à trilha já mascarados.
 - **RNF-07 Restauração da demonstração.** Reiniciar volta ao estado inicial, geral ou o exato de um roteiro (apaga o banco, inclusive a auditoria). Fora de apresentações, `STONEFALCON_DEMO=0` restringe o reinício ao CoE.
 - **RNF-08 Instalação simples.** `iniciar.bat` ou `sh iniciar.sh` sobem a plataforma com Python 3.11+ (e Node.js só para compilar as telas na primeira vez), com mensagens claras em português para Python antigo, Node ausente e porta ocupada.
-- **RNF-09 Compatibilidade de dados.** Atualizar para uma versão nova mantém o banco; só entram tabelas e colunas.
+- **RNF-09 Compatibilidade de dados.** Só entram tabelas e colunas. Um banco de demonstração semeado por versão antiga do seed é refeito ao subir (RF-77); `STONEFALCON_SEMEAR=0` preserva o banco.
 - **RNF-10 Versão única.** API, front e extensão contam o mesmo número, conferido na CI.
 - **RNF-11 Acessibilidade e movimento.** Uso só pelo teclado, informação que não dependa só de cor e respeito a “reduzir movimento” (detalhes em [DESIGN.md](DESIGN.md)).
 - **RNF-12 Um processo só.** O protótipo roda sem vários processos do back (trava da auditoria e cache de plugins em memória).

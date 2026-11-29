@@ -5,6 +5,14 @@ Módulos adicionais de integração: R$ 50 a 100 mil por módulo (pacote com 4 �
 Manutenção mensal (hospedagem + domínio + n8n): R$ 2,8 mil a 6,9 mil/mês (+ R$ 16 mil/mês se houver time de sustentação)
 Tokens de IA para 6.000 usuários: ≈ R$ 8,5 mil/mês (faixa de R$ 4,3 mil a 21 mil)
 
+Origem de cada degrau do pedido (cascata da apresentação):
+
+Plataforma: R$ 690 mil, o desenvolvimento base + implantação acima, com 15% de contingência.
+2 conectores antes do piloto (Atendimento e Risco): R$ 150 mil = 2 × R$ 75 mil (pacote com 4 ≈ R$ 300 mil).
+3 meses de operação do piloto: R$ 68,7 mil = 3 × R$ 22,9 mil (hospedagem no teto da faixa, R$ 6,9 mil, + R$ 16 mil de sustentação).
+Tranche 1, o pedido: R$ 908,7 mil, a soma dos três.
+Tranche 2, só com as metas de saída: R$ 150 mil = os outros 2 conectores.
+
 O que esses números assumem:
 
 Equipe paga como pleno de fintech: Dev R$ 150/h, GP R$ 180/h, QA R$ 120/h.

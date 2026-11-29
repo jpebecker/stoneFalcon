@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, type Agente, type Execucao, type Mudanca, type Persona, type ProcessoDetalhe as Detalhe, type Saude } from "../api/cliente";
 import CampoEntrada from "../components/CampoEntrada";
+import { usePreenche } from "../roteiro/estado";
+import FluxoAntesDepois from "../components/FluxoAntesDepois";
 import LinhaDoTempo from "../components/LinhaDoTempo";
 import ListaMudancas from "../components/ListaMudancas";
 import PainelCompartilhar, { useAreas } from "../components/PainelCompartilhar";
@@ -23,9 +25,12 @@ export default function ProcessoDetalhe({ pessoa }: { pessoa: Persona }) {
   const [exe, setExe] = useState<Execucao | null>(null);
   const [diff, setDiff] = useState<{ numero: number; mudancas: Mudanca[] } | null>(null);
   const [compartilhando, setCompartilhando] = useState(false);
+  const [aba, setAba] = useState<"geral" | "antes">("geral");
   const areas = useAreas();
   const nomeDaArea = (a: unknown) => areas.data?.find((x) => x.id === a)?.nome ?? String(a);
-  useEffect(() => { setExe(null); setEntrada({}); setCompartilhando(false); }, [id]);
+  useEffect(() => { setExe(null); setEntrada({}); setCompartilhando(false); setAba("geral"); }, [id]);
+  const pre = usePreenche("usar");   // roteiro guiado: a entrada do passo "usar" já vem preenchida (como na página do agente)
+  useEffect(() => { if (pre?.entrada) { setEntrada(pre.entrada); setExe(null); } }, [pre?.passoId, id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const recarregar = () => { qc.invalidateQueries({ queryKey: ["processo", id] }); qc.invalidateQueries({ queryKey: ["processos"] }); };
   const { retornar } = useFalcao();
@@ -102,6 +107,19 @@ export default function ProcessoDetalhe({ pessoa }: { pessoa: Persona }) {
         </ul>
       )}
 
+      {p.fluxo && (
+        <div className="flex gap-2" role="tablist" aria-label="Seções do processo">
+          {([["geral", "Visão geral"], ["antes", "Antes e depois"]] as const).map(([chave, rotulo]) => (
+            <button key={chave} type="button" role="tab" aria-selected={aba === chave} onClick={() => setAba(chave)}
+              className={aba === chave ? "botao-pedra" : "botao-claro"}>{rotulo}</button>
+          ))}
+        </div>
+      )}
+      {p.fluxo && aba === "antes" ? (
+        <section className="caixa p-5" role="tabpanel">
+          <FluxoAntesDepois fluxo={p.fluxo} />
+        </section>
+      ) : (
       <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
         <div className="space-y-6">
           {p.pode_executar && p.estado === "publicado" && publicada && (
@@ -178,6 +196,7 @@ export default function ProcessoDetalhe({ pessoa }: { pessoa: Persona }) {
           </ol>
         </aside>
       </div>
+      )}
     </div>
   );
 }

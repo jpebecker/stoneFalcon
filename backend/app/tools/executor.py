@@ -58,6 +58,7 @@ class Resultado:
     suspeitas: list[str] = field(default_factory=list)
     aguardando_aprovacao: bool = False
     mapa: dict[str, str] = field(default_factory=dict, repr=False)   # só para a tela de quem disparou
+    permissao: dict | None = None                  # quem disparou, o nível dele e a classificação do dado (vai no recibo)
 
     def para_modelo(self) -> str:
         """Texto devolvido ao modelo como tool_result."""
@@ -146,6 +147,10 @@ def executar(s: Session, pessoa: Persona, conector_id: str, entrada: dict, ctx: 
 
     def fim(r: Resultado, evento: str) -> Resultado:
         r.latencia_ms = r.latencia_ms or int((time.perf_counter() - inicio) * 1000)
+        if esp is not None:   # um arquivo pode ser mais sensível que a ferramenta que o lê
+            classe = type(esp.classificacao)(max(int(esp.classificacao), int(ctx.extras.get("classificacao_dado") or 0)))
+            r.permissao = {"pessoa": pessoa.id, "area": pessoa.area, "nivel": pessoa.nivel.name.lower(),
+                           "classificacao": classe.name.lower()}
         entrada_masc, _, _ = guardrails.mascarar(json.dumps(entrada, ensure_ascii=False))
         trilha.registrar(s, evento, pessoa.id, agente_id=ctx.agente_id, dono_tipo=ctx.dono_tipo, dados={
             "conector": conector_id, "execucao": ctx.execucao_id, "ok": r.ok, "tipo_erro": r.tipo_erro,

@@ -53,6 +53,9 @@ COLABORADORES.update({
              "saldo_ferias_dias": 15, "beneficios": ["VR", "Plano de saúde"]},
 })
 
+# Cadastro fictício: quantas pessoas de cada área podem usar a plataforma (o denominador da adoção, S06). Premissa.
+ELEGIVEIS = {"atendimento": 40, "risco": 22, "pessoas": 12, "logistica": 25, "engenharia": 15, "gestao": 6}
+
 # Estoque de maquininhas por modelo (sistema de logística fictício)
 ESTOQUE = {
     "Maquininha Mini": {"modelo": "Maquininha Mini", "disponivel": 128, "centro": "Centro de distribuição de Florianópolis/SC", "prazo_envio_dias": 2},

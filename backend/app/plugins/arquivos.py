@@ -221,7 +221,10 @@ def enviar(s: Session, pessoa: Persona, nome: str, conteudo: bytes, classificaca
     return a
 
 
-def enviar_base64(s: Session, pessoa: Persona, nome: str, conteudo_b64: str, classificacao: int, areas: list[str]) -> ArquivoPlugin:
+def enviar_base64(s: Session, pessoa: Persona, nome: str, conteudo_b64: str, classificacao: int, areas: list[str],
+                  confirma_risco: bool = False) -> ArquivoPlugin:
+    if classificacao >= Classificacao.CONFIDENCIAL and not confirma_risco:   # arquivo é o degrau 3 (plugins/degraus.py)
+        raise ErroArquivo("Dado confidencial em arquivo/planilha: confirme que você, dono do arquivo, aceita o risco.", 422)
     try:
         bruto = base64.b64decode(conteudo_b64 or "", validate=True)
     except (binascii.Error, ValueError):

@@ -19,6 +19,7 @@ from .api.balanceador import rotas as rotas_balanceador
 from .api.cadastros import rotas as rotas_cadastros
 from .api.extensao import rotas as rotas_extensao
 from .api.mapa import rotas as rotas_mapa
+from .api.onboarding import rotas as rotas_onboarding
 from .api.estudio import rotas as rotas_estudio
 from .api.execucoes import rotas as rotas_execucoes
 from .api.ferramentas import rotas as rotas_ferramentas
@@ -107,6 +108,7 @@ app.add_middleware(
 )
 app.include_router(rotas_plataforma)
 app.include_router(rotas_cadastros)
+app.include_router(rotas_onboarding)
 app.include_router(rotas_extensao)
 app.include_router(rotas_ferramentas)
 app.include_router(rotas_execucoes)

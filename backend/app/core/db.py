@@ -41,8 +41,10 @@ def criar_tabelas() -> None:
     from ..agents import modelos as _agentes  # noqa: F401
     from ..audit import trilha  # noqa: F401  (registra os modelos nas tabelas)
     from ..observability import alertas as _alertas  # noqa: F401
+    from ..observability import qualidade as _qualidade  # noqa: F401
     from ..plugins import modelos as _plugins  # noqa: F401
     from ..processos import modelos as _processos  # noqa: F401
+    from ..roteiros import linha_de_base as _linha_de_base  # noqa: F401
     from ..rotinas import modelos as _rotinas  # noqa: F401
     from ..runtime import modelos  # noqa: F401
     from ..seed import selo as _selo  # noqa: F401

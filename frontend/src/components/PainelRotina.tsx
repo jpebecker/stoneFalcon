@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, type Campo, type Persona, type RelogioRotinas, type Rotina } from "../api/cliente";
 import CampoEntrada from "./CampoEntrada";
@@ -19,6 +19,8 @@ export default function PainelRotina({ agenteId, campos, pessoa, editor, base = 
   const [hora, setHora] = useState(pre?.hora ?? "09:00");
   const [entrada, setEntrada] = useState<Record<string, string>>(pre?.entrada ?? {});
   const [aviso, setAviso] = useState<string | null>(null);
+  // o roteiro pode chegar depois de o painel montar: a entrada do passo entra quando ele chega
+  useEffect(() => { if (pre?.entrada) setEntrada(pre.entrada); }, [pre?.passoId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const recarregar = () => {
     qc.invalidateQueries({ queryKey: ["rotinas", agenteId] });

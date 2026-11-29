@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { api, type Persona, type Processo } from "../api/cliente";
 import SeloCompartilhado from "../components/SeloCompartilhado";
+import Vazio from "../components/falcao/Vazio";
 import { COR_ESTADO, COR_RISCO, NOME_ESTADO, NOME_RISCO, reais } from "../components/formato";
 
 export default function Processos({ pessoa }: { pessoa: Persona }) {
@@ -37,7 +38,12 @@ export default function Processos({ pessoa }: { pessoa: Persona }) {
           </Link>
         ))}
       </div>
-      {q.data?.length === 0 && <p className="text-tinta-3">Nenhum processo visível para você ainda.</p>}
+      {q.data?.length === 0 && (
+        <Vazio>
+          Nenhum processo visível ainda. Monte o fluxo da sua área em blocos: dados, agente e aprovação.
+          {pessoa.papeis.includes("criador") && <Link to="/processos/novo" className="botao-pedra ml-3">Novo processo</Link>}
+        </Vazio>
+      )}
     </div>
   );
 }

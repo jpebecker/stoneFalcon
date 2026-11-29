@@ -35,7 +35,18 @@
   "mm_claude_balanceado": 0.017074438071693447,
   "mm_mais_barato": 0.0028923025957972802,
   "mm_mais_caro": 0.2313842076637824,
-  "mm_razao": 13.5514976652367
+  "mm_razao": 13.5514976652367,
+  "piloto_conectores": 150000,
+  "piloto_operacao": 68700,
+  "piloto_tranche2": 150000,
+  "equipe_devs": 3,
+  "equipe_gp": 1,
+  "equipe_qa": 1,
+  "projeto_meses": 5,
+  "contingencia": 0.15,
+  "piloto_modulos": 2,
+  "modulos_qtd": 4,
+  "modulos_restantes": 2
  },
  "origem": {
   "investimento_inicial": {
@@ -217,6 +228,61 @@
    "rotulo": "Mais caro ÷ Claude com balanceador",
    "celula": "Resumo para slides!C40",
    "origem": "Multimodelo"
+  },
+  "piloto_conectores": {
+   "rotulo": "Cascata: conectores antes do piloto",
+   "celula": "Resumo para slides!C41",
+   "origem": "Investimento (CAPEX)!E32 (parcela)"
+  },
+  "piloto_operacao": {
+   "rotulo": "Cascata: operação durante o piloto",
+   "celula": "Resumo para slides!C42",
+   "origem": "Investimento (CAPEX)!E32 (parcela)"
+  },
+  "piloto_tranche2": {
+   "rotulo": "Tranche 2: conectores restantes",
+   "celula": "Resumo para slides!C43",
+   "origem": "Investimento (CAPEX)!E33"
+  },
+  "equipe_devs": {
+   "rotulo": "Cascata: desenvolvedores",
+   "celula": "Resumo para slides!C44",
+   "origem": "Premissas"
+  },
+  "equipe_gp": {
+   "rotulo": "Cascata: gerentes de projeto",
+   "celula": "Resumo para slides!C45",
+   "origem": "Premissas"
+  },
+  "equipe_qa": {
+   "rotulo": "Cascata: analistas de qualidade",
+   "celula": "Resumo para slides!C46",
+   "origem": "Premissas"
+  },
+  "projeto_meses": {
+   "rotulo": "Cascata: meses de desenvolvimento + implantação",
+   "celula": "Resumo para slides!C47",
+   "origem": "Premissas"
+  },
+  "contingencia": {
+   "rotulo": "Cascata: contingência sobre o desenvolvimento",
+   "celula": "Resumo para slides!C48",
+   "origem": "Premissas"
+  },
+  "piloto_modulos": {
+   "rotulo": "Cascata: conectores entregues antes do piloto",
+   "celula": "Resumo para slides!C49",
+   "origem": "Premissas"
+  },
+  "modulos_qtd": {
+   "rotulo": "Cascata: conectores no pacote",
+   "celula": "Resumo para slides!C50",
+   "origem": "Premissas"
+  },
+  "modulos_restantes": {
+   "rotulo": "Cascata: conectores da tranche 2",
+   "celula": "Resumo para slides!C51",
+   "origem": "Premissas"
   }
  },
  "g1": [

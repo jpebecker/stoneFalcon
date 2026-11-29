@@ -9,6 +9,7 @@ from .. import guardrails
 from ..core.db import sessao
 from ..core.identidade import ENGENHARIA_PLATAFORMA, Persona, exigir, usuario_atual
 from ..observability import avaliar_seguro
+from ..plugins import degraus
 from ..tools import executor, saidas
 from ..plugins.catalogo import PLUGINS
 from ..tools.catalogo import CATALOGO, MODULOS, TODAS, Contexto, disponiveis
@@ -30,7 +31,7 @@ def _publico(esp, pessoa: Persona, s: Session) -> dict:
     return {
         "id": esp.id, "nome": esp.nome, "descricao": esp.descricao,
         "modulo": esp.modulo, "modulo_nome": MODULOS[esp.modulo],
-        "classificacao": esp.classificacao.name.lower(),
+        "classificacao": esp.classificacao.name.lower(), "degrau": degraus.ficha(degraus.da_ferramenta(esp.id)),
         "areas": ["todas"] if TODAS in esp.areas else list(esp.areas),
         "origem": (("plugin interno %s" if PLUGINS[esp.plugin].interno else "plugin %s") % PLUGINS[esp.plugin].nome) if esp.plugin else "plataforma", "plugin": esp.plugin,
         "acao": esp.acao, "exige_aprovacao": esp.exige_aprovacao,

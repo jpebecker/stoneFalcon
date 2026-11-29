@@ -34,7 +34,9 @@ class PedidoSugestao(BaseModel):
 def sugerir(pedido: PedidoSugestao, pessoa: Persona = Depends(usuario_atual), s: Session = Depends(sessao)):
     exigir(pessoa, CRIADOR)
     sug = sugestao.sugerir(pessoa, pedido.descricao, fonte=pedido.fonte)
+    modelo = next((p["id"] for p in PADROES if p["exemplos"][0] == pedido.descricao.strip()), None)   # exemplo da galeria (S08)
     trilha.registrar(s, "estudio_sugestao", pessoa.id, dados={
+        **({"modelo": modelo} if modelo else {}),
         "origem": sug.origem, "nome": sug.blueprint.nome, "risco": sug.risco.nivel,
         "removidas": sorted(sug.removidas), "custo_sugestao_brl": sug.custo_sugestao_brl})
     return sug.publico()

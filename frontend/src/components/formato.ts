@@ -63,6 +63,7 @@ export const NOME_EVENTO: Record<string, string> = {
   agente_compartilhado: "Compartilhado", processo_criado: "Criado", processo_modificado: "Modificado",
   processo_enviado_revisao: "Enviado para revisão da Segurança", processo_publicado: "Publicado", processo_pausado: "Pausado",
   processo_retomado: "Retomado", processo_depreciado: "Depreciado", processo_compartilhado: "Compartilhado", execucao_escalada: "Execução escalada", execucao_negada: "Execução negada",
+  execucao_custo_visto: "Custo da execução visto", execucao_avaliada: "Retorno avaliado", execucao_revisada: "Retorno revisado pelo dono",
   execucao_iniciada: "Execução iniciada", execucao_concluida: "Execução concluída", execucao_falhou: "Execução falhou",
   execucao_aguardando_aprovacao: "Execução esperando confirmação", aprovacao_concedida: "Ação confirmada por humano",
   aprovacao_recusada: "Ação recusada por humano", ferramenta_executada: "Ferramenta usada", ferramenta_negada: "Ferramenta negada",

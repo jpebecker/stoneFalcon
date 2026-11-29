@@ -1,0 +1,407 @@
+{
+ "marina": {
+  "processo": "Resposta a dúvidas de lojistas",
+  "fluxo": {
+   "passos": [
+    {
+     "id": "ler",
+     "titulo": "Lê o chamado do lojista",
+     "quem": "Atendente",
+     "sistema": "Helpdesk",
+     "minutos": 1,
+     "origem": "hipotese",
+     "minutos_medido": 0.9,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "cadastro",
+     "titulo": "Abre o cadastro no backoffice",
+     "quem": "Atendente",
+     "sistema": "Backoffice",
+     "minutos": 1,
+     "origem": "hipotese",
+     "minutos_medido": 0.9,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "politica",
+     "titulo": "Procura a política na wiki",
+     "quem": "Atendente",
+     "sistema": "Wiki",
+     "minutos": 2,
+     "origem": "hipotese",
+     "minutos_medido": 1.8,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "redigir",
+     "titulo": "Redige a resposta",
+     "quem": "Atendente",
+     "sistema": "Helpdesk",
+     "minutos": 2,
+     "origem": "hipotese",
+     "minutos_medido": 1.8,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "revisar",
+     "titulo": "Revisa o tom",
+     "quem": "Atendente",
+     "sistema": "Helpdesk",
+     "minutos": 1,
+     "origem": "hipotese",
+     "minutos_medido": 0.9,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "responder",
+     "titulo": "Responde",
+     "quem": "Atendente",
+     "sistema": "Helpdesk",
+     "minutos": 1,
+     "origem": "hipotese",
+     "minutos_medido": 0.9,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    }
+   ],
+   "as_is_declarado_min": 8,
+   "blocos": [
+    {
+     "id": "cadastro",
+     "tipo": "dados",
+     "titulo": "Consultar cadastro do lojista",
+     "substitui": [
+      "cadastro"
+     ]
+    },
+    {
+     "id": "politica",
+     "tipo": "dados",
+     "titulo": "Buscar a política aplicável",
+     "substitui": [
+      "politica"
+     ]
+    },
+    {
+     "id": "resposta",
+     "tipo": "agente",
+     "titulo": "Redigir a resposta ao lojista",
+     "substitui": [
+      "redigir",
+      "revisar"
+     ]
+    }
+   ],
+   "as_is_min": 7.2,
+   "to_be_min": 1.36,
+   "delta_min": 5.84,
+   "delta_pct": 0.811,
+   "origem_as_is": "simulado",
+   "origem_to_be": "estimado (agente) + hipótese (conferência humana)"
+  }
+ },
+ "carla": {
+  "processo": "Orientação de férias e benefícios",
+  "fluxo": {
+   "passos": [
+    {
+     "id": "pergunta",
+     "titulo": "Recebe a pergunta",
+     "quem": "Analista de RH",
+     "sistema": "E-mail",
+     "minutos": 1,
+     "origem": "hipotese",
+     "minutos_medido": null,
+     "amostras": 0,
+     "origem_medida": null
+    },
+    {
+     "id": "ficha",
+     "titulo": "Abre a ficha do colaborador",
+     "quem": "Analista de RH",
+     "sistema": "Cadastro de colaboradores",
+     "minutos": 3,
+     "origem": "hipotese",
+     "minutos_medido": null,
+     "amostras": 0,
+     "origem_medida": null
+    },
+    {
+     "id": "politica",
+     "titulo": "Consulta a política de RH",
+     "quem": "Analista de RH",
+     "sistema": "Wiki",
+     "minutos": 4,
+     "origem": "hipotese",
+     "minutos_medido": null,
+     "amostras": 0,
+     "origem_medida": null
+    },
+    {
+     "id": "responder",
+     "titulo": "Responde",
+     "quem": "Analista de RH",
+     "sistema": "E-mail",
+     "minutos": 2,
+     "origem": "hipotese",
+     "minutos_medido": null,
+     "amostras": 0,
+     "origem_medida": null
+    }
+   ],
+   "as_is_declarado_min": 10,
+   "blocos": [
+    {
+     "id": "ficha",
+     "tipo": "dados",
+     "titulo": "Consultar ficha do colaborador",
+     "substitui": [
+      "ficha"
+     ]
+    },
+    {
+     "id": "politica",
+     "tipo": "dados",
+     "titulo": "Buscar a política de RH",
+     "substitui": [
+      "politica"
+     ]
+    },
+    {
+     "id": "resposta",
+     "tipo": "agente",
+     "titulo": "Responder ao colaborador",
+     "substitui": [
+      "responder"
+     ]
+    }
+   ],
+   "as_is_min": 10.0,
+   "to_be_min": 0.96,
+   "delta_min": 9.04,
+   "delta_pct": 0.9039,
+   "origem_as_is": "hipótese",
+   "origem_to_be": "estimado (agente) + hipótese (conferência humana)"
+  }
+ },
+ "qualidade": {
+  "titulo": "A governança pegou o erro: a nota da triagem foi de 43 para 87",
+  "processo": "Triagem de chargebacks",
+  "versoes": [
+   {
+    "versao": 1,
+    "nota": 43
+   },
+   {
+    "versao": 2,
+    "nota": 87
+   }
+  ]
+ },
+ "degraus": [
+  {
+   "nome": "API oficial",
+   "risco": "baixo",
+   "aprova": "criador da área ou Engenharia; dado sensível passa pela Segurança",
+   "saude": "erro e latência medidos por conector"
+  },
+  {
+   "nome": "n8n",
+   "risco": "médio",
+   "aprova": "Engenharia de Plataforma",
+   "saude": "a falha do fluxo conta como falha do conector; o que acontece dentro do fluxo não aparece"
+  },
+  {
+   "nome": "arquivo/planilha",
+   "risco": "médio",
+   "aprova": "dono do dado na área",
+   "saude": "só a falha de leitura aparece; dado desatualizado não gera alerta"
+  },
+  {
+   "nome": "pedido humano",
+   "risco": "alto",
+   "aprova": "analista de IA e dono do processo",
+   "saude": "depende de uma pessoa: fila e demora não são medidas como latência de sistema"
+  },
+  {
+   "nome": "RPA (fora do protótipo)",
+   "risco": "alto",
+   "aprova": "não disponível",
+   "saude": "quebra quando a tela do sistema muda"
+  }
+ ],
+ "painel": {
+  "payback": 23,
+  "roteador_pct": 0.3764
+ },
+ "decisao": {
+  "metas": [
+   {
+    "nome": "Adoção semanal",
+    "alvo": "meta 25%, equilíbrio 15%"
+   },
+   {
+    "nome": "Tarefa à mão, medida",
+    "alvo": "meta 7 min, equilíbrio 6,9 min"
+   },
+   {
+    "nome": "Escalada para humano",
+    "alvo": "meta até 8%"
+   },
+   {
+    "nome": "Dado pessoal fora dos marcadores",
+    "alvo": "meta zero"
+   }
+  ]
+ },
+ "piloto": {
+  "horas_liberadas": 147.1,
+  "ganho_brl": 3309.6,
+  "elegiveis": 62,
+  "processo": "Triagem de chargebacks",
+  "fluxo": {
+   "passos": [
+    {
+     "id": "exportar",
+     "titulo": "Exporta as contestações",
+     "quem": "Analista de risco",
+     "sistema": "Transações",
+     "minutos": 5,
+     "origem": "hipotese",
+     "minutos_medido": 4.4,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "cruzar",
+     "titulo": "Cruza com o cadastro",
+     "quem": "Analista de risco",
+     "sistema": "Backoffice",
+     "minutos": 5,
+     "origem": "hipotese",
+     "minutos_medido": 4.4,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "politica",
+     "titulo": "Consulta a política de risco",
+     "quem": "Analista de risco",
+     "sistema": "Wiki",
+     "minutos": 4,
+     "origem": "hipotese",
+     "minutos_medido": 3.52,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "decidir",
+     "titulo": "Decide",
+     "quem": "Analista de risco",
+     "sistema": "Planilha",
+     "minutos": 6,
+     "origem": "hipotese",
+     "minutos_medido": 5.28,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "chamado",
+     "titulo": "Abre o chamado",
+     "quem": "Analista de risco",
+     "sistema": "Central de chamados",
+     "minutos": 2,
+     "origem": "hipotese",
+     "minutos_medido": 1.76,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "bloqueio",
+     "titulo": "Pede o bloqueio por e-mail",
+     "quem": "Analista de risco",
+     "sistema": "E-mail",
+     "minutos": 3,
+     "origem": "hipotese",
+     "minutos_medido": 2.64,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    }
+   ],
+   "as_is_declarado_min": 25,
+   "blocos": [
+    {
+     "id": "regra",
+     "tipo": "dados",
+     "titulo": "Consultar o passo a passo de fraude",
+     "substitui": []
+    },
+    {
+     "id": "cadastro",
+     "tipo": "dados",
+     "titulo": "Consultar cadastro do lojista",
+     "substitui": [
+      "cruzar"
+     ]
+    },
+    {
+     "id": "contestacoes",
+     "tipo": "dados",
+     "titulo": "Levantar contestações da semana",
+     "substitui": [
+      "exportar"
+     ]
+    },
+    {
+     "id": "analise",
+     "tipo": "agente",
+     "titulo": "Avaliar o risco do caso",
+     "substitui": [
+      "politica",
+      "decidir"
+     ]
+    },
+    {
+     "id": "risco_alto",
+     "tipo": "condicao",
+     "titulo": "O risco é alto?",
+     "substitui": []
+    },
+    {
+     "id": "chamado",
+     "tipo": "plugin",
+     "titulo": "Abrir chamado na fila de risco",
+     "substitui": [
+      "chamado"
+     ]
+    },
+    {
+     "id": "retencao",
+     "tipo": "plugin",
+     "titulo": "Reter repasses (pede sua confirmação)",
+     "substitui": [
+      "bloqueio"
+     ]
+    },
+    {
+     "id": "sem_risco",
+     "tipo": "saida",
+     "titulo": "Sem risco alto: seguir o acompanhamento",
+     "substitui": []
+    }
+   ],
+   "as_is_min": 22.0,
+   "to_be_min": 4.02,
+   "delta_min": 17.98,
+   "delta_pct": 0.8173,
+   "origem_as_is": "simulado",
+   "origem_to_be": "medido (agente) + hipótese (conferência humana)"
+  }
+ }
+}

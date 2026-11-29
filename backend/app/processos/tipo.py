@@ -10,6 +10,7 @@ from ..agents.ciclo import Ciclo, ErroCiclo
 from ..agents.dono import PROCESSO, TipoDono, registrar_tipo
 from ..agents.governanca import avaliar_risco, ferramentas_sem_permissao
 from ..core.identidade import Persona
+from ..plugins import degraus
 from . import modelos as pm
 from .blueprint import ProcessoBlueprint
 from .compilar import compilar
@@ -42,10 +43,20 @@ def _antes_de_publicar(s: Session, bp: ProcessoBlueprint) -> None:
             raise ErroCiclo("O bloco “%s” usa um agente que não existe mais." % b.titulo, 422)
         if a.versao_publicada is None or a.estado == am.DEPRECIADO:
             raise ErroCiclo("Publique o agente “%s” antes de publicar o processo (bloco “%s”)." % (a.nome, b.titulo), 422)
+    _exigir_aprovacao(compilar(s, bp, None, "ultima"))
+
+
+def _exigir_aprovacao(bp: Blueprint) -> None:
+    soltos = degraus.sem_aprovacao(bp)
+    if soltos:
+        raise ErroCiclo("O bloco “%s” depende de um pedido humano (degrau 4) num processo de risco alto: ponha um bloco de "
+                        "aprovação humana antes dele." % soltos[0], 422)
 
 
 def _executavel(s: Session, p: Persona, dono, bruto: dict) -> Blueprint:
-    return compilar(s, ProcessoBlueprint.model_validate(bruto), p, "publicada")
+    bp = compilar(s, ProcessoBlueprint.model_validate(bruto), p, "publicada")
+    _exigir_aprovacao(bp)
+    return bp
 
 
 TIPO_PROCESSO = registrar_tipo(TipoDono(

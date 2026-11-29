@@ -8,7 +8,7 @@ type Resposta = { eventos: EventoAuditoria[]; cadeia: { integra: boolean; quebra
 
 const GRUPOS: Record<string, string[]> = {
   "Ciclo de vida": ["agente_criado", "agente_modificado", "agente_enviado_revisao", "revisao_aprovada", "revisao_rejeitada", "agente_publicado", "agente_pausado", "agente_retomado", "agente_depreciado", "orcamento_definido"],
-  Execuções: ["execucao_iniciada", "execucao_concluida", "execucao_escalada", "execucao_aguardando_aprovacao", "aprovacao_concedida", "aprovacao_recusada", "execucao_negada"],
+  Execuções: ["execucao_iniciada", "execucao_concluida", "execucao_escalada", "execucao_aguardando_aprovacao", "aprovacao_concedida", "aprovacao_recusada", "execucao_negada", "execucao_avaliada", "execucao_revisada", "execucao_custo_visto"],
   Ferramentas: ["ferramenta_executada", "ferramenta_negada", "ferramenta_erro", "ferramenta_aguardando_aprovacao"],
   Plugins: ["plugin_integrado", "plugin_removido", "plugin_pedido_criado", "plugin_pedido_registrado", "plugin_pedido_aprovado", "plugin_pedido_recusado"],
   Extensão: ["passe_extensao_emitido", "passe_extensao_usado"],
@@ -47,6 +47,10 @@ export default function Auditoria() {
               <span className="w-56 font-medium">{NOME_EVENTO[e.tipo] ?? e.tipo.replace(/_/g, " ")}</span>
               <span className="w-24 text-tinta-2">{e.ator}</span>
               <span className="flex-1 truncate text-tinta-3">{e.agente_id ? <Link className="hover:text-pedra-forte" to={"/agentes/" + e.agente_id} onClick={(ev) => ev.stopPropagation()}>{e.agente_id}</Link> : "—"}</span>
+              {typeof e.dados.execucao === "string" && e.dados.execucao && (
+                <Link className="whitespace-nowrap text-xs font-semibold text-pedra-forte hover:underline" onClick={(ev) => ev.stopPropagation()}
+                  to={`/execucoes/${e.dados.execucao}?aba=porque`}>Por quê →</Link>
+              )}
               <span className="text-xs text-tinta-3">{quando(e.quando)}</span>
             </button>
             {aberto === e.id && <pre className="mx-4 mb-3 max-h-64 overflow-auto rounded-lg bg-papel p-3 text-xs text-tinta-2">{JSON.stringify(e.dados, null, 2)}</pre>}

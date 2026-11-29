@@ -8,7 +8,9 @@ Como trabalhar neste repositório sem ler a história das versões. Comece pelos
 | [REQUIREMENTS.md](REQUIREMENTS.md) | O que a plataforma precisa fazer e respeitar: personas, matriz de acesso, requisitos, critérios de todo ticket. |
 | [DESIGN.md](DESIGN.md) | Linguagem visual: cores, tipografia, componentes, a roda de personas, acessibilidade e movimento. |
 
-Outros: [LEIA-ME.md](../LEIA-ME.md) (visão do produto e uso) e, nesta pasta, os planos de trabalho (um `.md` por plano, com os tickets dentro; o da 8.1 é [PLANO-PROCESSOS-ALERTAS.md](PLANO-PROCESSOS-ALERTAS.md), o da 8.2, [PLANO-FALCAO.md](PLANO-FALCAO.md) e o da 8.3, [PLANO-MENU-ALERTAS-FALCAO.md](PLANO-MENU-ALERTAS-FALCAO.md) e o da 8.3.1, [PLANO-ALERTAS-TRANSBORDO.md](PLANO-ALERTAS-TRANSBORDO.md)).
+Para quem usa: [GUIA-CRIADOR.md](GUIA-CRIADOR.md) (o “Saiba mais” do Início abre este), [TREINAMENTO.md](TREINAMENTO.md) e [INTEGRACAO.md](INTEGRACAO.md); mudou uma tela citada neles, atualize-os.
+
+Outros: [LEIA-ME.md](../LEIA-ME.md) (visão do produto e uso). Os planos de trabalho (um `.md` por plano, com os tickets dentro) ficam nesta pasta como `PLANO-*.md`, mas só na máquina da equipe: o `.gitignore` os deixa fora do repositório público.
 
 > Protótipo acadêmico (UFSC) para o desafio StoneLab. Não é um produto da Stone. Pessoas, áreas e dados são fictícios.
 
@@ -37,6 +39,8 @@ cd frontend && npm install && npm run dev
 ```
 
 O front (porta 5173) repassa `/api`, `/demo` e `/avatares` ao back; se o back estiver em outra porta, defina `STONEFALCON_API` (ex.: `http://127.0.0.1:8769`) antes de `npm run dev`. Sem `uv`, use um ambiente virtual com `pip install -r backend/requirements.txt` e `python -m uvicorn --app-dir backend app.main:app --port 8765`.
+- **Piloto simulado:** com o app ligado, entre como Helena e use “Simular os 3 meses do piloto” (Início ou Decisão do piloto). “Reiniciar a demo” desfaz.
+- **Prints da 8.4:** com o app em `localhost:8765`, `capturar_telas.py novas` (em `entregaveis/gerador`, ver [entregaveis/LEIA-ME.md](../entregaveis/LEIA-ME.md)) regrava as telas 22 a 28 em `docs/prints/` e `entregaveis/telas/`. Ele **reinicia a demo**.
 - **Um processo só:** não use `--workers`. A trava da auditoria e o cache dos plugins vivem na memória.
 - **Modo simulado por padrão:** sem `ANTHROPIC_API_KEY` tudo roda sem chave, custo ou internet. Para modelos reais, copie `backend/.env.exemplo` para `backend/.env`. Para um banco descartável: `STONEFALCON_DB=sqlite:///caminho/teste.db`; para não semear, `STONEFALCON_SEMEAR=0`; para desligar tarefas de fundo, `STONEFALCON_VIGIA=0` e `STONEFALCON_AGENDADOR=0`.
 
@@ -64,7 +68,7 @@ python scripts/verifica_versao.py
 python scripts/fumaca_iniciar.py
 ```
 
-- **Back:** `pytest` em `backend/tests`, em modo simulado, sem chave nem internet (`conftest.py` já força isso). Todo comportamento novo do back ganha teste.
+- **Back:** `pytest` em `backend/tests`, em modo simulado, sem chave nem internet (`conftest.py` já força isso). Todo comportamento novo do back ganha teste. `tests/test_docs.py` quebra se um link ou imagem relativa dos `*.md` (raiz, `docs/`, `entregaveis/`) não existir, ou se o README e o LEIA-ME não contarem a versão de `versao.py`; também se os números do pedido e do cenário base no README e em `entregaveis/LEIA-ME.md` não baterem com a calculadora e o `resumo.json`, ou se faltar uma tela usada pelo deck.
 - **Front:** não há testes automatizados. Os critérios de tela se cumprem com `npm run build` (checagem de tipos + compilação) **mais** verificação no navegador: suba back e front, exercite os estados da tela (inclusive repouso, ativo e foco quando houver) e junte uma captura de tela ao PR.
 - **Extensão:** `scripts/verifica_extensao.py` confere o manifesto e os arquivos citados.
 - **Versão:** a fonte única é `backend/app/core/versao.py`; `manifest.json`, `pyproject.toml` e `package.json` repetem o número e `scripts/verifica_versao.py` falha se divergirem. Mudar a versão só quando o plano pedir.
@@ -96,6 +100,11 @@ python scripts/fumaca_iniciar.py
 - **Acesso decidido pelo back.** Papéis, nível e abas moram em `backend/app/core/identidade.py`. O front só lê `pessoa.abas`; a API confere de novo (`exigir`, `exigir_aba`).
 - Ferramentas sempre pelo executor governado (`app/tools/executor.py`); dados pessoais mascarados antes de qualquer modelo e antes da auditoria; evento relevante vai para a trilha (`app/audit`).
 - Tudo funciona em **modo simulado**; o que não roda de verdade leva o selo “simulado”.
+- **Todo número na interface tem origem:** *medido*, *estimado*, *premissa*, *hipótese* ou *simulado* (componente `Origem`). Dado gerado pelo piloto é *simulado*, nunca *medido*.
+- **Regra de alerta nova** (a 6ª foi `qualidade_baixa`): condição e severidade em `observability/`, ação em `observability/tratamento.py`, fecha sozinha, com teste de abrir e de fechar.
+- **Gerador do piloto:** `backend/app/seed/piloto.py`, com semente fixa (`SEMENTE`). Passa pelas mesmas funções da tela; se mudar um número, atualize os testes e os documentos que o citam.
+- **Recibo de decisão:** mudar o que entra no corpo (`runtime/recibo.py`) exige um `FORMATO` novo, senão os hashes já gravados deixam de conferir.
+- Telas que um board lê seguem [DESIGN.md](DESIGN.md) §10.
 - Siga os tokens e componentes de [DESIGN.md](DESIGN.md) (`.caixa`, `.botao-pedra`, `.selo`, cores por classe do Tailwind) e trate acessibilidade e movimento reduzido em toda tela nova.
 
 **Não faça**

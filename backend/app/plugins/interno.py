@@ -21,6 +21,7 @@ from ..core.identidade import ANALISTA_IA, CRIADOR, ENGENHARIA_PLATAFORMA, PERSO
 from ..core.relogio import agora
 from ..guardrails import injecao, mascarar
 from ..llm.cliente import ClienteSimulado, obter_cliente
+from . import degraus
 from .modelos import INT_AGUARDA_ANALISTA, INT_AGUARDA_SEGURANCA, INT_PUBLICADO, INT_RECUSADO, PedidoPluginInterno
 
 MAX_DESCRICAO = 6000
@@ -209,6 +210,7 @@ def rascunhar(s: Session, pessoa: Persona, marca: str, descricao: str, finalidad
         spec, origem = rascunho_modelo(marca, descricao, finalidade, areas, nivel), "modelo-simulado"
     spec["avisos"] = ([ "O texto colado tem trechos que parecem instruções (%s). Foram tratados como dado e ignorados." % ", ".join(sorted(set(suspeitas))[:3]) ]
                       if suspeitas else [])
+    spec["degrau"] = degraus.sugerir(descricao, finalidade)
     trilha.registrar(s, "plugin_interno_rascunhado", pessoa.id, None, {"categoria": spec["categoria"], "ferramentas": len(spec["ferramentas"]),
                                                                       "origem": origem, "suspeitas": len(suspeitas)})
     return {"spec": spec, "origem": origem, "aviso_publico": AVISO_PUBLICO, "suspeitas": sorted(set(suspeitas))}
@@ -244,11 +246,17 @@ def _validar_spec(spec: dict, marca: str) -> dict:
 
 
 def solicitar(s: Session, pessoa: Persona, marca: str, descricao: str, finalidade: str, areas: list[str], classificacao: str | int,
-              spec: dict, aceita_aviso: bool = True) -> PedidoPluginInterno:
+              spec: dict, aceita_aviso: bool = True, confirma_risco: bool = False) -> PedidoPluginInterno:
     marca, descricao, finalidade, areas, nivel = validar_pedido(pessoa, marca, descricao, finalidade, areas, classificacao, aceita_aviso)
     spec = _validar_spec(json.loads(json.dumps(spec)), marca)
     spec["areas"] = areas
     spec["classificacao"] = Classificacao(nivel).name.lower()
+    spec["degrau"] = spec.get("degrau") or degraus.sugerir(descricao, finalidade)
+    if spec["degrau"] not in degraus.DISPONIVEIS:
+        raise ErroPedidoPlugin("Escolha um degrau de integração de 1 a 4 (o RPA está fora do protótipo).", 422)
+    if degraus.exige_confirmacao(spec["degrau"], nivel) and not confirma_risco:
+        raise ErroPedidoPlugin("Dado %s por %s: confirme que você, dono do pedido, aceita o risco." % (
+            spec["classificacao"], degraus.DEGRAUS[spec["degrau"]]["nome"]), 422)
     quando = agora().isoformat()
     with trava:
         p = PedidoPluginInterno(id=uuid.uuid4().hex[:10], solicitante=pessoa.id, area=pessoa.area, ferramenta_mercado=marca,
@@ -259,7 +267,8 @@ def solicitar(s: Session, pessoa: Persona, marca: str, descricao: str, finalidad
         s.refresh(p)
     trilha.registrar(s, "plugin_interno_solicitado", pessoa.id, None, {
         "pedido": p.id, "nome": spec["nome"], "categoria": spec.get("categoria"), "classificacao": spec["classificacao"], "areas": areas,
-        "ferramentas": len(spec["ferramentas"]), "ferramenta_mercado": marca})
+        "ferramentas": len(spec["ferramentas"]), "ferramenta_mercado": marca, "degrau": spec["degrau"],
+        "risco_confirmado": degraus.exige_confirmacao(spec["degrau"], nivel)})
     from .servico import _avisar
     for analista in (x for x in PERSONAS.values() if x.tem(ANALISTA_IA) and x.id != pessoa.id):
         _avisar(s, analista.id, "Novo pedido de plugin: %s" % spec["nome"],
@@ -433,7 +442,8 @@ def registrar_plugin(p: PedidoPluginInterno) -> str:
     for e in esps:
         CATALOGO[e.id] = e
     PLUGINS[plugin_id] = Plugin(plugin_id, spec["nome"], spec.get("categoria", "outros"), "Plugin interno",
-                                spec.get("resumo", ""), False, tuple(esps), False, True)
+                                spec.get("resumo", ""), False, tuple(esps), False, True,
+                                degrau=spec.get("degrau") or degraus.sugerir(p.descricao_publica, p.finalidade))   # pedido de antes da 8.4: sem degrau
     return plugin_id
 
 

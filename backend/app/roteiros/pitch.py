@@ -5,7 +5,7 @@ Importado ao fim de `catalogo.py` (como `criadores.py`); a Helena é quem aprese
 """
 from __future__ import annotations
 
-from .catalogo import Passo, Roteiro, _ctx, _medir, _min
+from .catalogo import Passo, Roteiro, _as_is, _ctx, _decisao, _medir, _min, _piloto
 
 _PLANILHA = "local:pedidos-troca"
 _PROCESSO_PLANILHA = "{processo:Troca de maquininha pela planilha}"
@@ -24,11 +24,14 @@ PITCH = Roteiro(
     preparar="pitch", apresentacao=True,
     resumo="A Helena abre o seletor, o Thiago cria um agente e um processo que usam o plugin Arquivos e Planilhas (de verdade), pede um plugin "
            "novo que a Helena e a Segurança aprovam, e o CoE enxerga tudo no Mapa de IA e em Finanças por processo.",
-    as_is={"minutos": 12, "hipotese": True,
-           "dor": "Os pedidos de troca chegam numa planilha; alguém copia cada linha para cadastro, regra, estoque, chamado e aviso.",
-           "passos": ["Abre a planilha de pedidos", "Copia o lojista e o modelo da linha", "Confere cadastro, regra e estoque",
-                      "Abre o chamado na logística", "Avisa o lojista e o canal", "Repete toda segunda-feira"],
-           "erros": ["Linha esquecida na planilha", "Troca fora da regra", "Modelo sem estoque descoberto tarde"]},
+    as_is=_as_is("Os pedidos de troca chegam numa planilha; alguém copia cada linha para cadastro, regra, estoque, chamado e aviso.",
+                 ["Linha esquecida na planilha", "Troca fora da regra", "Modelo sem estoque descoberto tarde"],
+                 [("planilha", "Abre a planilha de pedidos", "Analista de logística", "Planilha", 1),
+                  ("copiar", "Copia lojista e modelo da linha", "Analista de logística", "Planilha", 2),
+                  ("conferir", "Confere cadastro, regra e estoque", "Analista de logística", "Backoffice, wiki e estoque", 4),
+                  ("chamado", "Abre o chamado na logística", "Analista de logística", "Central de chamados", 3),
+                  ("avisar", "Avisa o lojista e o canal", "Analista de logística", "E-mail e Slack", 2),
+                  ("repetir", "Repete toda segunda-feira", "Analista de logística", "Planilha", 0)]),
     to_be={"conferencia_min": 1.9,
            "passos": ["Um agente trabalhador lê e resume o pedido", "Um processo de blocos confere em paralelo, abre o chamado e avisa o canal",
                       "O plugin Arquivos e Planilhas lê e marca a planilha", "A rotina roda toda segunda às 9h, em nome do Thiago"],
@@ -48,11 +51,12 @@ PITCH = Roteiro(
               {"descricao": "Ler a planilha de pedidos de troca de maquininha e tratar o primeiro pedido pendente: conferir cadastro, "
                             "regra de troca e estoque, abrir o chamado na logística e avisar o lojista. Levo uns 12 minutos.",
                "fonte": {"tipo": "planilha", "url": _PLANILHA}, "nome_agente": "Analista de trocas de maquininha"}),
-        Passo("processo", "Transformar em processo e publicar", "thiago", "/estudio",
-              "Clique em “Transformar em processo”, confira os blocos (em paralelo, com o aviso ao canal) e publique.",
+        Passo("processo", "Transformar em processo", "thiago", "/estudio",
+              "Clique em “Transformar em processo” e confira os blocos (em paralelo, com o aviso ao canal). A publicação vem depois do teste.",
               "[v8: processos] O processo é o fluxo de blocos: dados em paralelo, o agente, o chamado e o aviso. A aprovação humana e as ações ficam à vista."),
-        Passo("testar", "Testar o processo e ver o balanceador", "thiago", "/processos/novo",
-              "Rode o teste e abra “Como o agente decidiu” no bloco do agente: nível de esforço, candidatos e motivo.",
+        Passo("testar", "Testar, ver o balanceador e publicar", "thiago", "/processos/novo",
+              "Rode o teste e abra “Como o agente decidiu”. Depois clique em “Publicar” (o processo fica em rascunho), publique em "
+              "Agentes os três agentes que ele usa e volte ao processo para “Publicar v1”.",
               "[v7: balanceador] O balanceador manda cada bloco com IA ao modelo mais barato que dá conta, de qualquer provedor. Só o Claude roda de verdade; "
               "os outros são simulados e têm selo.",
               {"entrada": {"planilha": _PLANILHA}}),
@@ -65,7 +69,7 @@ PITCH = Roteiro(
               "[v8: plugin real] Este plugin não é simulado: o Thiago envia um CSV ou Excel, escolhe a classificação e quem usa, e agentes e processos leem "
               "e escrevem nele. CPF e e-mail viram marcadores antes de qualquer modelo, e escrita em arquivo confidencial espera uma pessoa."),
         Passo("criarplugin", "Pedir um plugin novo: “Crie o seu plugin”", "thiago", "/plugins/criar",
-              "O pedido já vem preenchido (descrição pública de uma ferramenta de agenda). Gere o rascunho, confira os números e envie.",
+              "O pedido já vem preenchido (descrição pública de uma ferramenta de agenda). Gere o rascunho, confira o degrau de integração e os números, marque que aceita o risco e envie.",
               "[v8: crie o seu plugin] Em vez de esperar a fila da Engenharia, o Thiago cola a descrição pública de uma ferramenta de mercado. A plataforma "
               "rascunha um plugin interno, genérico e sem marca, e calcula comprar contra construir.",
               {"plugin": PEDIDO_PLUGIN}),
@@ -86,5 +90,7 @@ PITCH = Roteiro(
               "Mostre o custo e o retorno por processo, abra os agentes dentro de um deles e exporte a tabela para uma planilha.",
               "[v8: finanças por processo] O gasto vem das execuções: por processo, com os agentes por dentro, por provedor e por modelo. O botão exporta "
               "a tabela para uma planilha do próprio plugin."),
-        _medir("helena", "Fechamos no cartão do Thiago: tempo medido do processo, a rotina semanal sem ninguém disparar e a origem de cada número."),
+        _medir("helena", "O cartão do Thiago: tempo medido do processo, a rotina semanal sem ninguém disparar e a origem de cada número."),
+        _piloto("[v8.4: piloto simulado] E em escala? Três meses simulados em Atendimento e Risco, com atrito: erro pego e corrigido."),
+        _decisao("[v8.4: decisão] No mês 9 o board vê as metas de saída e a recomendação: democratizar sem descentralizar o controle."),
     ), duracao_min=10)

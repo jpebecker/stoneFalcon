@@ -1,3 +1,5 @@
+import { SeloPiloto } from "./components/Piloto";
+import Decisao from "./pages/Decisao";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Navigate, Route, Routes, useNavigate } from "react-router-dom";
@@ -180,7 +182,7 @@ function AppInterno() {
   return (
     <ProvedorRoteiro trocar={trocar}>
       <div className="flex min-h-full">
-        <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col gap-6 bg-tinta px-4 py-6 text-white">
+        <aside className="print:hidden sticky top-0 flex h-screen w-60 shrink-0 flex-col gap-6 bg-tinta px-4 py-6 text-white">
           <div className="relative">
             <Marca claro />
             <Poleiro className="absolute -right-1 -top-1" />
@@ -193,7 +195,7 @@ function AppInterno() {
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-20 flex items-center justify-end gap-4 border-b border-linha bg-folha/90 px-8 py-3 backdrop-blur">
+          <header className="print:hidden sticky top-0 z-20 flex items-center justify-end gap-4 border-b border-linha bg-folha/90 px-8 py-3 backdrop-blur">
             {saude.data && (
               <span title={saude.data.modo === "real" ? "Chamando os modelos de verdade" : "Sem chave da API: respostas de exemplo, custos estimados"}
                 className={"selo " + (saude.data.modo === "real" ? "bg-pedra-fundo text-pedra-forte" : "bg-alerta-fundo text-alerta")}>
@@ -212,6 +214,7 @@ function AppInterno() {
             {pessoa && <MenuPessoa pessoa={pessoa} aoTrocar={entrarNoInicio} aoSair={() => trocar(null)} />}
           </header>
           <main className={"mx-auto w-full max-w-[1400px] flex-1 px-8 py-8 " + (roteiroAtivo ? "pb-32" : "")}>
+            {pessoa && <SeloPiloto pessoa={pessoa} />}
             {pessoa && (
               <Routes>
                 <Route path="/" element={<Inicio pessoa={pessoa} />} />
@@ -233,6 +236,7 @@ function AppInterno() {
                 <Route path="/saude" element={<PaginaSaude />} />
                 <Route path="/alertas" element={<Alertas pessoa={pessoa} />} />
                 <Route path="/painel" element={<Guarda pessoa={pessoa} aba="painel"><Painel /></Guarda>} />
+                <Route path="/decisao" element={<Guarda pessoa={pessoa} aba="decisao"><Decisao /></Guarda>} />
                 <Route path="/auditoria" element={<Guarda pessoa={pessoa} aba="auditoria"><Auditoria /></Guarda>} />
                 <Route path="/financas" element={<Financas pessoa={pessoa} />} />
                 <Route path="/financas/calculadora" element={<Calculadora />} />

@@ -1,7 +1,8 @@
 import Icone from "./Icone";
 import SeloSimulado from "./SeloSimulado";
+import Avaliar from "./Avaliar";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api, type Execucao, type Persona, type RegistroPasso } from "../api/cliente";
 import { BLOCOS, COR_STATUS, ICONE_STATUS, NOME_STATUS, NOME_TIPO, ms, reais } from "./formato";
 
@@ -67,10 +68,19 @@ function CartaoPasso({ r, cotacao }: { r: RegistroPasso; cotacao: number }) {
   );
 }
 
+/** O custo está na tela: conta como o passo "ver o custo" dos Primeiros passos (o back decide se vale). */
+function useCustoVisto(id: string, vale: boolean) {
+  const qc = useQueryClient();
+  useEffect(() => {
+    if (vale) api("/primeiros-passos/custo", { execucao: id }).then(() => qc.invalidateQueries({ queryKey: ["primeiros-passos"] })).catch(() => {});
+  }, [id, vale, qc]);
+}
+
 export default function LinhaDoTempo({ exe, pessoa, cotacao, aoMudar }: {
   exe: Execucao; pessoa: Persona; cotacao: number; aoMudar?: (e: Execucao) => void;
 }) {
   const qc = useQueryClient();
+  useCustoVisto(exe.id, exe.status !== "aguardando_aprovacao" && exe.persona === pessoa.id);
   const passos = exe.passos_tela ?? exe.passos;
   const ordem = exe.blueprint.passos.map((p) => p.id).filter((id) => passos[id]);
   const decidir = useMutation({
@@ -121,6 +131,7 @@ export default function LinhaDoTempo({ exe, pessoa, cotacao, aoMudar }: {
           <p className="whitespace-pre-wrap text-sm">{exe.resultado_tela ?? exe.resultado}</p>
         </div>
       )}
+      {exe.status !== "aguardando_aprovacao" && <Avaliar id={exe.id} />}
     </div>
   );
 }

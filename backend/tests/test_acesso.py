@@ -7,7 +7,7 @@ from tests.conftest import como
 
 V1 = "/api/v1"
 PERFIS = list(PERSONAS)
-SO_HELENA = ("roteiros", "painel", "perguntas")
+SO_HELENA = ("roteiros", "painel", "perguntas", "decisao")
 
 
 def _participantes(rid: str) -> set[str]:
@@ -32,6 +32,12 @@ def test_painel_so_da_helena(api, perfil):
     # o que Finanças e a Calculadora usam continua aberto a quem já tinha acesso
     for rota in ("/financas/resumo", "/financas/premissas", "/roteiros/consolidado"):
         assert api.get(V1 + rota, headers=como(perfil)).status_code == 200, (perfil, rota)
+
+
+@pytest.mark.parametrize("perfil", PERFIS)
+def test_tela_de_decisao_so_do_coe(api, perfil):
+    r = api.get(f"{V1}/decisao", headers=como(perfil))
+    assert r.status_code == (200 if perfil == "helena" else 403), (perfil, r.text)
 
 
 @pytest.mark.parametrize("perfil", PERFIS)
@@ -73,8 +79,7 @@ def test_roteiros_que_trocam_de_perfil_continuam_validos():
 
 def test_nenhum_roteiro_de_outro_perfil_termina_nas_perguntas():
     for rid, r in ROTEIROS.items():
-        assert (r.passos[-1].id == "perguntas") == (rid == "helena")
-        assert "perguntas" not in [p.id for p in r.passos] or rid == "helena"
+        assert ("perguntas" in [p.id for p in r.passos]) == (rid == "helena")
 
 
 def test_mostrar_na_tela_leva_ao_passo_certo_com_o_perfil_certo():
@@ -103,7 +108,8 @@ def test_helena_carrega_o_roteiro_de_toda_prova_e_a_persona_da_prova_tambem(api,
 # ------------------------------------------------------------------ ensaio geral v6: roteiros ponta a ponta com o isolamento ativo
 _ABA_DA_ROTA = [("/roteiros", "roteiros"), ("/painel", "painel"), ("/perguntas", "perguntas"), ("/plugins", "plugins"),
                 ("/estudio", "estudio"), ("/agentes", "agentes"), ("/revisoes", "revisoes"), ("/auditoria", "auditoria"),
-                ("/financas", "financas"), ("/ferramentas", "ferramentas"), ("/execucoes", "execucoes"), ("/saude", "saude")]
+                ("/financas", "financas"), ("/ferramentas", "ferramentas"), ("/execucoes", "execucoes"), ("/saude", "saude"),
+                ("/decisao", "decisao")]
 
 
 def _aba(rota: str) -> str | None:

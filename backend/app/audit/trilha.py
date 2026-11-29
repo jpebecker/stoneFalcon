@@ -50,6 +50,11 @@ def calcular_hash(e: EventoAuditoria) -> str:
     return hashlib.sha256(bruto.encode("utf-8")).hexdigest()
 
 
+def ultimo_seq(s: Session) -> int:
+    e = s.exec(select(EventoAuditoria).order_by(EventoAuditoria.seq.desc()).limit(1)).first()
+    return e.seq if e else 0
+
+
 def registrar(s: Session, tipo: str, ator: str, agente_id: str | None = None,
               dados: dict[str, Any] | None = None, quando: str | None = None, dono_tipo: str = "agente") -> EventoAuditoria:
     """Grava um evento no fim da cadeia. Os dados já devem chegar mascarados."""
@@ -75,14 +80,27 @@ def registrar(s: Session, tipo: str, ator: str, agente_id: str | None = None,
 
 
 def verificar(s: Session) -> dict:
-    """Confere a cadeia inteira. Devolve {integra, quebra_em, total}."""
+    """Confere a cadeia inteira e os recibos das execuções concluídas. Devolve {integra, quebra_em, total}."""
+    from ..runtime import modelos as rm
+    from ..runtime import recibo   # import tardio: o recibo lê a própria trilha
     anterior = INICIO
     total = 0
-    for i, e in enumerate(s.exec(select(EventoAuditoria).order_by(EventoAuditoria.seq)), start=1):
+    aprovacoes: dict[str, list[EventoAuditoria]] = {}
+    for i, e in enumerate(list(s.exec(select(EventoAuditoria).order_by(EventoAuditoria.seq))), start=1):
         total = i
         if e.seq != i or e.hash_anterior != anterior or e.hash != calcular_hash(e):
             return {"integra": False, "quebra_em": e.seq, "total": None}
         anterior = e.hash
+        if e.tipo in recibo.APROVACOES:
+            aprovacoes.setdefault(e.dados.get("execucao"), []).append(e)
+        elif e.dados.get("recibo_hash"):
+            exe = s.get(rm.Execucao, e.dados.get("execucao"))
+            try:
+                confere = exe is not None and recibo.calcular(exe, aprovacoes.get(exe.id, [])) == e.dados["recibo_hash"]
+            except Exception:   # registro mexido a ponto de nem montar o recibo
+                confere = False
+            if not confere:
+                return {"integra": False, "quebra_em": e.seq, "total": None}
     return {"integra": True, "quebra_em": None, "total": total}
 
 

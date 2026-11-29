@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/jpebecker/stoneFalcon/actions/workflows/ci.yml"><img src="https://github.com/jpebecker/stoneFalcon/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/vers%C3%A3o-8.3.1-2ea44f" alt="Versão 8.3.1">
+  <img src="https://img.shields.io/badge/vers%C3%A3o-8.4.0-2ea44f" alt="Versão 8.4.0">
   <img src="https://img.shields.io/badge/python-3.11%2B-3776ab" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/FastAPI-backend-009688" alt="FastAPI">
   <img src="https://img.shields.io/badge/React_18-TypeScript-61dafb" alt="React 18 + TypeScript">
@@ -44,6 +44,13 @@
   - [Ver o Mapa de IA ao vivo](#10-ver-o-mapa-de-ia-ao-vivo)
   - [Usar o copiloto em qualquer página](#11-usar-o-copiloto-em-qualquer-página-extensão)
   - [Apresentar com roteiros guiados](#12-apresentar-com-roteiros-guiados)
+  - [Comparar o antes e o depois num fluxograma](#13-comparar-o-antes-e-o-depois-num-fluxograma)
+  - [Perguntar por quê a cada execução](#14-perguntar-por-quê-a-cada-execução)
+  - [Avaliar a qualidade dos retornos](#15-avaliar-a-qualidade-dos-retornos)
+  - [Acompanhar uso e adoção](#16-acompanhar-uso-e-adoção)
+  - [Ligar sistemas fora do catálogo](#17-ligar-sistemas-fora-do-catálogo)
+  - [Dar os primeiros passos](#18-dar-os-primeiros-passos)
+  - [Simular o piloto e decidir no mês 9](#19-simular-o-piloto-e-decidir-no-mês-9)
 - [Quem pode o quê](#quem-pode-o-quê)
 - [Começo rápido](#começo-rápido)
 - [Arquitetura](#arquitetura)
@@ -65,14 +72,14 @@ O login é simulado: seis personas em roda, cada uma com área, papel e nível d
 
 <p align="center"><img src="docs/prints/01-entrada.png" alt="Seletor radial de personas" width="800"></p>
 
-| Persona | Área | Nível de acesso |
-|---|---|---|
-| **Marina Duarte** | Atendimento | interno |
-| **Rafael Lima** | Prevenção a Fraudes | restrito |
-| **Carla Nogueira** | Pessoas (RH) | confidencial |
-| **Thiago Moreira** | Logística | interno |
-| **Lucas Prado** | Engenharia de Plataforma / Segurança | confidencial |
-| **Helena Castro** | CoE de IA | interno, visão de toda a plataforma |
+| Persona | Área | Nível de acesso | No cartão **Medir** do roteiro |
+|---|---|---|---|
+| **Marina Duarte** | Atendimento | interno | Fluxograma das dúvidas de lojistas (8 min, hipótese) |
+| **Rafael Lima** | Prevenção a Fraudes | restrito | Fluxograma da triagem de chargebacks (25 min, hipótese) |
+| **Carla Nogueira** | Pessoas (RH) | confidencial | Fluxograma de férias e benefícios (10 min, hipótese) |
+| **Thiago Moreira** | Logística | interno | Fluxograma da troca de maquininha (12 min, hipótese) |
+| **Lucas Prado** | Engenharia de Plataforma / Segurança | confidencial | Governança sem headcount |
+| **Helena Castro** | CoE de IA | interno, visão de toda a plataforma | Retorno consolidado, piloto e decisão |
 
 No Início, cada pessoa vê o próprio roteiro guiado, os seus alertas e os atalhos para criar.
 
@@ -121,7 +128,7 @@ Blocos na mesma coluna **rodam em paralelo**. O processo tem dono, versões, or�
 
 ### 5. Receber, assumir e tratar alertas
 
-Regras automáticas avisam o dono do agente ou processo sobre falhas, lentidão, sistema integrado fora do ar ou lento, orçamento a 80% e a 100% (com bloqueio) e queda de provedor.
+Regras automáticas avisam o dono do agente ou processo sobre falhas, lentidão, sistema integrado fora do ar ou lento, orçamento a 80% e a 100% (com bloqueio), queda de provedor e qualidade baixa.
 
 - Quem recebe **assume** o alerta com uma nota ("em tratamento por…"), pode devolver e tem uma **ação direta**: pausar o processo, revisar o orçamento, abrir o sistema em Saúde.
 - O alerta **fecha sozinho** quando o problema some.
@@ -190,11 +197,55 @@ Para ensaiar sem instalar, abra `/demo/helpdesk`: um helpdesk fictício que abre
 
 ### 12. Apresentar com roteiros guiados
 
-Cada persona tem um **roteiro** com entradas pré-determinadas e sem chave da API: a barra na base mostra o passo, a ação esperada e a fala sugerida, troca de perfil sozinha e reinicia a plataforma no estado exato do início. Cada roteiro termina num cartão **AS IS × TO BE** nos cinco critérios, e cada número diz de onde vem: *medido*, *estimado*, *premissa* ou *hipótese*.
+Cada persona tem um **roteiro** com entradas pré-determinadas e sem chave da API: a barra na base mostra o passo, a ação esperada e a fala sugerida, troca de perfil sozinha e reinicia a plataforma no estado exato do início. Cada roteiro inclui uma avaliação 👍/👎 e termina num cartão **AS IS × TO BE** (fluxograma e os cinco critérios), e cada número diz de onde vem: *medido*, *estimado*, *premissa*, *hipótese* ou *simulado*.
 
 A Helena tem ainda o **roteiro do pitch** (8 a 10 minutos) e as **Perguntas da Ferramenta** (`Alt + B`), com respostas curtas e o botão *Mostrar na tela*. O **falcão companheiro** guia os roteiros, cumprimenta, avisa de alertas e pode ser silenciado.
 
 <p align="center"><img src="docs/prints/19-roteiros.png" alt="Roteiros guiados por persona" width="900"></p>
+
+### 13. Comparar o antes e o depois num fluxograma
+
+O processo de hoje (**AS IS**) fica descrito passo a passo, com quem faz, em que sistema e em quantos minutos. O fluxograma põe as duas raias lado a lado, liga cada passo ao bloco que o substitui, marca o que **continua humano** e o que é **novo controle**, e mostra o tempo liberado. Aparece na aba **Antes e depois** do processo, no cartão **Medir** dos roteiros e na tela de decisão.
+
+A linha de base pode ser **declarada** (o que a pessoa diz) e **medida** (amostra). Quando há medida, ela vale para o ROI e a tela mostra a correção ("declarado 25 min → simulado 22 min: ROI recalculado para baixo"). No protótipo a amostra vem do piloto simulado; não há tela de cronometragem.
+
+<p align="center"><img src="docs/prints/23-fluxograma.png" alt="Fluxograma AS IS e TO BE da triagem de chargebacks" width="900"></p>
+
+### 14. Perguntar por quê a cada execução
+
+A aba **Por quê** é o recibo da decisão, em passos numerados: quem disparou e com que entrada (já mascarada), a versão e o hash do desenho executado, o modelo escolhido e os motivos, cada ferramenta com a permissão que a liberou, as condições avaliadas e quem aprovou. O hash do recibo entra na trilha, então alterar o recibo quebra a cadeia. Dá para **baixar o JSON** ou imprimir.
+
+<p align="center"><img src="docs/prints/24-recibo.png" alt="Recibo de decisão de uma execução" width="900"></p>
+
+### 15. Avaliar a qualidade dos retornos
+
+Quem executou responde 👍 ou 👎 (com motivo de uma lista fixa). O dono recebe toda semana uma **amostra** de até 20 execuções para aprovar ou reprovar. Sai uma **nota de qualidade por versão**, que entra na Saúde; muito 👎 abre o alerta **qualidade baixa**, que fecha quando uma versão nova melhora.
+
+<p align="center"><img src="docs/prints/25-qualidade.png" alt="Saúde com nota de qualidade por versão" width="900"></p>
+
+### 16. Acompanhar uso e adoção
+
+Em **Finanças → Uso**: pessoas ativas na semana sobre as elegíveis, com a linha da **meta (25%)** e do **equilíbrio (15%)**, execuções e custo por pessoa e área, cota (orçamento) da área, criadores ativos, mais usados e tempo até o primeiro agente publicado. O CoE vê a empresa, quem cria vê a própria área e os demais veem o próprio uso.
+
+<p align="center"><img src="docs/prints/26-uso.png" alt="Adoção semanal por área" width="900"></p>
+
+### 17. Ligar sistemas fora do catálogo
+
+Cada plugin mostra o seu **degrau** de integração: 1 API oficial, 2 n8n, 3 arquivo ou planilha, 4 pedido humano (o 5, RPA, fica fora do protótipo), com risco, quem aprova e o que muda na Saúde. Falta um sistema? **Pedir integração** abre o pedido para o CoE. Nos degraus 3 e 4, dado confidencial pede confirmação do dono; no 4, um processo de risco alto só usa com aprovação humana antes.
+
+<p align="center"><img src="docs/prints/27-escada-de-integracao.png" alt="Catálogo de plugins com o degrau de integração" width="900"></p>
+
+### 18. Dar os primeiros passos
+
+O Início mostra um cartão de 5 passos: escolher um modelo, testar no sandbox, publicar, ver o custo e avaliar o retorno. O progresso vem do que de fato aconteceu na trilha, e "Reiniciar a demo" o zera.
+
+<p align="center"><img src="docs/prints/22-primeiros-passos.png" alt="Cartão Primeiros passos no Início" width="900"></p>
+
+### 19. Simular o piloto e decidir no mês 9
+
+A Helena clica em **Simular os 3 meses do piloto** (Atendimento e Prevenção a Fraudes). O cenário é determinístico, marcado **simulado** nas telas, e tem atrito de propósito: a tarefa medida é menor que a declarada, a triagem é reprovada e corrigida na v2, uma planilha interna entra pelo degrau 3 e só o Atendimento passa da meta de adoção. A tela **Decisão do piloto** (só o CoE) mostra as 4 metas de saída por área e uma recomendação por regra. "Reiniciar a demo" desfaz tudo.
+
+<p align="center"><img src="docs/prints/28-tela-de-decisao.png" alt="Tela de decisão do piloto simulado" width="900"></p>
 
 ## Quem pode o quê
 
@@ -207,6 +258,8 @@ A Helena tem ainda o **roteiro do pitch** (8 a 10 minutos) e as **Perguntas da F
 | Aprovar "Crie o seu plugin" | Analista de IA (Helena); Segurança (Lucas) quando há dado confidencial |
 | Mapa de IA, Painel executivo, Roteiros de todos, Perguntas | Helena (CoE de IA) |
 | Auditoria | CoE de IA e Segurança |
+| Decisão do piloto e simular o piloto | Helena (CoE de IA) |
+| Avaliar um retorno | Quem executou; o dono, na amostra da semana |
 
 O menu e as rotas do front só leem a lista de abas que o back devolve. Endereço digitado sem permissão volta ao Início e a API responde 403.
 
@@ -301,7 +354,7 @@ cd backend && uv run pytest -q
 
 A esteira (`.github/workflows/ci.yml`) roda em todo PR e na `main`:
 
-1. **Back:** `pytest` em Python 3.11 e 3.14, em modo simulado (800+ testes, incluindo os seis roteiros de ponta a ponta pela API).
+1. **Back:** `pytest` em Python 3.11 e 3.14, em modo simulado (860+ testes, incluindo os seis roteiros de ponta a ponta pela API).
 2. **Front:** checagem de tipos e build de produção.
 3. **Extensão:** manifesto válido e arquivos citados existem.
 4. **Versão:** extensão, API e front com o mesmo número (fonte: `backend/app/core/versao.py`).
@@ -319,15 +372,23 @@ A esteira (`.github/workflows/ci.yml`) roda em todo PR e na `main`:
 | Trilha encadeada por hash | O mesmo, com hashes diários publicados num cofre externo (WORM) |
 | Alertas no sino da plataforma | Também por e-mail, Slack e plantão |
 
+## Apresentação ao board
+
+O deck tem 24 slides principais e 10 anexos (9 min 25 s, com a demo) e segue três partes: o problema, a solução com a prova e o pedido. A Big Idea abre e fecha: **“A Stone pode democratizar a IA sem descentralizar o controle”**. As falas estão nas notas do apresentador; arquivos e como regerar em [entregaveis/LEIA-ME.md](entregaveis/LEIA-ME.md).
+
+**O pedido (tranche 1, R$ 908.700 ≈ R$ 0,91 mi):** plataforma (R$ 690 mil) + 2 conectores (R$ 150 mil) + 3 meses de piloto (R$ 68,7 mil). Os 2 conectores restantes (tranche 2, R$ 150 mil) só vêm se as [metas de saída](docs/REQUIREMENTS.md#metas-de-saída-do-piloto) passarem. No cenário base: payback no mês 21, VPL de R$ 0,77 mi e TIR de 57% a.a.; a premissa é 25% de adoção e o equilíbrio é perto de 15%.
+
 ## Documentação
 
 | Documento | Conteúdo |
 |---|---|
 | [LEIA-ME.md](LEIA-ME.md) | Guia completo: novidades de cada versão, matrizes de acesso, números e de onde vêm, o que foi testado |
+| [docs/GUIA-CRIADOR.md](docs/GUIA-CRIADOR.md) | Do primeiro agente à publicação, em cinco passos |
+| [docs/TREINAMENTO.md](docs/TREINAMENTO.md) | Trilha de treinamento em cinco módulos |
+| [docs/INTEGRACAO.md](docs/INTEGRACAO.md) | Como ligar sistemas fora do catálogo |
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Requisitos do desafio |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Arquitetura em detalhe |
 | [docs/DESIGN.md](docs/DESIGN.md) | Linguagem visual e regras do falcão companheiro |
-| [docs/ENSAIO-GERAL.md](docs/ENSAIO-GERAL.md) | Roteiro do pitch e checklist |
 | [docs/AGENTS.md](docs/AGENTS.md) | Guia de trabalho no repositório |
 | [entregaveis/LEIA-ME.md](entregaveis/LEIA-ME.md) | Análise financeira e apresentação |
 

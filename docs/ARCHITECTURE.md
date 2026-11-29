@@ -1,6 +1,6 @@
 # StoneFalcon — Arquitetura
 
-Como o StoneFalcon é montado hoje (v8). Para o que a plataforma precisa fazer, veja [REQUIREMENTS.md](REQUIREMENTS.md); para a linguagem visual, [DESIGN.md](DESIGN.md); para trabalhar no repositório, [AGENTS.md](AGENTS.md).
+Como o StoneFalcon é montado hoje (8.4). Para o que a plataforma precisa fazer, veja [REQUIREMENTS.md](REQUIREMENTS.md); para a linguagem visual, [DESIGN.md](DESIGN.md); para trabalhar no repositório, [AGENTS.md](AGENTS.md).
 
 > Protótipo acadêmico (UFSC) para o desafio StoneLab. Não é um produto da Stone. Pessoas, áreas e dados são fictícios.
 
@@ -45,8 +45,22 @@ flowchart LR
 ```
 
 - **Um endereço só.** Depois de `npm run build`, o FastAPI serve o front compilado (`frontend/dist`) no mesmo endereço da API (`http://localhost:8765`). Em desenvolvimento, o Vite (porta 5173) repassa `/api`, `/demo` e `/avatares` ao back (`frontend/vite.config.ts`).
-- **Um processo só.** A sequência da auditoria é protegida por uma trava em memória e os plugins integrados ficam num cache em memória. Por isso o back roda sem `--workers` (veja [seção 9](#9-do-protótipo-à-produção)).
+- **Um processo só.** A sequência da auditoria é protegida por uma trava em memória e os plugins integrados ficam num cache em memória. Por isso o back roda sem `--workers` (veja [Do protótipo à produção](#do-protótipo-à-produção)).
 - **O back é a fonte da verdade.** Quem a pessoa é, o que ela vê e o que ela pode executar é decidido no back. O front e a extensão só leem.
+
+### Visão em blocos
+
+Para quem não é da área técnica: o que a plataforma faz, em cinco blocos.
+
+| Bloco | Quem usa | O que faz | Como protege | Onde se mede | Módulos (`backend/app`) |
+|---|---|---|---|---|---|
+| **Criar** | Quem conhece a tarefa, sem programar | Transforma a descrição da tarefa em agente | Segurança revisa risco alto; opções seguem o papel | Tempo até publicar o primeiro agente | `studio`, `agents`, `processos`, `observability/onboarding.py` |
+| **Executar** | Quem tem a área e o nível | Roda o processo, na plataforma ou na extensão | Mascara dados pessoais; ação sensível espera aprovação | Passos, tempo e custo de cada execução | `runtime`, `llm`, `tools`, `guardrails`, `rotinas` |
+| **Ligar sistemas** | Criadores, Engenharia e Segurança | Liga sistemas e pede os que faltam | Cada tipo de ligação tem risco e aprovador | Saúde de cada sistema | `plugins` (degrau em `plugins/degraus.py`) |
+| **Controlar** | Dono, Segurança e CoE de IA | Avisa, pausa, revisa e explica cada decisão | Trilha que denuncia alteração e recibo de decisão | Nota de saúde e nota de qualidade | `observability`, `audit`, `runtime/recibo.py` |
+| **Decidir** | CoE de IA e áreas | Mostra custo, retorno, adoção e o que fazer | Todo número diz a origem; orçamento com corte | Custo, ROI, adoção e metas de saída | `finance`, `observability/uso.py`, `observability/decisao.py`, `roteiros` |
+
+O slide de arquitetura da apresentação é gerado a partir desta tabela (até 8 palavras por célula).
 
 ## 2. Back (`backend/app`)
 
@@ -54,23 +68,37 @@ Ponto de entrada: `main.py`. No início (`ciclo`), cria as tabelas, sincroniza o
 
 | Pasta | Responsabilidade |
 |---|---|
-| `api/` | Rotas HTTP, uma por assunto (agentes, processos, execuções, estúdio, ferramentas, plugins, arquivos, finanças, saúde, balanceador, mapa, rotinas, roteiros, extensão, plataforma). Só orquestram; a regra mora nos módulos abaixo. |
+| `api/` | Rotas HTTP, uma por assunto (agentes, processos, execuções, estúdio, ferramentas, plugins, arquivos, finanças, saúde, balanceador, mapa, rotinas, roteiros, extensão, plataforma, primeiros passos). Só orquestram; a regra mora nos módulos abaixo. |
 | `core/` | `identidade.py` (personas, papéis, níveis, abas), `config.py` (ambiente), `db.py` (motor e sessão), `versao.py` (versão única), `relogio.py`. |
 | `studio/` | Onboarding guiado: descrição em português → blueprint de agente (modelo ou galeria de padrões). |
 | `agents/` | Blueprint do agente, risco e custo estimado, ciclo de vida, versões e diff, governança. |
 | `processos/` | Processos de blocos: blueprint, validação, compilação para o runtime, ciclo de vida, conversão de agentes antigos de vários passos. |
-| `runtime/` | Motor de execução: camadas do grafo, loop do agente, aprovação humana, retomada, limites, escalada. |
+| `runtime/` | Motor de execução: camadas do grafo, loop do agente, aprovação humana, retomada, limites, escalada; recibo de decisão. |
 | `llm/` | Cliente (real ou simulado), registro de modelos e preços, roteador, balanceador. |
 | `tools/` | Catálogo de ferramentas, permissões, executor governado, sistemas fictícios. |
-| `plugins/` | Marketplace: definições, integração e pedidos, **Arquivos e Planilhas (real)**, plugins internos criados pelos pedidos. |
+| `plugins/` | Marketplace: definições, integração e pedidos, **Arquivos e Planilhas (real)**, plugins internos criados pelos pedidos, degraus de integração. |
 | `guardrails/` | Mascaramento de dados pessoais e detecção de instrução embutida. |
 | `audit/` | Trilha de auditoria encadeada por hash. |
-| `observability/` | Métricas, nota de saúde, regras de alerta. |
+| `observability/` | Métricas, nota de saúde, regras de alerta e tratamento, qualidade, uso, primeiros passos, tela de decisão. |
 | `finance/` | Premissas, resumo, ROI, calculadora (VPL, TIR, payback). |
 | `roteiros/` | Roteiros guiados por persona, valor medido (AS IS × TO BE), Perguntas da Ferramenta, reinício. |
 | `rotinas/` | Tarefas agendadas de agentes e processos. |
-| `seed/` | Estado inicial da demo, arquivos e histórico sintético. |
+| `seed/` | Estado inicial da demo, arquivos, histórico sintético e o piloto simulado. |
 | `static/` | Fotos das personas (`/avatares`), helpdesk e planilha fictícios. |
+
+### Módulos da 8.4
+
+| Assunto | Onde | Como funciona |
+|---|---|---|
+| **AS IS e fluxograma** | `roteiros/` (`criadores.py`, `medicao.fluxo`), `processos/blueprint.py` | O AS IS são passos `{id, titulo, quem, sistema, minutos, origem}`; `Bloco.substitui` diz quais passos cada bloco cobre. O front desenha com `FluxoAntesDepois.tsx`. |
+| **Linha de base medida** | `roteiros/linha_de_base.py` (tabela `medicao_passo`) | Medição por passo (minutos e amostras). Quando existe, vale no ROI no lugar do declarado. Hoje quem grava é o gerador do piloto; não há tela nem rota. |
+| **Recibo de decisão** | `runtime/recibo.py`, `GET /execucoes/{id}/recibo` | Montado do registro da execução e das aprovações da trilha, sem cópia no banco. Só o hash vai para o evento de conclusão. Mudar o que entra no corpo exige um `FORMATO` novo. |
+| **Qualidade** | `observability/qualidade.py` (tabela `avaliacao`) | 👍/👎 de quem executou e amostra semanal do dono; nota por versão; alimenta a regra `qualidade_baixa` e a nota de Saúde. |
+| **Uso e adoção** | `observability/uso.py`, `GET /financas/uso` | Pessoas ativas por semana ÷ elegíveis (`ELEGIVEIS` em `tools/dados_ficticios.py`). O recorte (empresa, área ou próprio) é decidido no back. |
+| **Escada de integração** | `plugins/degraus.py` | Degraus 1 a 5; `agents/ciclo.py` e `processos/tipo.py` barram degrau 4 sem aprovação humana em fluxo de risco alto. |
+| **Primeiros passos** | `observability/onboarding.py`, `api/onboarding.py` | Progresso lido da trilha depois da base gravada no selo do seed. `GET /guias/{nome}` serve os guias de `docs/` de uma lista fechada. |
+| **Piloto simulado** | `seed/piloto.py`, `POST /demo/piloto` | Semente fixa; histórico marcado `demo`, medição com origem `simulado`; só duas execuções passam pelo runtime, para terem recibo. Só o CoE liga; reiniciar a demo desfaz. |
+| **Tela de decisão** | `observability/decisao.py`, `GET /decisao` | Quatro metas de saída por área e recomendação por regra; só a aba `decisao` (CoE). |
 
 ### Agente × processo
 
@@ -124,7 +152,7 @@ sequenceDiagram
 4. **Passo de ferramenta** (`tools/executor.py`, o único caminho de um agente até um sistema), em ordem fixa: conector existe e está ativo → permissão de **quem disparou** (área e nível) → validação do esquema → limite de chamadas por minuto → falha injetada (demo) → execução → guardrails na saída → auditoria.
 5. **Passo de agente**: o roteador escolhe o modelo mais barato que dá conta; o balanceador explica a escolha (“como o agente decidiu”). Dados pessoais chegam ao modelo como marcadores (`[CPF_1]`) e o valor real volta só na tela de quem perguntou.
 6. **Aprovação humana**: ação sensível pausa a execução (`aguardando_aprovacao`). `runtime/motor.retomar` continua depois da decisão (`POST /execucoes/{id}/decisao`), registrando `aprovacao_concedida` ou `aprovacao_recusada`.
-7. **Fechamento**: grava o resultado na tabela `execucao` (passos, tokens, custo, custo “tudo no modelo forte”, duração) e um evento final na auditoria. Em seguida a API reavalia os alertas.
+7. **Fechamento**: grava o resultado na tabela `execucao` (passos, tokens, custo, custo “tudo no modelo forte”, duração) e um evento final na auditoria, que leva o hash do recibo de decisão. Em seguida a API reavalia os alertas.
 
 Rotinas (`rotinas/`) usam o mesmo caminho: o agendador chama a execução em nome de quem agendou, com as mesmas permissões, guardrails e orçamento.
 
@@ -148,7 +176,7 @@ Há dois eixos separados em `core/identidade.py`:
 - **Rotas** (em `App.tsx`): sem perfil, mostra `pages/Entrar.tsx` (a roda de personas); com perfil, o menu lateral e as páginas em `pages/` (uma por arquivo). Entrar sempre abre o Início (`/`) da persona.
 - **Telas especiais:** `/extensao` é a moldura do painel da extensão (tema escuro, entra com `?perfil=`, só dentro de moldura); `/via-extensao` recebe o passe de uso único para abrir o Estúdio vindo da extensão.
 - **Roteiros guiados** (`roteiro/`): `estado.ts` guarda o roteiro em andamento no `localStorage`; `Controle.tsx` (`ProvedorRoteiro`, `BarraRoteiro`) troca de perfil e navega para a tela de cada passo. O conteúdo dos roteiros vem do back (`roteiros/catalogo.py`).
-- **Componentes** em `components/`: `RodaPersonas`, `Avatar`, `CanvasProcesso`, `PaletaBlocos`, `Graficos`, `Plugin`, `ArquivosPlugin` e afins; `Icone` (ícones de linha) e `Marca` (rosto do falcão).
+- **Componentes** em `components/`: `RodaPersonas`, `Avatar`, `CanvasProcesso`, `PaletaBlocos`, `Graficos`, `Plugin`, `ArquivosPlugin`, `FluxoAntesDepois`, `PorQue` (aba do recibo), `Avaliar`, `Uso` (aba de Finanças), `Degrau`, `PrimeirosPassos`, `Piloto` e afins; `Icone` (ícones de linha) e `Marca` (rosto do falcão).
 - **Falcão** (`components/falcao/`): `Falcao` (corpo animado), `Carregando` e `Vazio` (estados), `Voo.tsx` (`ProvedorFalcao` e `useFalcao`, a camada de voo que envolve toda a `App`). Os desenhos vêm de `quadros.ts`, **gerado** por `scripts/gera_falcao.mjs` (Node puro; também grava `public/icone.svg`, `extensao/icones/rosto.*` e as tiras em `docs/falcao/`); o build não roda o gerador. Regras de uso em [DESIGN.md](DESIGN.md) §8.
 
 ## 6. Extensão copiloto (`extensao/`)
@@ -173,9 +201,9 @@ Se o modelo falha no modo real (rede, limite, chave), `STONEFALCON_RESERVA` (pad
 
 ## 8. Dados, auditoria, alertas e custos
 
-- **Banco:** SQLite em `backend/dados/stonefalcon.db` (variável `STONEFALCON_DB`; em produção, só muda a URL para Postgres). Tabelas: `agente`, `agente_versao`, `processo`, `processo_versao`, `execucao`, `auditoria`, `alerta`, `rotina`, `rotina_execucao`, `conector_estado`, `plugin_integracao`, `plugin_pedido`, `plugin_interno_pedido`, `plugin_arquivo`. Colunas novas entram por `core/db.acrescentar_colunas`, sem apagar dados de versões anteriores.
+- **Banco:** SQLite em `backend/dados/stonefalcon.db` (variável `STONEFALCON_DB`; em produção, só muda a URL para Postgres). Tabelas: `agente`, `agente_versao`, `processo`, `processo_versao`, `execucao`, `auditoria`, `alerta`, `rotina`, `rotina_execucao`, `conector_estado`, `plugin_integracao`, `plugin_pedido`, `plugin_interno_pedido`, `plugin_arquivo`, `avaliacao`, `medicao_passo`, `selo_semente`. Colunas novas entram por `core/db.acrescentar_colunas`, sem apagar dados de versões anteriores.
 - **Auditoria** (`audit/trilha.py`): cada evento guarda o hash SHA-256 do anterior. Alterar ou apagar uma linha quebra a cadeia e `verificar` aponta onde. Os dados entram já mascarados. Cobre criação, modificação, revisão, execução, escalada, aprovação, plugins, rotinas, alertas e depreciação.
-- **Alertas** (`observability/alertas.py`): regras da plataforma, sem configuração do criador: falhando, lento, conector fora, conector lento, orçamento (80% atenção, 100% corte) e provedor fora. Valem para **agentes que rodam sozinhos e para processos** publicados ou pausados (`agente_*` e `processo_*`); o alerta de sistema vale uma vez por processo, não por trabalhador. Abrem uma vez, avisam o responsável e fecham sozinhas. **Destinatários** de um alerta de processo: o dono, os criadores de cada área com quem o processo é compartilhado (`destinatarios_do_processo`) e, no alerta de sistema, a Engenharia, sem repetir ninguém; mudar o compartilhamento atualiza os destinatários dos alertas abertos (e a trilha registra `alerta_destinatarios_alterados`); quem sai deixa de contar como leitor e, se tinha assumido o alerta, ele volta a ficar sem dono. **Tratamento** (`observability/tratamento.py`): assumir e devolver com nota, e a ação primária de cada regra (pausar, revisar o orçamento, abrir o sistema em Saúde, restaurar o provedor), que assume o alerta. **Alertas da demo** (`seed/alertas_demo.py`): molda o estado que as regras leem e roda `avaliar`; nunca grava alerta direto. Cada persona ganha um alerta não lido, um lido, um assumido com nota (pelas mesmas funções da tela: `marcar_lido` e `assumir`) e um resolvido (molda, a regra abre, desfaz, a regra fecha), mais o alerta do processo compartilhado.
+- **Alertas** (`observability/alertas.py`): regras da plataforma, sem configuração do criador: falhando, lento, conector fora, conector lento, orçamento (80% atenção, 100% corte), provedor fora e, a 6ª, `qualidade_baixa` (nas últimas 20 avaliações da versão, com pelo menos 5: 30% de 👎 ou mais é atenção, 60% é crítico; a ação é abrir no Estúdio para corrigir). A nota de saúde começa pela taxa de sucesso, desconta 0,4 ponto por ponto de qualidade que falta e perde pontos por alerta aberto (premissas). Valem para **agentes que rodam sozinhos e para processos** publicados ou pausados (`agente_*` e `processo_*`); o alerta de sistema vale uma vez por processo, não por trabalhador. Abrem uma vez, avisam o responsável e fecham sozinhas. **Destinatários** de um alerta de processo: o dono, os criadores de cada área com quem o processo é compartilhado (`destinatarios_do_processo`) e, no alerta de sistema, a Engenharia, sem repetir ninguém; mudar o compartilhamento atualiza os destinatários dos alertas abertos (e a trilha registra `alerta_destinatarios_alterados`); quem sai deixa de contar como leitor e, se tinha assumido o alerta, ele volta a ficar sem dono. **Tratamento** (`observability/tratamento.py`): assumir e devolver com nota, e a ação primária de cada regra (pausar, revisar o orçamento, abrir o sistema em Saúde, restaurar o provedor), que assume o alerta. **Alertas da demo** (`seed/alertas_demo.py`): molda o estado que as regras leem e roda `avaliar`; nunca grava alerta direto. Cada persona ganha um alerta não lido, um lido, um assumido com nota (pelas mesmas funções da tela: `marcar_lido` e `assumir`) e um resolvido (molda, a regra abre, desfaz, a regra fecha), mais o alerta do processo compartilhado.
 - **Catálogo da demo** (`seed/catalogo.py`): fonte única persona → trabalhador + processo; lida pelo seed, pelos roteiros, pela medição e pela galeria do Estúdio. O formato antigo (agente de vários passos) existe só como fixture de teste (`backend/tests/legado.py`).
 - **Custos** (`finance/`, `llm/precos.py`): custo por execução, agente, processo, área, provedor e modelo; economia do roteador (custo real × “tudo no modelo forte”); orçamento mensal com corte; calculadora de investimento. Preços e dólar vêm de `llm/registro.py` e `core/config.py`, com fonte e data.
 - **Reinício da demonstração** (`roteiros/reinicio.py`): volta ao estado inicial, geral ou o de um roteiro. Apaga o banco, inclusive a auditoria; só fica aberto a qualquer perfil enquanto `STONEFALCON_DEMO` não for `0`.

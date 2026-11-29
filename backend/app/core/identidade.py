@@ -126,6 +126,7 @@ ABAS: dict[str, tuple[str, ...] | None] = {
     "inicio": None,
     "roteiros": (GESTOR_IA,),                       # todos os roteiros: só o CoE de IA
     "painel": (GESTOR_IA,),
+    "decisao": (GESTOR_IA,),                        # tela de decisão do piloto: o board é o CoE de IA
     "perguntas": (GESTOR_IA,),                      # Perguntas da Ferramenta
     "mapa": (GESTOR_IA,),                           # Mapa de IA (v7): o fluxo ao vivo de tudo o que foi criado
     "plugins": None,

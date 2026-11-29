@@ -6,6 +6,7 @@ import { api, type EspecPlugin, type PedidoPluginInterno, type RascunhoPlugin, t
 import { reais } from "../components/formato";
 import Icone from "../components/Icone";
 import Carregando from "../components/falcao/Carregando";
+import { FichaDegrau } from "../components/Degrau";
 import { usePreenche } from "../roteiro/estado";
 import { alvoDe, useFalcao } from "../components/falcao/Voo";
 
@@ -26,6 +27,7 @@ export default function PluginCriar() {
   const [aceita, setAceita] = useState(!!pre);
   const [spec, setSpec] = useState<EspecPlugin | null>(null);
   const [avisos, setAvisos] = useState<string[]>([]);
+  const [confirma, setConfirma] = useState(false);
   const corpo = { ferramenta_mercado: marca, descricao_publica: descricao, finalidade, areas, classificacao, aceita_aviso_publico: aceita };
 
   const { retornar } = useFalcao();
@@ -34,7 +36,7 @@ export default function PluginCriar() {
     onSuccess: (r) => { setSpec(r.spec); setAvisos(r.spec.avisos ?? []); },
   });
   const enviar = useMutation({
-    mutationFn: () => api<PedidoPluginInterno>("/plugins-internos", { ...corpo, spec }),
+    mutationFn: () => api<PedidoPluginInterno>("/plugins-internos", { ...corpo, spec, confirma_risco: confirma }),
     onSuccess: () => {
       const de = alvoDe("acao-enviar");   // lido antes de a tela trocar
       navegar("/plugins?pedido=enviado");
@@ -53,6 +55,8 @@ export default function PluginCriar() {
   const mudarFerramenta = (i: number, parcial: Partial<EspecPlugin["ferramentas"][number]>) =>
     setSpec((s) => s && { ...s, ferramentas: s.ferramentas.map((f, j) => (j === i ? { ...f, ...parcial } : f)) });
   const n = spec?.comprar_ou_construir;
+  const degrau = regras.data?.degraus.find((d) => d.n === spec?.degrau);
+  const precisaConfirmar = !!spec && spec.degrau >= 3 && (spec.classificacao === "confidencial" || spec.classificacao === "restrita");
 
   return (
     <div className="space-y-6 pb-24">
@@ -167,8 +171,23 @@ export default function PluginCriar() {
               </div>
             )}
           </div>
+          <div className="space-y-2">
+            <label className="block">
+              <span className="rotulo">Degrau de integração (sugerido pela descrição)</span>
+              <select className="campo w-auto" value={spec.degrau} onChange={(e) => { setConfirma(false); setSpec({ ...spec, degrau: Number(e.target.value) }); }}>
+                {regras.data?.degraus.map((d) => <option key={d.n} value={d.n}>{d.n} · {d.nome}</option>)}
+              </select>
+            </label>
+            {degrau && <FichaDegrau d={degrau} />}
+            {precisaConfirmar && (
+              <label className="flex items-start gap-2 text-sm">
+                <input type="checkbox" className="mt-1" checked={confirma} onChange={(e) => setConfirma(e.target.checked)} />
+                <span>Sou dono deste pedido e aceito o risco de levar dado {spec.classificacao} por este degrau.</span>
+              </label>
+            )}
+          </div>
           <div className="flex flex-wrap items-center gap-3 border-t border-linha pt-4">
-            <button className="botao-pedra" data-alvo="acao-enviar" disabled={enviar.isPending} onClick={() => enviar.mutate()}><Icone nome="publicar" />{enviar.isPending ? "Enviando…" : "Enviar para a analista de IA"}</button>
+            <button className="botao-pedra" data-alvo="acao-enviar" disabled={enviar.isPending || (precisaConfirmar && !confirma)} onClick={() => enviar.mutate()}><Icone nome="publicar" />{enviar.isPending ? "Enviando…" : "Enviar para a analista de IA"}</button>
             <Carregando ativo={enviar.isPending} texto="Enviando para a analista…" />
             <span className="text-xs text-tinta-3">O pedido vai para a fila da Helena (analista de IA) e você acompanha o estado na aba Plugins.</span>
           </div>

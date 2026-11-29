@@ -5,6 +5,7 @@ import {
   BaseEdge, Background, Controls, getSmoothStepPath, Handle, MarkerType, Position, ReactFlow, ReactFlowProvider, useReactFlow,
   type Edge, type EdgeProps, type Node, type NodeProps,
 } from "@xyflow/react";
+import SeloDegrau from "../components/Degrau";
 import "@xyflow/react/dist/style.css";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -56,6 +57,7 @@ function No({ data }: NodeProps<Node<Dados>>) {
         {n.tipo === "modelo" && n.simulado && <span className="selo bg-alerta-fundo text-alerta">simulado</span>}
       </div>
       <div className="mt-0.5 truncate text-sm font-semibold leading-snug text-tinta" title={n.rotulo}>{n.rotulo}</div>
+      {n.degrau && <SeloDegrau d={n.degrau} />}
       <div className="mt-0.5 truncate text-xs text-tinta-2">
         {(n.tipo === "agente" || n.tipo === "processo") && `${num(n.execucoes)} execuções · ${reais(n.custo_brl ?? 0)}${n.risco ? " · risco " + n.risco : ""}`}
         {n.tipo === "criador" && `${n.detalhe ?? ""} · ${num(n.execucoes)} exec. · ${reais(n.custo_brl ?? 0)}`}

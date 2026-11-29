@@ -1,10 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { api, type Comparativo, type Persona, type ResumoFinancas } from "../api/cliente";
 import SeloSimulado from "../components/SeloSimulado";
+import Uso from "../components/Uso";
+import { usePiloto } from "../components/Piloto";
+import Vazio from "../components/falcao/Vazio";
 import { BarrasEmpilhadas } from "../components/Graficos";
 import { num, pct, reais, reaisCurto } from "../components/formato";
+import { correcao } from "../components/FluxoAntesDepois";
 
 function Tile({ rotulo, valor, nota }: { rotulo: string; valor: string; nota?: string }) {
   return (
@@ -76,9 +80,12 @@ function Orcamento({ uso, gasto, limite, editavel, aoMudar }: {
 export default function Financas({ pessoa }: { pessoa: Persona }) {
   const qc = useQueryClient();
   const [dias, setDias] = useState(30);
+  const [busca, setBusca] = useSearchParams();
+  const aba = busca.get("aba") === "uso" ? "uso" : "custos";
   const [exportado, setExportado] = useState<string | null>(null);
   const q = useQuery({ queryKey: ["financas", dias], queryFn: () => api<ResumoFinancas>("/financas/resumo?dias=" + dias) });
   const gestor = pessoa.papeis.includes("gestor_ia");
+  const piloto = usePiloto();
   const orcamento = useMutation({
     mutationFn: ({ id, valor, tipo }: { id: string; valor: number; tipo: string }) => api(`/${tipo === "processo" ? "processos" : "agentes"}/${id}/orcamento`, { valor_brl: valor }, "PUT"),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["financas"] }),
@@ -120,7 +127,7 @@ export default function Financas({ pessoa }: { pessoa: Persona }) {
 
       {r?.tem_demo && (
         <p className="rounded-caixa border border-alerta/40 bg-alerta-fundo/60 px-4 py-2 text-sm">
-          Inclui <b>histórico de demonstração</b> (cenário gerado, não é medição). {gestor && (
+          Inclui <b>histórico de demonstração</b> (cenário gerado, não é medição). {gestor && !piloto && (
             <button className="font-semibold underline" onClick={() => gerar.mutate()}>Gerar de novo</button>)}
         </p>
       )}
@@ -128,7 +135,16 @@ export default function Financas({ pessoa }: { pessoa: Persona }) {
         <button className="botao-claro" onClick={() => gerar.mutate()}>Gerar histórico de demonstração</button>
       )}
 
-      {r && (
+      <div className="flex gap-2" role="tablist" aria-label="Seções de Finanças">
+        {([["custos", "Custos e retorno"], ["uso", "Uso"]] as const).map(([chave, rotulo]) => (
+          <button key={chave} type="button" role="tab" aria-selected={aba === chave} onClick={() => setBusca(chave === "uso" ? { aba: chave } : {}, { replace: true })}
+            className={aba === chave ? "botao-pedra" : "botao-claro"}>{rotulo}</button>
+        ))}
+      </div>
+
+      {aba === "uso" && <Uso dias={dias} />}
+
+      {r && aba === "custos" && (
         <>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <Tile rotulo="Execuções" valor={num(r.execucoes)} nota={`últimos ${r.dias} dias`} />
@@ -183,7 +199,8 @@ export default function Financas({ pessoa }: { pessoa: Persona }) {
                 {r.por_agente.map((a) => (
                   <tr key={a.id}>
                     <td className="px-4 py-2.5"><Link to={(a.tipo === "processo" ? "/processos/" : "/agentes/") + a.id} className="font-medium hover:text-pedra-forte">{a.nome}</Link>
-                      <div className="text-xs text-tinta-3">{a.tipo === "processo" ? "processo" : "agente"} · {a.area} · {a.minutos_manual} min à mão</div>
+                      <div className="text-xs text-tinta-3">{a.tipo === "processo" ? "processo" : "agente"} · {a.area} · {num(a.minutos_manual)} min à mão</div>
+                      {a.origem_medicao && <div className="text-xs text-alerta">{correcao(a.minutos_declarado, a.minutos_manual, a.origem_medicao)}</div>}
                       {a.agentes && a.agentes.length > 0 && (
                         <details className="mt-1 text-xs text-tinta-2">
                           <summary className="cursor-pointer text-pedra-forte">Agentes dentro do processo</summary>
@@ -206,7 +223,12 @@ export default function Financas({ pessoa }: { pessoa: Persona }) {
                 ))}
               </tbody>
             </table>
-            {r.por_agente.length === 0 && <p className="p-5 text-sm text-tinta-3">Nenhum processo ou agente visível.</p>}
+            {r.por_agente.length === 0 && (
+              <Vazio caixa={false}>
+                Sem custo para mostrar ainda. Publique um agente e rode uma vez: o custo aparece aqui.
+                {pessoa.papeis.includes("criador") && <Link to="/estudio" className="botao-pedra ml-3">Criar agente</Link>}
+              </Vazio>
+            )}
           </section>
           <p className="text-xs text-tinta-3">
             Valor gerado = execuções concluídas × (minutos à mão − {String(r.premissas?.minutos_revisao_humana ?? 2)} min de conferência) × R$ {String(r.premissas?.custo_hora ?? 45)}/h × {pct(Number(r.premissas?.aproveitamento ?? 0.5))} de aproveitamento.

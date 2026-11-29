@@ -6,6 +6,7 @@ type Severidade = Alerta["severidade"];
 const SEVERIDADES: Record<Severidade, { rotulo: string; selo: string; borda: string }> = {
   critico: { rotulo: "Crítico", selo: "bg-erro-fundo text-erro", borda: "border-l-erro" },
   atencao: { rotulo: "Atenção", selo: "bg-alerta-fundo text-alerta", borda: "border-l-alerta" },
+  info: { rotulo: "Aviso", selo: "bg-info-fundo text-info", borda: "border-l-info" },   // ex.: plugin pedido foi publicado
 };
 
 export function bordaDaSeveridade(s: Severidade): string {

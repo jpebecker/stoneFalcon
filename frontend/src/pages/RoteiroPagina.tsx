@@ -4,16 +4,10 @@ import { useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { api, type Consolidado, type LinhaResultado, type Persona, type ResultadoRoteiro, type Roteiro } from "../api/cliente";
 import Avatar from "../components/Avatar";
+import FluxoAntesDepois, { Origem, correcao } from "../components/FluxoAntesDepois";
 import { num, reais } from "../components/formato";
 import { useControle } from "../roteiro/Controle";
 import { useEstadoRoteiro } from "../roteiro/estado";
-
-function Origem({ texto }: { texto: string }) {
-  const cor = texto.startsWith("medido") ? "bg-pedra-fundo text-pedra-forte"
-    : texto.startsWith("estimado") ? "bg-info-fundo text-info"
-    : texto.startsWith("hipótese") ? "bg-alerta-fundo text-alerta" : "bg-papel text-tinta-2";
-  return <span className={"selo whitespace-normal text-left font-medium " + cor}>{texto}</span>;
-}
 
 function valor(l: LinhaResultado, v: number | null) {
   if (v == null) return "—";
@@ -22,14 +16,61 @@ function valor(l: LinhaResultado, v: number | null) {
   return num(v) + " " + l.unidade;
 }
 
-function Resultado({ roteiro, gestor }: { roteiro: Roteiro; gestor: boolean }) {
+function useResultado(roteiro: Roteiro, enabled = true) {
   const est = useEstadoRoteiro();
   const agenteId = est?.id === roteiro.id ? est.ctx.agenteId : undefined;
-  const q = useQuery({
+  return useQuery({
     queryKey: ["resultado", roteiro.id, agenteId],
     queryFn: () => api<ResultadoRoteiro>(`/roteiros/${roteiro.id}/resultado` + (agenteId ? "?agente_id=" + agenteId : "")),
+    enabled,
   });
-  const r = q.data;
+}
+
+/** O AS IS e o TO BE antes de medir: o fluxograma quando há blocos a ligar; senão (governança, pitch), as duas listas. */
+function Comparacao({ roteiro: r }: { roteiro: Roteiro }) {
+  const q = useResultado(r, r.as_is.minutos > 0);
+  if (q.isLoading) return <p className="text-tinta-3">Montando o fluxograma…</p>;
+  const fluxo = q.data?.fluxo;
+  const erros = (
+    <>
+      <h3 className="mt-4 text-sm font-semibold">Erros típicos</h3>
+      <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-tinta-2">{r.as_is.erros.map((e) => <li key={e}>{e}</li>)}</ul>
+    </>
+  );
+  if (fluxo) {
+    return (
+      <section className="caixa p-6">
+        <h2 className="mb-3 text-lg">AS IS × TO BE · {r.agente_nome}</h2>
+        <FluxoAntesDepois fluxo={fluxo} />
+        <p className="mt-3 text-xs text-tinta-3">{r.to_be.nota}</p>
+        {erros}
+      </section>
+    );
+  }
+  return (
+    <div className="grid gap-6 lg:grid-cols-2">
+      <section className="caixa border-alerta/40 p-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg">AS IS · como é hoje</h2>
+          {r.as_is.minutos > 0 && <span className="selo bg-alerta-fundo text-alerta">≈ {r.as_is.minutos} min · hipótese</span>}
+        </div>
+        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm">{r.as_is.passos.map((p) => <li key={p.id}>{p.titulo}</li>)}</ol>
+        {erros}
+      </section>
+      <section className="caixa border-pedra/40 p-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg">TO BE · com o agente</h2>
+          <span className="selo bg-pedra-fundo text-pedra-forte">{r.agente_nome ?? "governança"}</span>
+        </div>
+        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm">{r.to_be.passos.map((p) => <li key={p}>{p}</li>)}</ol>
+        <p className="mt-4 text-xs text-tinta-3">{r.to_be.nota}</p>
+      </section>
+    </div>
+  );
+}
+
+function Resultado({ roteiro, gestor }: { roteiro: Roteiro; gestor: boolean }) {
+  const r = useResultado(roteiro).data;
   if (!r) return <p className="text-tinta-3">Calculando…</p>;
   return (
     <section className="caixa space-y-4 p-6">
@@ -42,6 +83,7 @@ function Resultado({ roteiro, gestor }: { roteiro: Roteiro; gestor: boolean }) {
           Ainda não há execução deste agente no roteiro: o TO BE abaixo é <b>estimado</b> pelo desenho do agente. Execute o agente para medir.
         </p>
       )}
+      {r.fluxo && <FluxoAntesDepois fluxo={r.fluxo} />}
       {r.indicadores.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-2">
           {r.indicadores.map((i) => (
@@ -118,7 +160,8 @@ function ConsolidadoHelena() {
             {processos.map((p) => (
               <tr key={p.roteiro} className="border-b border-linha align-top">
                 <td className="py-3 pr-3"><Link to={"/roteiro/" + p.roteiro} className="font-medium hover:text-pedra-forte">{p.processo}</Link></td>
-                <td className="pr-3"><b>{num(p.as_is_min)} min</b><div><Origem texto="hipótese" /></div></td>
+                <td className="pr-3"><b>{num(p.as_is_min)} min</b><div><Origem texto={p.origem_as_is} /></div>
+                  <div className="text-xs text-alerta">{correcao(p.as_is_declarado_min, p.as_is_min, p.origem_as_is)}</div></td>
                 <td className="pr-3"><b className="text-pedra-forte">{num(p.to_be_min)} min</b><div><Origem texto={p.origem_to_be === "medido" ? "medido + conferência (hipótese)" : "estimado + conferência (hipótese)"} /></div></td>
                 <td className="pr-3 font-semibold">{p.reducao_pct == null ? "—" : Math.round(p.reducao_pct * 100) + "%"}</td>
                 <td className="pr-3">{reais(p.custo_tokens_brl)}</td>
@@ -182,25 +225,7 @@ export default function RoteiroPagina({ pessoa }: { pessoa: Persona }) {
             <h2 className="text-lg">A dor</h2>
             <p className="mt-1 text-tinta-2">{r.as_is.dor}</p>
           </section>
-          <div className="grid gap-6 lg:grid-cols-2">
-            <section className="caixa border-alerta/40 p-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg">AS IS · como é hoje</h2>
-                {r.as_is.minutos > 0 && <span className="selo bg-alerta-fundo text-alerta">≈ {r.as_is.minutos} min · hipótese</span>}
-              </div>
-              <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm">{r.as_is.passos.map((p) => <li key={p}>{p}</li>)}</ol>
-              <h3 className="mt-4 text-sm font-semibold">Erros típicos</h3>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-tinta-2">{r.as_is.erros.map((e) => <li key={e}>{e}</li>)}</ul>
-            </section>
-            <section className="caixa border-pedra/40 p-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg">TO BE · com o agente</h2>
-                <span className="selo bg-pedra-fundo text-pedra-forte">{r.agente_nome ?? "governança"}</span>
-              </div>
-              <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm">{r.to_be.passos.map((p) => <li key={p}>{p}</li>)}</ol>
-              <p className="mt-4 text-xs text-tinta-3">{r.to_be.nota}</p>
-            </section>
-          </div>
+          <Comparacao roteiro={r} />
           <section className="caixa p-6">
             <h2 className="text-lg">O que vamos medir</h2>
             <ul className="mt-2 flex flex-wrap gap-2">{r.valor.map((v) => <li key={v} className="selo bg-papel text-tinta-2">{v}</li>)}</ul>

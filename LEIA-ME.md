@@ -14,7 +14,7 @@ Precisa do **Python 3.11+** e, só na primeira vez, do **Node.js LTS** (para com
 - **Windows:** dois cliques em `iniciar.bat`.
 - **Mac/Linux:** `sh iniciar.sh`.
 
-**Atualizando de uma versão anterior (v7 ou antes):** é só rodar o script da versão nova na mesma pasta. Ele **recompila as telas** quando a versão ou o código delas mudou (por isso não abre mais as telas antigas) e **reinstala as dependências do back** quando o `backend/requirements.txt` mudou. O banco (`backend/dados`) continua valendo: a v8 só acrescenta tabelas e colunas. **Vindo da v7:** remova a extensão antiga em `chrome://extensions` e carregue a pasta `extensao` de novo (o Chrome guarda a versão antiga).
+**Atualizando de uma versão anterior (v7 ou antes):** é só rodar o script da versão nova na mesma pasta. Ele **recompila as telas** quando a versão ou o código delas mudou (por isso não abre mais as telas antigas) e **reinstala as dependências do back** quando o `backend/requirements.txt` mudou. As tabelas e colunas novas entram no banco sozinhas. **Atenção:** um banco de demonstração (`backend/dados`) semeado por uma versão antiga é **refeito ao ligar**, apagando execuções e trilha; para preservá-lo, ligue com `STONEFALCON_SEMEAR=0`. **Vindo da v7:** remova a extensão antiga em `chrome://extensions` e carregue a pasta `extensao` de novo (o Chrome guarda a versão antiga).
 
 Mensagens claras em português para o que costuma dar errado: **Python abaixo de 3.11**, **Node.js ausente** (só quando falta compilar as telas) e **porta ocupada** (outra cópia aberta; use `STONEFALCON_PORTA=8766`). Variáveis opcionais: `STONEFALCON_PORTA` (padrão 8765), `STONEFALCON_SEM_NAVEGADOR=1` e, no Windows, `STONEFALCON_SEM_PAUSA=1`.
 
@@ -35,7 +35,7 @@ cd backend && uv run pytest -q                   # sem chave nem internet
 ```
 
 ### Extensão copiloto (Chrome/Edge)
-> **Vinha da v7 (ou anterior)?** Remova a extensão antiga em `chrome://extensions` e carregue a pasta `extensao` de novo: o Chrome guarda a versão antiga até isso. Depois da troca, a página de extensões mostra **StoneFalcon 8.3** (versão 8.3.1).
+> **Vinha da v7 (ou anterior)?** Remova a extensão antiga em `chrome://extensions` e carregue a pasta `extensao` de novo: o Chrome guarda a versão antiga até isso. Depois da troca, a página de extensões mostra **StoneFalcon 8.4** (versão 8.4.0).
 
 `chrome://extensions` → Modo do desenvolvedor → **Carregar sem compactação** → pasta `extensao`. Na primeira vez abre uma tela de boas-vindas e testa a conexão com a plataforma (com diagnóstico: servidor desligado, endereço errado, demora). Depois:
 
@@ -46,7 +46,7 @@ cd backend && uv run pytest -q                   # sem chave nem internet
 
 ## Como contribuir
 
-- **Um ticket = um commit** num branch do plano (um PR por ticket também serve); os planos e os critérios de aceite ficam em [`docs/`](docs/) (o mais recente, da 8.3.1, é [PLANO-ALERTAS-TRANSBORDO.md](docs/PLANO-ALERTAS-TRANSBORDO.md); a lista completa está em [docs/AGENTS.md](docs/AGENTS.md)); o guia de trabalho é [docs/AGENTS.md](docs/AGENTS.md).
+- **Um ticket = um commit** num branch do plano (um PR por ticket também serve); os planos de trabalho e os critérios de aceite ficam só na máquina da equipe (`docs/PLANO-*.md`, fora do Git); o guia de trabalho é [docs/AGENTS.md](docs/AGENTS.md).
 - **A esteira de CI** (`.github/workflows/ci.yml`) roda em todo PR e em `main` e precisa estar verde para juntar:
   1. **Back:** `pytest` em Python 3.11 e 3.14, em modo simulado (sem chave da API).
   2. **Front:** checagem de tipos e compilação de produção (`npm run build`).
@@ -70,6 +70,38 @@ cd backend && uv run pytest -q                   # sem chave nem internet
 | Gestão financeira | Custo por execução/agente/área/modelo, economia do roteador, retorno por agente, orçamento mensal com corte, calculadora (VPL, TIR, payback) | Finanças, Calculadora · `app/finance` |
 | Agente: decisão, ferramentas, sequência/paralelo, raciocínio | Grafo de passos (paralelos rodam juntos), loop pensar → agir → observar com tool use, limites de passos e de custo, escalada segura para humano | `app/runtime` |
 | Critérios de avaliação (tempo, custo, produtividade, erros, ROI) | Painel executivo com os 5, medidos nas execuções | Painel executivo |
+
+## Novidades da 8.4
+
+Respostas ao retorno da banca. Prints em [`docs/prints/`](docs/prints/) (22 a 28).
+
+- **AS IS × TO BE em fluxograma.** O AS IS virou passos estruturados (quem, sistema, minutos, origem) e cada bloco do processo diz quais passos substitui. O desenho mostra o que continua humano, o que é novo controle e o tempo liberado: aba **Antes e depois** do processo, cartão **Medir** dos roteiros e tela de decisão.
+- **Linha de base declarada × medida.** Havendo medida, ela vale para o ROI e a tela mostra a correção. A amostra do protótipo vem do piloto (origem *simulado*); não há tela de cronometragem.
+- **Recibo de decisão.** Aba **Por quê** da execução (e link na Auditoria): entradas mascaradas, versão e hash do desenho, modelo e motivos, ferramentas e permissões, condições, aprovação. O hash entra na trilha; o recibo baixa em JSON ou é impresso.
+- **Qualidade dos retornos.** 👍/👎 de quem executou, amostra semanal de até 20 para o dono, nota por versão na Saúde (a revisão do dono pesa 2×, premissa) e a regra nova **qualidade baixa** (30% de 👎 ou mais, com pelo menos 5 avaliações; crítico a partir de 60%). Testes de sandbox e o histórico de demonstração não são avaliados.
+- **Uso e adoção.** Aba **Uso** em Finanças: ativos por semana ÷ elegíveis (cadastro fictício), meta 25% e equilíbrio 15%, execuções, custo e cota, criadores, mais usados e tempo até o primeiro agente publicado.
+- **Escada de integração.** Degrau 1 API, 2 n8n, 3 arquivo/planilha, 4 pedido humano, 5 RPA (só documentado), com risco, quem aprova e efeito na Saúde (premissas). **Pedir integração** para o que falta no catálogo.
+- **Primeiros passos.** Cartão de 5 passos no Início, com progresso lido da trilha. Os guias: [do criador](docs/GUIA-CRIADOR.md), [treinamento](docs/TREINAMENTO.md) e [integração](docs/INTEGRACAO.md).
+- **Piloto simulado e tela de decisão.** A Helena liga 3 meses de Atendimento e Prevenção a Fraudes, determinísticos e com quatro atritos (medida menor que a declarada, triagem reprovada e corrigida, planilha pelo degrau 3, só o Atendimento acima da meta de adoção). A aba **Decisão do piloto** mostra as metas de saída e recomenda por regra. **Reiniciar a demo** desfaz.
+
+**Metas de saída** (premissas), por área:
+
+| Meta | Alvo | Equilíbrio |
+|---|---|---|
+| Adoção semanal | 25% | 15% |
+| Tarefa média à mão, medida | 7 min | 6,9 min |
+| Escalada para humano (qualidade) | até 8% | sem meio-termo |
+| Dado pessoal fora dos marcadores | zero | sem meio-termo |
+
+Tudo na meta: escalar. Alguma entre o equilíbrio e a meta: estender 1 mês. Alguma abaixo: não escalar e corrigir.
+
+### Matriz de acesso da 8.4 (o que mudou)
+
+| Recurso | Quem | Regra |
+|---|---|---|
+| Aba **Decisão do piloto** e **Simular o piloto** | Helena (CoE de IA) | os demais não veem a aba (403 na API) |
+| Aba **Uso** em Finanças | todos com Finanças | CoE: empresa; quem cria: a própria área; demais: o próprio uso |
+| Avaliar um retorno | quem executou; o dono, na amostra da semana | uma avaliação por pessoa por execução |
 
 ## Novidades da 8.3.1
 
@@ -150,7 +182,7 @@ cd backend && uv run pytest -q                   # sem chave nem internet
 - **Mapa de IA** (aba só da Helena): quem criou → agentes → modelos por provedor → plugins/ferramentas → plataformas, atualizado sozinho a cada poucos segundos, com pulso por execução, filtros por área e provedor e linha do tempo.
 - **Tarefa de rotina:** o criador agenda um agente publicado (“toda segunda às 9h”) com entrada fixa; roda em nome de quem agendou, com as mesmas permissões, guardrails e orçamento; ação sensível espera a confirmação humana. Na demo, o relógio acelerado e “Rodar agora” mostram isso sem esperar.
 - **Plugin Google Sheets** (só leitura) e a **planilha fictícia local** (`/demo/planilha`, para ensaiar sem internet). O Google Sheets desenha a grade sem texto selecionável, então a extensão lê só o **endereço** da aba e a plataforma importa a versão **publicada na web**.
-- **Roteiro do pitch v7** (aba Roteiros, da Helena) e três Perguntas da Ferramenta novas. Detalhes em [ENSAIO-GERAL.md](docs/ENSAIO-GERAL.md).
+- **Roteiro do pitch v7** (aba Roteiros, da Helena) e três Perguntas da Ferramenta novas.
 
 ## Acesso por perfil e plugins (v6)
 
@@ -190,11 +222,11 @@ Na tela inicial (“Quem é você hoje?”) escolha **Iniciar roteiro**. A barra
 | **Lucas Prado** (Engenharia) | Governança sem headcount | Revisão só do risco alto, sistema fora do ar → alerta → pausa de emergência → normalização |
 | **Helena Castro** (CoE de IA) | Gestão do retorno e do custo | AS IS × TO BE consolidado, 5 critérios da banca, economia do roteador, calculadora partindo dos processos |
 
-Cada roteiro termina num cartão **AS IS × TO BE** nos 5 critérios (tempo, custo, produtividade, erros, ROI). **Cada número diz de onde vem**: *medido* (tempo do agente e custo em tokens da execução do roteiro), *estimado* (sem execução, pelo desenho do agente), *premissa* (R$ 45/h, aproveitamento, conferência humana) ou *hipótese* (o AS IS, até validarmos com a área).
+Cada roteiro inclui uma avaliação 👍/👎 e termina num cartão **AS IS × TO BE**: o fluxograma e os 5 critérios (tempo, custo, produtividade, erros, ROI). O da Helena e o pitch passam pelo piloto simulado e terminam na tela de decisão. **Cada número diz de onde vem**: *medido* (tempo do agente e custo em tokens da execução do roteiro), *estimado* (sem execução, pelo desenho do agente), *premissa* (R$ 45/h, aproveitamento, conferência humana) *hipótese* (o AS IS, até validarmos com a área) ou *simulado* (gerado pelo piloto, não é medição).
 
 **Perguntas da Ferramenta** (só da Helena): tela própria (menu, ou **Alt + B** de qualquer lugar) com 3 a 5 perguntas por persona e por tema (segurança, custo, escala, por que não um low-code genérico), cada uma com a resposta curta e o botão **Mostrar na tela**.
 
-**Roteiro do pitch de 8 a 10 minutos e checklist:** [ENSAIO-GERAL.md](docs/ENSAIO-GERAL.md). **Perfis (login simulado):** as seis personas acima; nos campos do agente ninguém digita código: lojista se escolhe pelo nome, colaborador vem como “Eu mesmo” (e o RH busca outros por nome).
+**Roteiro do pitch de 8 a 10 minutos:** na aba Roteiros, da Helena, e nas notas do apresentador do deck. **Perfis (login simulado):** as seis personas acima; nos campos do agente ninguém digita código: lojista se escolhe pelo nome, colaborador vem como “Eu mesmo” (e o RH busca outros por nome).
 
 ## Arquitetura
 
@@ -236,13 +268,20 @@ Cada roteiro termina num cartão **AS IS × TO BE** nos 5 critérios (tempo, cus
 - **Dólar:** R$ 5,52 (`docs/custos-estimados.txt`). Ajuste em `COTACAO_DOLAR`.
 - **Investimento e operação:** `docs/custos-estimados.txt` — R$ 690 mil (com 15% de contingência), módulos de integração R$ 300 mil, R$ 6,9 mil/mês de hospedagem + R$ 16 mil/mês de sustentação.
 - **Premissas nossas, a validar num piloto:** R$ 45/h, 50% do tempo liberado vira ganho real, 2 min de conferência humana por tarefa, 25% de adoção em 12 meses, 1 execução por usuário ativo por dia útil, 8% de retrabalho manual.
-- O **histórico de demonstração** é gerado pelo próprio app (marcado `demo`), não é medição.
+- O **histórico de demonstração** é gerado pelo próprio app (marcado `demo`), não é medição. O **piloto simulado** também (selo *simulado*; semente fixa).
+- **Calculadora, cenário base:** payback no mês 21, VPL de R$ 773.842 e TIR de 57,4% a.a. (conferidos na 8.4.0).
+
+## Apresentação ao board
+
+O deck tem 24 slides principais e 10 anexos (9 min 25 s, com a demo) e segue três partes: o problema, a solução com a prova e o pedido. A Big Idea abre e fecha: **“A Stone pode democratizar a IA sem descentralizar o controle”**. As falas estão nas notas do apresentador; arquivos e como regerar em [entregaveis/LEIA-ME.md](entregaveis/LEIA-ME.md).
+
+**O pedido (tranche 1, R$ 908.700 ≈ R$ 0,91 mi):** plataforma (R$ 690 mil) + 2 conectores (R$ 150 mil) + 3 meses de piloto (R$ 68,7 mil). Os 2 conectores restantes (tranche 2, R$ 150 mil) só vêm se as [metas de saída](docs/REQUIREMENTS.md#metas-de-saída-do-piloto) passarem. No cenário base: payback no mês 21, VPL de R$ 0,77 mi e TIR de 57% a.a.; a premissa é 25% de adoção e o equilíbrio é perto de 15%.
 
 ## O que foi testado e o que não foi
 
-- **701 testes automáticos** (`uv run pytest -q`): semelhança de texto e guardrails portados do v3, catálogo e permissões, runtime (paralelismo real, aprovação, retomada com o dado real, limites, escalada), Estúdio, ciclo de vida e revisão, alertas, finanças e as rotas da API. O **ensaio geral** (`tests/test_roteiros.py`) percorre os seis roteiros do início ao fim pela API (e `tests/test_pitch.py`, o roteiro do pitch v8); `tests/test_matriz_v7.py` confere a matriz de acesso da v7 para os seis perfis; `tests/test_acesso.py` confere a matriz de acesso (abas × perfis, roteiros × perfis, cada passo dos roteiros com o perfil do passo) e `tests/test_plugins.py` o marketplace.
+- **874 testes automáticos** (`uv run pytest -q`): semelhança de texto e guardrails portados do v3, catálogo e permissões, runtime (paralelismo real, aprovação, retomada com o dado real, limites, escalada), Estúdio, ciclo de vida e revisão, alertas, finanças e as rotas da API. O **ensaio geral** (`tests/test_roteiros.py`) percorre os seis roteiros do início ao fim pela API (e `tests/test_pitch.py`, o roteiro do pitch v8); `tests/test_matriz_v7.py` confere a matriz de acesso da v7 para os seis perfis; `tests/test_acesso.py` confere a matriz de acesso (abas × perfis, roteiros × perfis, cada passo dos roteiros com o perfil do passo) e `tests/test_plugins.py` o marketplace.
 - **Testado no navegador:** as telas da v4 e, na v5, os roteiros da Marina (até o helpdesk com o painel do copiloto), do Rafael (criação, revisão do Lucas, execução com confirmação e cartão AS IS × TO BE) e do Lucas (até o catálogo), o consolidado da Helena e as perguntas; na v6, o menu por perfil (Marina e Helena), a redireção de endereço sem permissão, a vitrine de plugins, a integração do Zendesk (Marina) e a do Slack no roteiro do Thiago até a criação do agente, além das capturas de tela refeitas.
-- **Não testado:** chamadas à API real da Anthropic (não havia chave neste ambiente; o formato segue o SDK oficial `anthropic` 2.8), a **extensão carregada no Chrome** (os arquivos foram checados e o painel foi testado dentro do helpdesk fictício, mas o botão flutuante, o menu do botão direito e o painel lateral nativo não foram exercitados), os roteiros de Carla, Thiago e o restante do Lucas e da Helena na interface (cobertos só pelo ensaio via API), `iniciar.bat` numa máquina limpa e o Edge. Os tempos AS IS dos roteiros são hipóteses.
+- **Não testado:** chamadas à API real da Anthropic (não havia chave neste ambiente; o formato segue o SDK oficial `anthropic` 2.8), a **extensão carregada no Chrome** (os arquivos foram checados e o painel foi testado dentro do helpdesk fictício, mas o botão flutuante, o menu do botão direito e o painel lateral nativo não foram exercitados), os roteiros de Carla, Thiago e o restante do Lucas e da Helena na interface (cobertos só pelo ensaio via API), `iniciar.bat` numa máquina limpa e o Edge. Os tempos AS IS dos roteiros são hipóteses. **Na 8.4.0**, os seis roteiros e o pitch passaram de ponta a ponta no navegador, sem chave e sem internet (os passos da extensão, que abrem fora do app, não foram conferidos).
 
 ## Protótipo x produção
 

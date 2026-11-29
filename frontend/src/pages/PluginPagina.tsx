@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { api, type ConsolidadoPlugin, type JanelaPlugin, type PedidoPlugin, type Persona, type Plugin } from "../api/cliente";
 import ArquivosPlugin from "../components/ArquivosPlugin";
+import { FichaDegrau } from "../components/Degrau";
 import { COR_SAUDE, NOME_SAUDE, ms, reais } from "../components/formato";
 import { AcoesPlugin, CartaoPedidoPlugin, classeSelo, COR_ESTADO_PLUGIN, IconeCategoria, NOME_ESTADO_PLUGIN, SeloDoPlugin } from "../components/Plugin";
 
@@ -183,6 +184,7 @@ export default function PluginPagina({ pessoa }: { pessoa: Persona }) {
             <span className={"selo " + classeSelo(p.classificacao)}>{p.classificacao}</span>
           </div>
           <p className="mt-1 text-tinta-2">{p.categoria_nome} · {p.descricao}</p>
+          <div className="mt-2"><FichaDegrau d={p.degrau} /></div>
           <p className={"mt-1 text-sm " + (p.vale_para_minha_area ? "text-pedra-forte" : "text-tinta-3")}>
             {p.vale_para_minha_area ? "✓ Vale para a sua área" : "✕ Não é homologado para a sua área"} · áreas: {p.areas_nomes.join(", ")}
           </p>

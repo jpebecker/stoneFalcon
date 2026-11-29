@@ -9,6 +9,7 @@ import { usePreenche } from "../roteiro/estado";
 import { quando } from "../components/formato";
 import { AcoesPlugin, classeSelo, COR_ESTADO_PLUGIN, IconeCategoria, NOME_ESTADO_PLUGIN, SeloDoPlugin } from "../components/Plugin";
 import Vazio from "../components/falcao/Vazio";
+import SeloDegrau from "../components/Degrau";
 
 const NOME_ESTADO_INTERNO: Record<PedidoPluginInterno["estado"], string> = {
   aguardando_analista: "aguardando a analista de IA", aguardando_seguranca: "aguardando a Segurança", aprovado: "aprovado",
@@ -38,7 +39,7 @@ function DecidirPedido({ x }: { x: PedidoPluginInterno }) {
         </div>
         <div>
           <h4 className="text-sm font-semibold">Especificação interna proposta</h4>
-          <p className="text-xs text-tinta-3">{x.spec.nome} · {x.areas.join(", ")} · dado {x.classificacao}</p>
+          <p className="text-xs text-tinta-3">{x.spec.nome} · {x.areas.join(", ")} · dado {x.classificacao} · integração no degrau {x.spec.degrau}</p>
           <ul className="mt-1 space-y-0.5 text-sm text-tinta-2">{x.spec.ferramentas.map((f) => <li key={f.id}>• {f.nome} <span className="text-xs text-tinta-3">({f.acao})</span></li>)}</ul>
           {n && <p className="mt-2 text-xs text-tinta-2">Comprar {reais(n.custo_3_anos_comprar_brl)} × construir {reais(n.custo_3_anos_construir_brl)} em 3 anos → tende a compensar <b>{n.recomendacao}</b></p>}
         </div>
@@ -136,6 +137,7 @@ export default function Plugins({ pessoa }: { pessoa: Persona }) {
             <div className="mt-3 flex flex-wrap items-center gap-1.5">
               <span className={"selo " + classeSelo(p.classificacao)}>{p.classificacao}</span>
               <span className={"selo " + COR_ESTADO_PLUGIN[p.estado]}>{NOME_ESTADO_PLUGIN[p.estado]}</span>
+              <SeloDegrau d={p.degrau} />
               {p.sensivel && <span className="selo bg-alerta-fundo text-alerta">integrar pede aprovação</span>}
             </div>
             <p className="mt-2 text-xs text-tinta-3">Áreas: {p.areas_nomes.join(", ")}</p>

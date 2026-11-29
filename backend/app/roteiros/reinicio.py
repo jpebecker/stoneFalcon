@@ -10,6 +10,7 @@ from ..llm import balanceador
 from ..core.identidade import PERSONAS
 from ..plugins import servico as plugins
 from ..runtime import motor
+from ..seed import selo
 from ..seed.demo import semear
 from ..tools import dados_ficticios, executor
 from .catalogo import ROTEIROS
@@ -57,4 +58,5 @@ def reiniciar(s: Session | None = None, roteiro_id: str | None = None) -> dict:
         semear(nova, sem=roteiro.sem if roteiro else frozenset(), alertas=roteiro is None, origem=roteiro.id if roteiro else None)
         if roteiro and roteiro.preparar:
             PREPARAR[roteiro.preparar](nova)
+            selo.marcar_base(nova)   # o que o preparo do roteiro fez também não é ação de quem vai usar
     return {"ok": True, "roteiro": roteiro.id if roteiro else None}
