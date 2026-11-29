@@ -57,7 +57,7 @@ Regras para quem executa:
 | A02 | Big Idea, storyboard e títulos-conclusão | A01 | done |
 | A03 | Referências de mercado verificadas | A01 | done |
 | A04 | Fluxos AS IS × TO BE nos slides de caso | A02 | done |
-| A05 | Precificação explicada em cascata | A02 | todo |
+| A05 | Precificação explicada em cascata | A02 | done |
 | A06 | Payback redesenhado (foco no base) | A02 | todo |
 | A07 | Valor potencial com números | A02 | todo |
 | A08 | Arquitetura em tabela de blocos | A02 | todo |
@@ -190,12 +190,16 @@ final apareciam sem ponte. Uma linha por degrau do porquê: quem, quantos meses,
 
 **Bloqueado por:** A02
 
-**Status:** todo
+**Status:** done
 
-- [ ] Novas células na aba "Resumo para slides" apontando para as fórmulas acima (sem digitar valor), e `N()` para cada número.
-- [ ] Se uma premissa mudar na planilha, a cascata muda sozinha ao regerar (`recalcular.py` → `exportar_resumo.py` → `gerar_apresentacao.js`).
-- [ ] `testar_consistencia.py` confere a soma da cascata = `piloto_tranche1`.
-- [ ] Título-conclusão (ex.: "O pedido paga o time que constrói e 3 meses de prova; o resto só vem com as metas").
+- [x] Novas células na aba "Resumo para slides" apontando para as fórmulas acima (sem digitar valor), e `N()` para cada número.
+- [x] Se uma premissa mudar na planilha, a cascata muda sozinha ao regerar (`recalcular.py` → `exportar_resumo.py` → `gerar_apresentacao.js`).
+- [x] `testar_consistencia.py` confere a soma da cascata = `piloto_tranche1`.
+- [x] Título-conclusão (ex.: "O pedido paga o time que constrói e 3 meses de prova; o resto só vem com as metas").
+
+Notas da execução: o título é o do storyboard ("O pedido paga a construção e 3 meses de prova"). O slide de custo em
+36 meses foi para o Anexo H. Os rótulos do slide saem de células novas no fim da aba "Resumo para slides".
+`testar_consistencia.py` agora tolera o Excel recusar o `Quit` depois de salvar a cópia.
 
 # A06: Payback redesenhado (foco no base)
 

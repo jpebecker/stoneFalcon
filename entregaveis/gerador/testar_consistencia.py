@@ -61,6 +61,15 @@ def conferir(wb, rotulo: str) -> list[str]:
         print("  %-12s %-12s payback %-12s VPL R$ %12s  TIR %7s  | calculadora: %s, R$ %s, %s" % (
             rotulo, nome, pay or "não se paga", "{:,.0f}".format(vpl), "{:.1%}".format(tir) if not isinstance(tir, str) else tir,
             r["payback_mes"], "{:,.0f}".format(r["vpl"]), r["tir_anual"]))
+    # a cascata do slide do pedido fecha na tranche 1 e reconcilia com o investimento total
+    wr = wb["Resumo para slides"]
+    res = {wr["A%d" % r].value: wr["C%d" % r].value for r in range(5, wr.max_row + 1)}
+    soma = res["investimento_inicial"] + res["piloto_conectores"] + res["piloto_operacao"]
+    if abs(soma - res["piloto_tranche1"]) > TOL:
+        falhas.append("%s/cascata: %.2f × tranche 1 %.2f" % (rotulo, soma, res["piloto_tranche1"]))
+    total = res["investimento_inicial"] + res["piloto_conectores"] + res["piloto_tranche2"]
+    if abs(total - res["investimento_total"]) > TOL:
+        falhas.append("%s/cascata: plataforma + conectores %.2f × investimento total %.2f" % (rotulo, total, res["investimento_total"]))
     # a aba Fluxo de caixa (cenário em uso) também precisa bater
     f = wb["Fluxo de caixa"]
     ativo = wb["Premissas"]["D4"].value
@@ -87,7 +96,10 @@ def recalcular(caminho: Path, mudancas: dict[str, object]) -> None:
         wb.Save()
         wb.Close(False)
     finally:
-        xl.Quit()
+        try:
+            xl.Quit()
+        except Exception as e:   # a planilha já foi salva e fechada; o Excel às vezes recusa o Quit e sai sozinho
+            print("  aviso: o Excel recusou o Quit (%s)" % e)
 
 
 def main() -> int:

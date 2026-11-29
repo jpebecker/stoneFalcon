@@ -2,9 +2,8 @@
 
 **Estado:** aprovado em 28/11/2026 e aplicado no gerador (ver [`PLANO-SLIDES-PILOTO.md`](PLANO-SLIDES-PILOTO.md)).
 
-**Enquanto os outros tickets não entram:** o deck tem 19 slides principais e 7 min 35 s de notas. O slide 18 desta
-tabela ainda mostra o custo em 36 meses, com o título "A operação pesa mais que os tokens no custo total". O A05
-troca pela cascata, com o título da tabela, e leva o custo para os anexos.
+**Enquanto os outros tickets não entram:** o deck tem 19 slides principais e 7 min 35 s de notas. O A05 já entrou: o
+slide 18 desta tabela é a cascata do pedido, e o custo em 36 meses está no Anexo H.
 
 ## Contexto
 

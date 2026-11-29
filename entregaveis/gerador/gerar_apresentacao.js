@@ -28,6 +28,7 @@ const br = (v, d = 0) => v.toLocaleString("pt-BR", { minimumFractionDigits: d, m
 const F = {
   mi: (v) => (v < 0 ? "−" : "") + "R$ " + br(Math.abs(v) / 1e6, 2) + " mi",
   mil: (v) => "R$ " + br(v / 1e3, v < 1e5 ? 1 : 0) + " mil",
+  mil1: (v) => "R$ " + br(v / 1e3, v % 1000 ? 1 : 0) + " mil",   // parcelas que precisam somar à vista
   brl4: (v) => "R$ " + br(v, 3),
   brl2: (v) => "R$ " + br(v, 2),
   pct: (v) => br(v * 100, 0) + "%",
@@ -100,7 +101,7 @@ pres.defineSlideMaster({
 });
 
 const TOTAL = 19;      // slides principais (ordem em docs/STORYBOARD.md; sobe quando A03–A10 entrarem)
-const N_ANEXOS = 7;    // numerados à parte (A1…), fora da contagem principal
+const N_ANEXOS = 8;    // numerados à parte (A1…), fora da contagem principal
 function novo(master, secao, titulo) {
   slideAtual += 1;
   const s = pres.addSlide({ masterName: master, sectionTitle: secao });
@@ -422,30 +423,36 @@ pres.addSection({ title: "Controle" });
 }
 
 pres.addSection({ title: "Pedido" });
-// Recorte financeiro 1: quanto custa
+// Recorte financeiro 1: o pedido em cascata (A05)
 {
-  const s = novo("CONTEUDO", "Pedido", "A operação pesa mais que os tokens no custo total");
-  const stats = [
-    [N("investimento_total", "mi"), "investimento: " + N("investimento_inicial", "mil") + " de plataforma + " + N("modulos", "mil") + " de conectores", C.text2],
-    [N("custo_fixo", "mil"), "por mês de operação (hospedagem + time de sustentação)", C.text2],
-    [N("tokens_min", "pct") + "–" + N("tokens_max", "pct"), "do custo total em 36 meses vai para tokens", C.accent1],
-    ["−" + N("economia_roteador", "pct"), "de custo de tokens com o roteador, contra mandar tudo ao Sonnet", C.accent2]];
-  stats.forEach(([v, d, cor], i) => {
-    const x = 0.6 + i * 3.08;
-    cartao(s, x, 1.6, 2.86, 1.85, C.background2, "stat" + i);
-    txt(s, v, { x: x + 0.2, y: 1.72, w: 2.5, h: 0.75, fontSize: 30, bold: true, color: cor });
-    txt(s, d, { x: x + 0.2, y: 2.5, w: 2.5, h: 0.9, fontSize: 13, color: C.accent3 });
+  const s = novo("CONTEUDO", "Pedido", () => "O pedido paga a construção e " + N("piloto_meses", "num") + " meses de prova");
+  const v = R.numeros;
+  const [p, c, o, t1, t2] = [v.investimento_inicial, v.piloto_conectores, v.piloto_operacao, v.piloto_tranche1, v.piloto_tranche2];
+  const conectores = N("piloto_modulos", "num"), meses = N("piloto_meses", "num");
+  const degraus = [   // nome, valor no topo da barra, topo, o porquê
+    ["Plataforma", N("investimento_inicial", "mil1"), p,
+      N("equipe_devs", "num") + " devs, " + N("equipe_gp", "num") + " GP e " + N("equipe_qa", "num") + " QA por " + N("projeto_meses", "num") + " meses, com " + N("contingencia", "pct") + " de contingência: a plataforma implantada"],
+    [conectores + " conectores", "+ " + N("piloto_conectores", "mil1"), p + c, "Atendimento e Risco ligados aos sistemas antes do piloto"],
+    [meses + " meses de piloto", "+ " + N("piloto_operacao", "mil1"), t1, "Hospedagem e sustentação, a " + N("custo_fixo", "mil") + " por mês"],
+    ["Tranche 1: o pedido", N("piloto_tranche1", "mil1"), t1, "O que o board aprova agora: construir e provar"],
+    ["Tranche 2", "+ " + N("piloto_tranche2", "mil1"), t1 + t2, "Os " + N("modulos_restantes", "num") + " conectores restantes, só se as metas passarem"]];
+  // área de plotagem fixa (layout 0–1 e eixo com máximo definido): os valores caem em cima das barras
+  const g = { x: 0.6, y: 1.45, w: 12.1, h: 3.7 }, maximo = (t1 + t2) * 1.15, plot = 0.88, col = g.w / degraus.length;
+  const labels = degraus.map((d) => d[0]);
+  s.addChart(pres.charts.BAR, [["apoio", [0, p, p + c, 0, t1]], ["degrau", [p, c, o, 0, 0]], ["pedido", [0, 0, 0, t1, 0]], ["depois", [0, 0, 0, 0, t2]]]
+    .map(([name, values]) => ({ name, labels, values })), { ...g, ...eixo, barDir: "col", barGrouping: "stacked", barGapWidthPct: 55,
+    chartColors: [HEX.branco, HEX.pedra, HEX.falcao, "C3CBC6"], showLegend: false, showTitle: false, valAxisHidden: true,
+    valGridLine: { style: "none" }, valAxisMinVal: 0, valAxisMaxVal: maximo, catAxisLabelFontSize: 13, layout: { x: 0, y: 0, w: 1, h: plot },
+    altText: "Cascata do pedido: " + degraus.map((d) => d[0] + " " + d[1]).join("; ") });
+  degraus.forEach(([, valor, topo, porque], i) => {
+    const x = g.x + i * col;
+    txt(s, valor, { x, y: g.y + g.h * plot * (1 - topo / maximo) - 0.4, w: col, h: 0.35, fontSize: 18, bold: true, align: "center",
+      color: i === 3 ? C.accent2 : i === 4 ? C.accent3 : C.text2 });
+    txt(s, porque, { x: x + 0.15, y: 5.3, w: col - 0.3, h: 0.95, fontSize: 13, align: "center", color: i === 3 ? C.text1 : C.accent3, bold: i === 3 });
   });
-  const g2 = R.g2;
-  const nomes = g2[0].slice(1);
-  s.addChart(pres.charts.BAR, g2.slice(1).map((l) => ({ name: l[0], labels: nomes, values: l.slice(1).map((v) => v / 1e6) })), {
-    x: 0.6, y: 3.7, w: 7.4, h: 3.15, barDir: "col", barGrouping: "stacked", chartColors: [HEX.pedraForte, HEX.cinzaClaro, HEX.falcao],
-    showTitle: true, title: "Custo total em 36 meses por cenário (R$ mi)", showLegend: true, legendPos: "r",
-    valAxisLabelFormatCode: "0.0", valAxisMinVal: 0, ...eixo });
-  txt(s, [{ text: "Custo por execução: ", options: { bold: true } }, { text: N("cpe_modelado", "brl4") + " modelado nos agentes da demo; a análise usa " + N("cpe_premissa", "brl4") + ".\n\n" },
-    { text: "Leitura: ", options: { bold: true, color: C.accent2 } }, { text: "o preço do modelo quase não mexe no resultado. Quem decide é a adoção e o valor de cada tarefa." }],
-    { x: 8.4, y: 3.95, w: 4.3, h: 2.8, fontSize: 15 });
-  s.addNotes("[0:30] O investimento é de " + N("investimento_inicial", "mil") + " de plataforma, com 15% de contingência, mais " + N("modulos", "mil") + " em quatro conectores. A operação custa " + N("custo_fixo", "mil") + " por mês. Tokens vão de " + N("tokens_min", "pct") + " a " + N("tokens_max", "pct") + " do custo total. Se perguntarem: os R$ 8,5 mil/mês do documento de custos aparecem convertendo pelo euro; com o dólar, R$ 7,7 mil (aba Tokens).");
+  txt(s, "Plataforma + " + N("modulos_qtd", "num") + " conectores somam " + N("investimento_total", "mi") + ". O pedido leva " + conectores + " deles e inclui a operação do piloto.",
+    { x: 0.6, y: 6.45, w: 12.1, h: 0.35, fontSize: 14, bold: true, color: C.text2 });
+  s.addNotes("[0:30] Pedimos " + N("piloto_tranche1", "mi") + ". São " + N("investimento_inicial", "mil") + " para o time construir a plataforma, " + N("piloto_conectores", "mil") + " em " + conectores + " conectores e " + N("piloto_operacao", "mil") + " para operar o piloto. Os outros " + N("piloto_tranche2", "mil") + " só saem se as metas passarem.");
 }
 
 // Recorte financeiro 2: quando se paga
@@ -548,7 +555,7 @@ pres.addSection({ title: "Pedido" });
   s.addNotes("[0:05] Obrigado. Vamos às perguntas.");
 }
 
-// ---------- Anexos (A, B, C; depois D, E, F) ----------
+// ---------- Anexos (A, B, C; depois D a H) ----------
 pres.addSection({ title: "Anexos" });
 {
   const s = novo("CONTEUDO", "Anexos", "Anexo A · O cenário base parte destas premissas");
@@ -672,6 +679,32 @@ pres.addSection({ title: "Anexos" });
   s.addImage({ path: path.join(TELAS, "fluxo-suporte.png"), x: 0.67, y: 1.5, w: 10.3, h: 10.3 * 381 / 730, altText: "Fluxo do suporte: erro relatado no Teams, contexto coletado, chamado no Jira; correção automatizável só com aprovação humana, senão o suporte trata; ao funcionar, encerra no Jira e notifica" });
   txt(s, "Alterações de acesso dependem de autorização e aprovação humana.", { x: 11.15, y: 5.55, w: 1.75, h: 1.2, fontSize: 13, bold: true, color: C.accent2 });
   s.addNotes("Anexo para perguntas. Fluxo proposto, não implementado no protótipo: mudança de acesso só com autorização e aprovação humana.");
+}
+
+// Anexo H: custo em 36 meses
+{
+  const s = novo("CONTEUDO", "Anexos", "Anexo H · A operação pesa mais que os tokens no custo total");
+  const stats = [
+    [N("investimento_total", "mi"), "investimento: " + N("investimento_inicial", "mil") + " de plataforma + " + N("modulos", "mil") + " de conectores", C.text2],
+    [N("custo_fixo", "mil"), "por mês de operação (hospedagem + time de sustentação)", C.text2],
+    [N("tokens_min", "pct") + "–" + N("tokens_max", "pct"), "do custo total em 36 meses vai para tokens", C.accent1],
+    ["−" + N("economia_roteador", "pct"), "de custo de tokens com o roteador, contra mandar tudo ao Sonnet", C.accent2]];
+  stats.forEach(([v, d, cor], i) => {
+    const x = 0.6 + i * 3.08;
+    cartao(s, x, 1.6, 2.86, 1.85, C.background2, "stat" + i);
+    txt(s, v, { x: x + 0.2, y: 1.72, w: 2.5, h: 0.75, fontSize: 30, bold: true, color: cor });
+    txt(s, d, { x: x + 0.2, y: 2.5, w: 2.5, h: 0.9, fontSize: 13, color: C.accent3 });
+  });
+  const g2 = R.g2;
+  const nomes = g2[0].slice(1);
+  s.addChart(pres.charts.BAR, g2.slice(1).map((l) => ({ name: l[0], labels: nomes, values: l.slice(1).map((v) => v / 1e6) })), {
+    x: 0.6, y: 3.7, w: 7.4, h: 3.15, barDir: "col", barGrouping: "stacked", chartColors: [HEX.pedraForte, HEX.cinzaClaro, HEX.falcao],
+    showTitle: true, title: "Custo total em 36 meses por cenário (R$ mi)", showLegend: true, legendPos: "r",
+    valAxisLabelFormatCode: "0.0", valAxisMinVal: 0, ...eixo });
+  txt(s, [{ text: "Custo por execução: ", options: { bold: true } }, { text: N("cpe_modelado", "brl4") + " modelado nos agentes da demo; a análise usa " + N("cpe_premissa", "brl4") + ".\n\n" },
+    { text: "Leitura: ", options: { bold: true, color: C.accent2 } }, { text: "o preço do modelo quase não mexe no resultado. Quem decide é a adoção e o valor de cada tarefa." }],
+    { x: 8.4, y: 3.95, w: 4.3, h: 2.8, fontSize: 15 });
+  s.addNotes("Anexo para perguntas. O investimento é de " + N("investimento_inicial", "mil") + " de plataforma, com 15% de contingência, mais " + N("modulos", "mil") + " em quatro conectores. A operação custa " + N("custo_fixo", "mil") + " por mês. Tokens vão de " + N("tokens_min", "pct") + " a " + N("tokens_max", "pct") + " do custo total. Se perguntarem: os R$ 8,5 mil/mês do documento de custos aparecem convertendo pelo euro; com o dólar, R$ 7,7 mil (aba Tokens).");
 }
 
 // ---------- gravar ----------

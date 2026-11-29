@@ -28,15 +28,23 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 | 10 | 5,8 | Resposta a dúvidas de lojistas: delta_min | fluxos.json: marina.fluxo.delta_min | estimado (agente) + hipótese (conferência humana) |
 | 10 | 81% | Tempo liberado | fluxos.json: marina.fluxo.delta_pct | estimado (agente) + hipótese (conferência humana) |
 | 12 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
-| 14 | R$ 0,99 mi | Investimento total | Resumo para slides!C7 | Motor (Base) |
+| 14 | 3 | Duração do piloto (meses) | Resumo para slides!C32 | Premissas |
+| 14 | 2 | Cascata: conectores entregues antes do piloto | Resumo para slides!C49 | Premissas |
 | 14 | R$ 690 mil | Investimento inicial (desenvolvimento + implantação + 15%) | Resumo para slides!C5 | Investimento (CAPEX)!D14 |
-| 14 | R$ 300 mil | Módulos de integração (4 conectores) | Resumo para slides!C6 | Investimento (CAPEX)!E24 |
+| 14 | 3 | Cascata: desenvolvedores | Resumo para slides!C44 | Premissas |
+| 14 | 1 | Cascata: gerentes de projeto | Resumo para slides!C45 | Premissas |
+| 14 | 1 | Cascata: analistas de qualidade | Resumo para slides!C46 | Premissas |
+| 14 | 5 | Cascata: meses de desenvolvimento + implantação | Resumo para slides!C47 | Premissas |
+| 14 | 15% | Cascata: contingência sobre o desenvolvimento | Resumo para slides!C48 | Premissas |
+| 14 | R$ 150 mil | Cascata: conectores antes do piloto | Resumo para slides!C41 | Investimento (CAPEX)!E32 (parcela) |
+| 14 | R$ 68,7 mil | Cascata: operação durante o piloto | Resumo para slides!C42 | Investimento (CAPEX)!E32 (parcela) |
 | 14 | R$ 22,9 mil | Operação mensal (hospedagem + sustentação) | Resumo para slides!C8 | Operação (OPEX)!C10 |
-| 14 | 1% | Tokens no custo total: menor entre os cenários | Resumo para slides!C11 | Cenários (linha 20) |
-| 14 | 4% | Tokens no custo total: maior entre os cenários | Resumo para slides!C12 | Cenários (linha 20) |
-| 14 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
-| 14 | R$ 0,017 | Custo de tokens por execução: modelado (agentes da demo) | Resumo para slides!C10 | Tokens!D40 |
-| 14 | R$ 0,030 | Custo de tokens por execução: premissa do Base | Resumo para slides!C9 | Premissas |
+| 14 | R$ 908,7 mil | Pedido: tranche 1 (plataforma + 2 conectores + piloto) | Resumo para slides!C31 | Investimento (CAPEX)!E32 |
+| 14 | R$ 150 mil | Tranche 2: conectores restantes | Resumo para slides!C43 | Investimento (CAPEX)!E33 |
+| 14 | 2 | Cascata: conectores da tranche 2 | Resumo para slides!C51 | Premissas |
+| 14 | 4 | Cascata: conectores no pacote | Resumo para slides!C50 | Premissas |
+| 14 | R$ 0,99 mi | Investimento total | Resumo para slides!C7 | Motor (Base) |
+| 14 | R$ 0,91 mi | Pedido: tranche 1 (plataforma + 2 conectores + piloto) | Resumo para slides!C31 | Investimento (CAPEX)!E32 |
 | 15 | mês 21 | Payback do cenário Base (mês) | Resumo para slides!C14 | Cenários!B13 |
 | 15 | R$ 0,77 mi | VPL do cenário Base (36 meses, 12% a.a.) | Resumo para slides!C15 | Cenários!B14 |
 | 15 | 57% | TIR anual do cenário Base | Resumo para slides!C16 | Cenários!B15 |
@@ -73,5 +81,14 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 | 24 | R$ 0,53 | Copilot Studio: custo por execução | Resumo para slides!C30 | Construir × comprar!C6 |
 | 24 | 31× | múltiplo | derivado de Resumo para slides!C30, Resumo para slides!C10 | conta simples no slide |
 | 24 | 1,5× | Volume em que construir empata com o Copilot (× o Base) | Resumo para slides!C29 | Construir × comprar!C17 |
+| 27 | R$ 0,99 mi | Investimento total | Resumo para slides!C7 | Motor (Base) |
+| 27 | R$ 690 mil | Investimento inicial (desenvolvimento + implantação + 15%) | Resumo para slides!C5 | Investimento (CAPEX)!D14 |
+| 27 | R$ 300 mil | Módulos de integração (4 conectores) | Resumo para slides!C6 | Investimento (CAPEX)!E24 |
+| 27 | R$ 22,9 mil | Operação mensal (hospedagem + sustentação) | Resumo para slides!C8 | Operação (OPEX)!C10 |
+| 27 | 1% | Tokens no custo total: menor entre os cenários | Resumo para slides!C11 | Cenários (linha 20) |
+| 27 | 4% | Tokens no custo total: maior entre os cenários | Resumo para slides!C12 | Cenários (linha 20) |
+| 27 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
+| 27 | R$ 0,017 | Custo de tokens por execução: modelado (agentes da demo) | Resumo para slides!C10 | Tokens!D40 |
+| 27 | R$ 0,030 | Custo de tokens por execução: premissa do Base | Resumo para slides!C9 | Premissas |
 
 Os 5 indicadores aparecem no slide 12 com os nomes exatos dos critérios: Tempo de execução, Custo operacional, Produtividade, Taxa de erros e ROI.
