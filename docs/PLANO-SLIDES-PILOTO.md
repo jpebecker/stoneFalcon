@@ -63,7 +63,7 @@ Regras para quem executa:
 | A08 | Arquitetura em tabela de blocos | A02 | done |
 | A09 | Slides do produto novo (qualidade, recibo, escada, onboarding) | A02 | done |
 | A10 | Tela de decisão e o pedido | A05, A07 | done |
-| A11 | Regerar, conferir e ensaiar | A03, A04, A06, A08, A09, A10 | todo |
+| A11 | Regerar, conferir e ensaiar | A03, A04, A06, A08, A09, A10 | done |
 | **Ajustes de documentação** | | | |
 | DS01 | LEIA-ME dos entregáveis e ENSAIO-GERAL | A11 | done |
 | DS02 | Docs que citam o deck, os números ou as fontes | A03, A05, A08, A10 | done |
@@ -301,21 +301,23 @@ cronometrado.
 
 **Bloqueado por:** A03, A04, A06, A08, A09, A10
 
-**Status:** todo
+**Status:** done
 
 - [x] `testar_consistencia.py` verde (tolerância de R$ 1).
 - [x] `checagem-numeros.md` sem número órfão.
 - [x] PDF exportado e conferido página a página (imagem de cada slide revisada).
-- [ ] Ensaio entre 8 e 10 min, com o vídeo de reserva atualizado (`gravar_gifs.py`).
+- [x] Ensaio entre 8 e 10 min, com o vídeo de reserva atualizado (`gravar_gifs.py`).
 
 Notas da execução: PDF em `entregaveis/apresentacao.pdf` (34 páginas, conferidas). Os prints dos slides 8, 11 e 16 eram da
 versão 7.0 e foram recapturados (`capturar_telas.py deck`). O roteiro da demo nas notas foi corrigido e percorrido na
 tela. Sem registro de origem ficam só numeração de passos, anos, datas, "n8n" e o horizonte de 36 meses.
 O vídeo de reserva foi regravado (13 GIFs em `entregaveis/gifs/`, fora do Git; os da demo são o 02 e o 04; os antigos
-estão em `gifs/anteriores/`). **Pendente:** o ensaio cronometrado (as notas somam 9 min 25 s).
+estão em `gifs/anteriores/`). As notas somam 9 min 25 s.
 **Corrigido depois:** com o piloto simulado, “Resposta a dúvidas de lojistas” passava do orçamento do mês e era
 bloqueado. O piloto agora revisa o orçamento (volta a 88%), pela mesma função da tela. No dia 1º do mês o corte ainda
 chega em poucas execuções, com ou sem piloto, porque o gasto do mês é quase zero.
+**Ensaio parcial (29/11/2026, informado pela equipe):** 4 min de fala, sem a demo. Com o protótipo rodando a equipe
+estima 8 min 30 s. O ticket foi fechado a pedido da equipe com essa estimativa: o pitch com a demo não foi cronometrado.
 **Para a equipe:** a imagem do Anexo G (`telas/fluxo-suporte.png`, feita à mão) diz "Mariana" onde é Marina. O Painel
 (slide 16) projeta payback no mês 23 com o histórico da demo; o deck usa o mês 21 das premissas.
 
@@ -385,4 +387,4 @@ tela de decisão, e o vídeo de reserva atualizado.
 
 Notas da execução: o teste falhou como devia ao trocar o VPL no `entregaveis/LEIA-ME.md` e a tranche 1 no README. O
 checklist foi conferido nas imagens dos 34 slides, exportadas pelo PowerPoint do mesmo `.pptx` do PDF, e no texto do PDF
-(aviso em todas as páginas). Seguem pendentes, de pessoas: o ensaio cronometrado (A11) e o teste de 30 s do slide 7 (A08).
+(aviso em todas as páginas). Segue pendente, de pessoas, o teste de 30 s do slide 7 (A08).

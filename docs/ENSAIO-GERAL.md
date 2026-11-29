@@ -216,7 +216,7 @@ O tempo acima é uma **estimativa por contagem de palavras e cliques** (a fala c
 
 ## 5. O que o ensaio não cobre
 
-- Os 9 min 25 s são a soma das notas: o pitch ainda não foi cronometrado ao vivo.
+- Os 9 min 25 s são a soma das notas. No ensaio de 29/11/2026 a fala sem a demo levou 4 min; com a demo a equipe estima 8 min 30 s, ainda sem cronometrar.
 - A extensão no Chrome e no Edge **não foi exercitada nesta máquina por teste automático**: os arquivos foram checados (sintaxe e manifesto), e o painel foi testado no helpdesk fictício. Carregue-a uma vez antes de apresentar.
 - Chamadas à API real da Anthropic (não havia chave).
 - Os tempos AS IS continuam hipóteses: validar com pessoas da área é a pendência número um antes do pitch.

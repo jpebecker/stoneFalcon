@@ -82,7 +82,7 @@ O PDF é exportado do PowerPoint. O vídeo de reserva usa outras dependências (
 
 ## Falta fazer (pessoas)
 
-- Ensaio cronometrado (as notas somam 9 min 25 s).
+- Cronometrar o pitch com a demo ao vivo (a equipe estima 8 min 30 s; a fala sem a demo levou 4 min; as notas somam 9 min 25 s).
 - Teste de 30 s do slide 7 com alguém sem formação técnica.
 - Revisão das premissas com a equipe (F8.6).
 - Corrigir o nome na imagem do Anexo G.
