@@ -12,3 +12,7 @@ dist/
 entregaveis/gifs/
 entregaveis/apresentacao-banca-2026-11.pdf
 entregaveis/gerador/gravar_gifs.py
+
+# Fotos da equipe e o deck que as contem ficam fora do Git
+entregaveis/telas/equipe/
+entregaveis/apresentacao-com-fotos.pptx

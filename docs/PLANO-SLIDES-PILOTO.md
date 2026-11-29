@@ -53,7 +53,7 @@ Regras para quem executa:
 | # | Ticket | Bloqueado por | Status |
 |---|---|---|---|
 | **Slides** | | | |
-| A01 | Deck final como linha de base do gerador | plano do piloto `done` | todo |
+| A01 | Deck final como linha de base do gerador | plano do piloto `done` | done |
 | A02 | Big Idea, storyboard e títulos-conclusão | A01 | todo |
 | A03 | Referências de mercado verificadas | A01 | todo |
 | A04 | Fluxos AS IS × TO BE nos slides de caso | A02 | todo |
@@ -99,13 +99,18 @@ S11. Corrigir o contador de páginas (o final mostrava "/21" em 25 págs.).
 
 **Bloqueado por:** plano do piloto `done` (S11 e D04).
 
-**Status:** todo
+**Status:** done
 
 - [x] PDF final guardado em `entregaveis/apresentacao-banca-2026-11.pdf` (decisão da equipe: o slide de equipe e os nomes dos integrantes são públicos, como crédito de quem desenvolveu o projeto).
-- [ ] Slide "Equipe PinkFalcon" (nomes e cursos) mantido no deck gerado.
-- [ ] Deck gerado tem a mesma ordem e os mesmos textos do final, antes de qualquer mudança de conteúdo (diff de texto slide a slide).
-- [ ] Todo número continua passando por `N()`; `checagem-numeros.md` regenerado.
-- [ ] Contador "n/total" correto, anexos fora da contagem principal.
+- [x] Slide "Equipe PinkFalcon" (nomes e cursos) mantido no deck gerado.
+- [x] Deck gerado tem a mesma ordem e os mesmos textos do final, antes de qualquer mudança de conteúdo (diff de texto slide a slide).
+- [x] Todo número continua passando por `N()`; `checagem-numeros.md` regenerado.
+- [x] Contador "n/total" correto, anexos fora da contagem principal.
+
+Notas da execução: no slide do tornado, os nomes das premissas vêm da planilha (a lista digitada no PDF não batia
+com as barras). "Custo comparado no slide 11" foi mantido como no final, mas a comparação está no slide 15
+(acertar em A02). As fotos da equipe ficam fora do Git: o `apresentacao.pptx` versionado mostra as iniciais. A versão
+com fotos sai com `node gerar_apresentacao.js --com-fotos` (lê `entregaveis/telas/equipe/`).
 
 # A02: Big Idea, storyboard e títulos-conclusão
 
