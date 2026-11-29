@@ -30,6 +30,18 @@ O pedido (tranche 1) é de **R$ 0,91 mi**: plataforma (R$ 690 mil) + 2 conectore
 Outros cenários: base com dados simulados ("Base medido" na planilha), mês 17; otimista, mês 11; **conservador, não se paga em 36 meses** (Anexo I).
 A operação pesa mais que os tokens, que são 1% a 4% do custo total; o roteador corta 70% do custo de tokens no mix de agentes da demo.
 
+## Fontes
+
+Referências de mercado do slide 4, abertas nas páginas originais e conferidas em **28/11/2026** (também no Anexo B):
+
+| No slide | Fonte | Publicado em |
+|---|---|---|
+| 88% das organizações pesquisadas usam IA; agentes ainda são raros | [Stanford AI Index 2026, capítulo Economia](https://hai.stanford.edu/ai-index/2026-ai-index-report/economy) | 13/04/2026 |
+| 362 incidentes de IA documentados (233 em 2024) | [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report) | 13/04/2026 |
+| Mais de 40% dos projetos de IA agêntica cancelados até o fim de 2027 (previsão) | [Gartner, comunicado à imprensa](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) | 25/06/2025 |
+
+Custos da equipe e origem de cada degrau do pedido: [`docs/custos-estimados.txt`](../docs/custos-estimados.txt). Preços e câmbio: Anexo B e aba Premissas.
+
 ## Regerar
 
 Pré-requisitos: Windows com Excel e PowerPoint (o recálculo usa o Excel via COM; não há LibreOffice nesta máquina), Python 3.11+, Node 18+.

@@ -372,6 +372,12 @@ A esteira (`.github/workflows/ci.yml`) roda em todo PR e na `main`:
 | Trilha encadeada por hash | O mesmo, com hashes diários publicados num cofre externo (WORM) |
 | Alertas no sino da plataforma | Também por e-mail, Slack e plantão |
 
+## Apresentação ao board
+
+O deck tem 24 slides principais e 10 anexos (9 min 25 s, com a demo) e segue três partes: o problema, a solução com a prova e o pedido. A Big Idea abre e fecha: **“A Stone pode democratizar a IA sem descentralizar o controle”**. Ordem e história em [STORYBOARD.md](docs/STORYBOARD.md); falas em [ENSAIO-GERAL.md](docs/ENSAIO-GERAL.md); arquivos e como regerar em [entregaveis/LEIA-ME.md](entregaveis/LEIA-ME.md).
+
+**O pedido (tranche 1, R$ 908.700 ≈ R$ 0,91 mi):** plataforma (R$ 690 mil) + 2 conectores (R$ 150 mil) + 3 meses de piloto (R$ 68,7 mil). Os 2 conectores restantes (tranche 2, R$ 150 mil) só vêm se as [metas de saída](docs/REQUIREMENTS.md#metas-de-saída-do-piloto) passarem. No cenário base: payback no mês 21, VPL de R$ 0,77 mi e TIR de 57% a.a.; a premissa é 25% de adoção e o equilíbrio é perto de 15%.
+
 ## Documentação
 
 | Documento | Conteúdo |
@@ -385,6 +391,7 @@ A esteira (`.github/workflows/ci.yml`) roda em todo PR e na `main`:
 | [docs/DESIGN.md](docs/DESIGN.md) | Linguagem visual e regras do falcão companheiro |
 | [docs/ENSAIO-GERAL.md](docs/ENSAIO-GERAL.md) | Roteiro do pitch e checklist |
 | [docs/AGENTS.md](docs/AGENTS.md) | Guia de trabalho no repositório |
+| [docs/STORYBOARD.md](docs/STORYBOARD.md) | A história e a ordem dos slides |
 | [entregaveis/LEIA-ME.md](entregaveis/LEIA-ME.md) | Análise financeira e apresentação |
 
 ## Licença

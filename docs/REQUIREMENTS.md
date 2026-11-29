@@ -163,14 +163,14 @@ Regras além das abas:
 
 #### Metas de saída do piloto
 
-Premissas, por área; os números do piloto são simulados. A fonte é `backend/app/observability/decisao.py` (e `uso.py` para a adoção).
+Premissas, por área; os números do piloto são simulados. Os nomes são os da tela de decisão e do slide do pedido. A fonte é `backend/app/observability/decisao.py` (e `uso.py` para a adoção).
 
 | Meta | Como se mede | Alvo | Equilíbrio |
 |---|---|---|---|
-| Adoção | ativos na semana ÷ elegíveis | 25% | 15% |
-| Ganho de tempo | tarefa média à mão, medida | 7 min | 6,9 min |
-| Qualidade | execuções escaladas ou com falha, últimas 4 semanas | até 8% | sem meio-termo |
-| Segurança | dado pessoal em claro na trilha e nas execuções | zero | sem meio-termo |
+| Adoção semanal | ativos na semana ÷ elegíveis | 25% | 15% |
+| Tarefa à mão, medida | tarefa média à mão (ganho de tempo) | 7 min | 6,9 min |
+| Escalada para humano | execuções escaladas ou com falha, últimas 4 semanas | até 8% | sem meio-termo |
+| Dado pessoal fora dos marcadores | dado pessoal em claro na trilha e nas execuções | zero | sem meio-termo |
 
 Tudo na meta: escalar. Alguma entre o equilíbrio e a meta: estender o piloto por 1 mês. Alguma abaixo: não escalar e corrigir.
 

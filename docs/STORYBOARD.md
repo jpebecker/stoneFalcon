@@ -39,7 +39,7 @@ A escala só vem se as metas passarem. No mês 9, o board decide olhando uma tel
 
 ## Ordem dos slides
 
-"Hoje" é o número no deck atual. "Muda em" é o ticket que ainda mexe no conteúdo.
+"Hoje" é o número no deck da banca. "Muda em" é o ticket que mudou o conteúdo.
 
 | # | Título (conclusão) | Prova | Hoje | Muda em | Tempo |
 |---|---|---|---|---|---|
@@ -63,7 +63,7 @@ A escala só vem se as metas passarem. No mês 9, o board decide olhando uma tel
 | 16 | A própria plataforma mede os cinco indicadores, por agente e por área | Controle | 16 | A02 | 0:20 |
 | 17 | No piloto, duas áreas liberam 147 horas de trabalho por mês | Autonomia | 19 | A07 | 0:30 |
 | **Fim: o pedido** | | | | | |
-| 18 | O pedido paga a construção e três meses de prova | Controle | 13 | A05 | 0:30 |
+| 18 | O pedido paga a construção e 3 meses de prova | Controle | 13 | A05 | 0:30 |
 | 19 | O investimento se paga no mês 21, com folga na adoção | Controle | 14 | A06 | 0:30 |
 | 20 | Começamos em duas áreas e só ampliamos quando as metas passam | Controle | 17 | A02 | 0:25 |
 | 21 | No mês 9, o board decide a escala olhando uma tela | Controle | novo | A10 | 0:25 |
@@ -72,8 +72,6 @@ A escala só vem se as metas passarem. No mês 9, o board decide olhando uma tel
 | 24 | Obrigado! Vamos às perguntas | — | 22 | A02 | 0:05 |
 
 **Total: 9 min 25 s.**
-
-Os slides novos entram nos tickets deles. Até lá, o deck fica sem eles e a soma das notas fica menor.
 
 ## O que sai da fala principal
 

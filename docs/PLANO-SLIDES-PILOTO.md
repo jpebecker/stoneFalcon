@@ -66,7 +66,7 @@ Regras para quem executa:
 | A11 | Regerar, conferir e ensaiar | A03, A04, A06, A08, A09, A10 | todo |
 | **Ajustes de documentação** | | | |
 | DS01 | LEIA-ME dos entregáveis e ENSAIO-GERAL | A11 | done |
-| DS02 | Docs que citam o deck, os números ou as fontes | A03, A05, A08, A10 | todo |
+| DS02 | Docs que citam o deck, os números ou as fontes | A03, A05, A08, A10 | done |
 | DS03 | Validação dos números do deck nas docs | DS01, DS02 | todo |
 
 Fronteira inicial: **A01**.
@@ -354,11 +354,11 @@ tela de decisão, e o vídeo de reserva atualizado.
 
 **Bloqueado por:** A03, A05, A08, A10
 
-**Status:** todo
+**Status:** done
 
-- [ ] Busca por "0,99", "0,91", "908", "1% a 4%", "só 1%" e "conservador" nas docs: cada ocorrência coerente com o deck.
-- [ ] Busca por "v7" e "20 slides"/"17 slides" nas docs dos entregáveis: nada desatualizado.
-- [ ] Links internos válidos.
+- [x] Busca por "0,99", "0,91", "908", "1% a 4%", "só 1%" e "conservador" nas docs: cada ocorrência coerente com o deck.
+- [x] Busca por "v7" e "20 slides"/"17 slides" nas docs dos entregáveis: nada desatualizado.
+- [x] Links internos válidos.
 
 # DS03: Validação dos números do deck nas docs
 

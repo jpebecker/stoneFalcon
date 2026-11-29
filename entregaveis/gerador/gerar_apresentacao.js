@@ -708,7 +708,7 @@ pres.addSection({ title: "Anexos" });
 {
   const s = novo("CONTEUDO", "Anexos", "Anexo C · A equipe usou IA e responde pelo resultado");
   marca(s, 0.6, 1.6, 0.9);
-  txt(s, [{ text: "O desenvolvimento em código do protótipo, o modelo de slides e a planilha financeira foram produzidos com o Claude (Anthropic), a pedido da equipe.", options: { breakLine: true } },
+  txt(s, [{ text: "O código do protótipo, a planilha financeira, o modelo, o roteiro e os textos dos slides e a busca das referências de mercado foram produzidos com o Claude (Anthropic), a pedido da equipe.", options: { breakLine: true } },
     { text: "A equipe definiu o problema, as premissas de negócio e o documento de custos, revisou os resultados e responde por eles." }],
     { x: 1.8, y: 1.6, w: 10.9, h: 3.0, fontSize: 18, paraSpaceAfter: 12 });
   s.addNotes("Registrar também na declaração de uso de IA do trabalho escrito.");

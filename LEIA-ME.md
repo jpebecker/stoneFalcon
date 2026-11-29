@@ -271,6 +271,12 @@ Cada roteiro inclui uma avaliação 👍/👎 e termina num cartão **AS IS × T
 - O **histórico de demonstração** é gerado pelo próprio app (marcado `demo`), não é medição. O **piloto simulado** também (selo *simulado*; semente fixa).
 - **Calculadora, cenário base:** payback no mês 21, VPL de R$ 773.842 e TIR de 57,4% a.a. (conferidos na 8.4.0).
 
+## Apresentação ao board
+
+O deck tem 24 slides principais e 10 anexos (9 min 25 s, com a demo) e segue três partes: o problema, a solução com a prova e o pedido. A Big Idea abre e fecha: **“A Stone pode democratizar a IA sem descentralizar o controle”**. Ordem e história em [STORYBOARD.md](docs/STORYBOARD.md); falas em [ENSAIO-GERAL.md](docs/ENSAIO-GERAL.md); arquivos e como regerar em [entregaveis/LEIA-ME.md](entregaveis/LEIA-ME.md).
+
+**O pedido (tranche 1, R$ 908.700 ≈ R$ 0,91 mi):** plataforma (R$ 690 mil) + 2 conectores (R$ 150 mil) + 3 meses de piloto (R$ 68,7 mil). Os 2 conectores restantes (tranche 2, R$ 150 mil) só vêm se as [metas de saída](docs/REQUIREMENTS.md#metas-de-saída-do-piloto) passarem. No cenário base: payback no mês 21, VPL de R$ 0,77 mi e TIR de 57% a.a.; a premissa é 25% de adoção e o equilíbrio é perto de 15%.
+
 ## O que foi testado e o que não foi
 
 - **871 testes automáticos** (`uv run pytest -q`): semelhança de texto e guardrails portados do v3, catálogo e permissões, runtime (paralelismo real, aprovação, retomada com o dado real, limites, escalada), Estúdio, ciclo de vida e revisão, alertas, finanças e as rotas da API. O **ensaio geral** (`tests/test_roteiros.py`) percorre os seis roteiros do início ao fim pela API (e `tests/test_pitch.py`, o roteiro do pitch v8); `tests/test_matriz_v7.py` confere a matriz de acesso da v7 para os seis perfis; `tests/test_acesso.py` confere a matriz de acesso (abas × perfis, roteiros × perfis, cada passo dos roteiros com o perfil do passo) e `tests/test_plugins.py` o marketplace.
