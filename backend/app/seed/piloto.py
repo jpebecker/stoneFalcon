@@ -1,7 +1,8 @@
 """Piloto simulado com atrito (S09): 3 meses de Atendimento e Risco, gerados de forma determinística sobre o estado inicial.
 
 Quatro atritos que a plataforma resolve pelas mesmas funções da tela:
-  1. viés do AS IS: a troca de maquininha foi declarada em 12 min e a amostra mede 9 (S03);
+  1. viés do AS IS: a troca de maquininha foi declarada em 12 min e a amostra mede 9 (S03); as duas áreas do piloto
+     também medem as próprias tarefas;
   2. a triagem de chargebacks acumula 👎, abre qualidade_baixa, o dono publica a v2 e o alerta fecha (S05, S04);
   3. o Atendimento pede uma planilha interna, que entra pelo degrau 3 (S07);
   4. adoção em curva: Atendimento passa da meta, Risco fica entre o equilíbrio e a meta (S06).
@@ -32,6 +33,7 @@ from ..processos.blueprint import Bloco, ProcessoBlueprint
 from ..processos.compilar import compilar
 from ..processos.tipo import ciclo as ciclo_processos
 from ..roteiros import linha_de_base
+from ..roteiros.catalogo import ROTEIROS
 from ..runtime import modelos as rm
 from ..runtime import motor
 from ..tools import executor
@@ -52,6 +54,7 @@ AVALIACOES_V2 = (11, 1)      # -> fecha
 REVISOES_DO_DONO = 3         # quantas de cada lote são do dono
 MEDIDO_TROCA = {"cadastro": 1.5, "regra": 1.5, "estoque": 1.5, "chamado": 2.5, "avisar_lojista": 1.5, "avisar_canal": 0.5}
 AMOSTRAS = 20
+MEDIDO_FATOR = {"marina": 0.9, "rafael": 0.88}   # nas áreas do piloto a amostra mede um pouco menos que o declarado (premissa)
 MARCA = "Escalas Exemplo"
 PEDIDO = {
     "descricao": "A Escalas Exemplo é uma planilha com os turnos da equipe: mostra quem atende em cada horário, aponta furos de "
@@ -175,6 +178,9 @@ def simular(s: Session) -> dict:
     # 1. viés do AS IS
     for passo, minutos in MEDIDO_TROCA.items():
         linha_de_base.registrar(s, "thiago", passo, minutos, AMOSTRAS, origem="simulado")
+    for roteiro, fator in MEDIDO_FATOR.items():   # as duas áreas do piloto também medem as próprias tarefas
+        for passo in ROTEIROS[roteiro].as_is["passos"]:
+            linha_de_base.registrar(s, roteiro, passo["id"], round(passo["minutos"] * fator, 2), AMOSTRAS, origem="simulado")
     # 4. adoção em curva (o Atendimento inteiro e a triagem até a v1)
     total = len(_historico(s, rnd, duvida, "duvida", range(SEMANAS)))
     v1 = _historico(s, rnd, triagem, "triagem", range(corte))

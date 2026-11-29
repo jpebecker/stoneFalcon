@@ -23,6 +23,7 @@ const GRUPOS: Grupo[] = [
   ] },
   { id: "gestao", rotulo: "Gestão e valor", itens: [
     { aba: "painel", para: "/painel", rotulo: "Painel executivo", icone: "painel" },
+    { aba: "decisao", para: "/decisao", rotulo: "Decisão do piloto", icone: "painel" },
     { aba: "financas", para: "/financas", rotulo: "Finanças", icone: "financas" },
     { aba: "mapa", para: "/mapa", rotulo: "Mapa de IA", icone: "mapa" },
     { aba: "auditoria", para: "/auditoria", rotulo: "Auditoria", icone: "auditoria" },

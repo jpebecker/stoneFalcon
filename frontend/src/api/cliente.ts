@@ -292,6 +292,17 @@ export type PrimeirosPassos = {
 
 export type Piloto = { quando: string; recibos: { v1: string; v2: string }; plugin: string; execucoes: number };
 
+export type SituacaoMeta = "meta" | "parcial" | "abaixo";
+export type Decisao = {
+  piloto: Piloto | null; big_idea: string;
+  contexto?: string; conclusao?: string; recomendacao?: string; titulo_metas?: string;
+  areas?: { area: string; nome: string; metas: { id: string; nome: string; texto: string; alvo: string; situacao: SituacaoMeta }[];
+    recomendacao: { acao: "escalar" | "estender" | "parar"; texto: string; porque: string[] } }[];
+  adocao?: { titulo: string; meta: number; equilibrio: number; series: { nome: string; pontos: number[] }[] };
+  qualidade?: { titulo: string; processo: string; versoes: { versao: number; nota: number }[] } | null;
+  fluxo?: { titulo: string; fluxo: Fluxo } | null;
+};
+
 export type UsoArea = {
   area: string; nome: string; elegiveis: number; ativos: number; adocao: number | null;
   semanas: { fim: string; ativos: number; adocao: number | null }[];

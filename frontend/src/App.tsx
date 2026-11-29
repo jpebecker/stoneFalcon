@@ -1,4 +1,5 @@
 import { SeloPiloto } from "./components/Piloto";
+import Decisao from "./pages/Decisao";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Navigate, Route, Routes, useNavigate } from "react-router-dom";
@@ -235,6 +236,7 @@ function AppInterno() {
                 <Route path="/saude" element={<PaginaSaude />} />
                 <Route path="/alertas" element={<Alertas pessoa={pessoa} />} />
                 <Route path="/painel" element={<Guarda pessoa={pessoa} aba="painel"><Painel /></Guarda>} />
+                <Route path="/decisao" element={<Guarda pessoa={pessoa} aba="decisao"><Decisao /></Guarda>} />
                 <Route path="/auditoria" element={<Guarda pessoa={pessoa} aba="auditoria"><Auditoria /></Guarda>} />
                 <Route path="/financas" element={<Financas pessoa={pessoa} />} />
                 <Route path="/financas/calculadora" element={<Calculadora />} />

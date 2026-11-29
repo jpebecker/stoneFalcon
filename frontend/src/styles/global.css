@@ -157,3 +157,12 @@ h1, h2, h3 { @apply font-titulo font-semibold tracking-tight; }
 
 /* Impressão (recibo de decisão): sem balões nem barras flutuantes. */
 @media print { .fixed { display: none !important; } }
+
+/* Tela de decisão (S10): imprime só o quadro, numa página de 1600×900. */
+@page decisao { size: 1600px 900px; margin: 0; }
+@media print {
+  .quadro-decisao { page: decisao; zoom: 1 !important; border: 0; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  main:has(.quadro-decisao) { max-width: none; padding: 0; }
+  main:has(.quadro-decisao) > [data-testid="selo-piloto"] { display: none; }
+  main:has(.quadro-decisao) .space-y-6 > * { margin-top: 0 !important; }   /* o botão escondido deixava a sua margem */
+}

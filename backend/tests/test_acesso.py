@@ -7,7 +7,7 @@ from tests.conftest import como
 
 V1 = "/api/v1"
 PERFIS = list(PERSONAS)
-SO_HELENA = ("roteiros", "painel", "perguntas")
+SO_HELENA = ("roteiros", "painel", "perguntas", "decisao")
 
 
 def _participantes(rid: str) -> set[str]:
@@ -32,6 +32,12 @@ def test_painel_so_da_helena(api, perfil):
     # o que Finanças e a Calculadora usam continua aberto a quem já tinha acesso
     for rota in ("/financas/resumo", "/financas/premissas", "/roteiros/consolidado"):
         assert api.get(V1 + rota, headers=como(perfil)).status_code == 200, (perfil, rota)
+
+
+@pytest.mark.parametrize("perfil", PERFIS)
+def test_tela_de_decisao_so_do_coe(api, perfil):
+    r = api.get(f"{V1}/decisao", headers=como(perfil))
+    assert r.status_code == (200 if perfil == "helena" else 403), (perfil, r.text)
 
 
 @pytest.mark.parametrize("perfil", PERFIS)

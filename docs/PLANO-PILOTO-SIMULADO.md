@@ -73,7 +73,7 @@ no plano dos slides.
 | S07 | Escada de integração para sistemas fora do catálogo | — | done |
 | S08 | Onboarding guiado na interface | S05 | done |
 | S09 | Gerador do piloto simulado com atrito | S03, S04, S05, S06, S07 | done |
-| S10 | Tela de decisão do mês 9 (C-Level, storytelling com dados) | S02, S09 | todo |
+| S10 | Tela de decisão do mês 9 (C-Level, storytelling com dados) | S02, S09 | done |
 | S11 | Roteiros, pitch e versão 8.4.0 | S08, S10 | todo |
 | **Documentação** | | | |
 | D01 | README e LEIA-ME com o sistema novo e prints | S11 | todo |
@@ -268,13 +268,13 @@ mês") e cita os números que a sustentam.
 
 **Bloqueado por:** S02, S09
 
-**Status:** todo
+**Status:** done
 
-- [ ] Título de cada bloco é uma conclusão ("Atendimento passou da meta"), não um rótulo ("Adoção").
-- [ ] Regras de recomendação testadas para os 3 casos: todas as metas, meta parcial, abaixo do equilíbrio.
-- [ ] Sem gráfico de pizza, sem 3D, sem legenda separada; vermelho só para o que pede ação.
-- [ ] Exportável como print 1600×900 (usado em A10).
-- [ ] Visível só para o CoE/board (matriz de acesso atualizada em `test_acesso.py`).
+- [x] Título de cada bloco é uma conclusão ("Atendimento passou da meta"), não um rótulo ("Adoção").
+- [x] Regras de recomendação testadas para os 3 casos: todas as metas, meta parcial, abaixo do equilíbrio.
+- [x] Sem gráfico de pizza, sem 3D, sem legenda separada; vermelho só para o que pede ação.
+- [x] Exportável como print 1600×900 (usado em A10).
+- [x] Visível só para o CoE/board (matriz de acesso atualizada em `test_acesso.py`).
 
 # S11: Roteiros, pitch e versão 8.4.0
 
