@@ -78,6 +78,13 @@ def test_cada_atrito_termina_no_estado_esperado(api, sessao):
     assert [x["ativos"] for x in areas["atendimento"]["semanas"]] == piloto.ATIVOS["duvida"]
     assert [x["ativos"] for x in areas["risco"]["semanas"]] == piloto.ATIVOS["triagem"]
 
+    # o histórico do piloto não estoura o orçamento do mês: quem usa continua executando
+    uso_do_mes = _ok(api.get(V1 + "/financas/resumo", headers=como("helena")))["por_agente"]
+    assert all(x["uso_orcamento"] < 1 for x in uso_do_mes if x["uso_orcamento"] is not None)
+    duvida = next(x["id"] for x in uso_do_mes if x["nome"] == "Resposta a dúvidas de lojistas")
+    _ok(api.post("%s/processos/%s/executar" % (V1, duvida), headers=como("marina"),
+                 json={"entrada": {"lojista_id": "L1001", "pergunta": "Quando cai meu repasse?"}}))
+
     # a trilha continua íntegra e o que o gerador fez não conta como onboarding de ninguém
     assert trilha.verificar(sessao)["integra"]
     assert _ok(api.get(V1 + "/primeiros-passos", headers=como("rafael")))["feitos"] == 0

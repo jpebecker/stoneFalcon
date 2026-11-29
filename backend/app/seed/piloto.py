@@ -25,6 +25,7 @@ from ..audit import trilha
 from ..core.db import trava
 from ..core.identidade import PERSONAS
 from ..core.relogio import agora
+from ..finance.resumo import gasto_no_mes
 from ..llm import precos
 from ..observability import alertas, qualidade
 from ..plugins import interno, servico
@@ -38,6 +39,7 @@ from ..runtime import modelos as rm
 from ..runtime import motor
 from ..tools import executor
 from . import catalogo, historico, selo
+from .alertas_demo import USO_DO_ORCAMENTO
 
 SEMENTE = 2026
 SEMANAS = 13                 # ≈ 3 meses
@@ -141,6 +143,14 @@ def _rodar(s: Session, processo_id: str) -> str:
     return exe.id
 
 
+def _revisar_orcamento(s: Session, processo_id: str) -> None:
+    """O piloto soma execuções ao mês: o CoE revisa o orçamento antes que o corte bloqueie quem usa."""
+    p = s.get(pm.Processo, processo_id)
+    gasto = gasto_no_mes(s, processo_id, PROCESSO)
+    if p.orcamento_mensal_brl and gasto > USO_DO_ORCAMENTO * p.orcamento_mensal_brl:
+        ciclo_processos.definir_orcamento(s, PERSONAS["helena"], processo_id, round(gasto / USO_DO_ORCAMENTO, 4))
+
+
 def _publicar_v2(s: Session, processo_id: str) -> None:
     """O dono corrige: a análise passa a receber a regra de contestação antes de concluir."""
     rafael, lucas = PERSONAS["rafael"], PERSONAS["lucas"]
@@ -183,6 +193,7 @@ def simular(s: Session) -> dict:
             linha_de_base.registrar(s, roteiro, passo["id"], round(passo["minutos"] * fator, 2), AMOSTRAS, origem="simulado")
     # 4. adoção em curva (o Atendimento inteiro e a triagem até a v1)
     total = len(_historico(s, rnd, duvida, "duvida", range(SEMANAS)))
+    _revisar_orcamento(s, duvida.id)   # antes de qualquer avaliação das regras de alerta
     v1 = _historico(s, rnd, triagem, "triagem", range(corte))
     # 2. reprova, alerta, correção
     recibo_v1 = _rodar(s, triagem.id)
@@ -191,6 +202,7 @@ def simular(s: Session) -> dict:
     _publicar_v2(s, triagem.id)
     triagem = s.get(pm.Processo, triagem.id)
     v2 = _historico(s, rnd, triagem, "triagem", range(corte, SEMANAS))
+    _revisar_orcamento(s, triagem.id)
     recibo_v2 = _rodar(s, triagem.id)
     _avaliar(s, rnd, s.get(pm.Processo, triagem.id), v2, AVALIACOES_V2)
     # 3. sistema fora do catálogo
