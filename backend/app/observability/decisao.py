@@ -77,8 +77,11 @@ ID_DA_PLATAFORMA = re.compile(r"(?<![0-9A-Za-z])(?:[0-9a-f]{32,}|[0-9a-f]{12}|[0
 
 
 def _vazamentos(s: Session, execs: list[rm.Execucao]) -> int:
-    """Dados pessoais achados em claro no que fica guardado: a trilha e as execuções (entrada, passos, resultado)."""
-    guardado = [e.dados for e in s.exec(select(EventoAuditoria))] + [[e.entrada, e.passos, e.resultado] for e in execs]
+    """Dados pessoais achados em claro no que fica guardado sobre estas execuções: os registros delas (entrada, passos,
+    resultado) e os eventos da trilha que apontam para elas. Evento sem execução (plugin, alerta) é da plataforma: conta sempre."""
+    ids = {e.id for e in execs}
+    guardado = [e.dados for e in s.exec(select(EventoAuditoria)) if e.dados.get("execucao") in ids | {None}]
+    guardado += [[e.entrada, e.passos, e.resultado] for e in execs]
     return sum(x["quantidade"] for v in guardado
                for x in guardrails.mascarar(ID_DA_PLATAFORMA.sub("id", json.dumps(v, ensure_ascii=False)))[2])
 
@@ -170,10 +173,10 @@ def montar(s: Session) -> dict:
     todas = uso.execucoes(s, 24 * 7 * SEMANAS)   # o mesmo recorte da tela de Uso: sem sandbox, e rotina agendada não é pessoa ativa
     recentes = uso.execucoes(s, 24 * JANELA_DIAS)
     agendadas = uso.agendadas(s)
-    vazados = _vazamentos(s, [e for e in todas if e.area in AREAS])
     areas, series = [], []
     for area in AREAS:
         serie = uso.semanas(todas, agendadas, area, ELEGIVEIS[area], SEMANAS)
+        vazados = _vazamentos(s, [e for e in todas if e.area == area])   # por área: um vazamento no RH não reprova o piloto
         metas = _metas_da_area(s, area, todas, [e for e in recentes if e.area == area], serie, vazados)
         areas.append({"area": area, "nome": nome_da_area(area), "metas": metas, "recomendacao": recomendar(nome_da_area(area), metas)})
         series.append({"nome": nome_da_area(area), "pontos": [x["adocao"] for x in serie]})

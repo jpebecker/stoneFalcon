@@ -34,6 +34,8 @@ def test_vazamento_conta_dado_em_claro_e_ignora_ids(sessao):
     assert decisao._vazamentos(sessao, []) == 0
     trilha.registrar(sessao, "ferramenta_executada", "sistema", dados={"erro": "titular 529.982.247-25"})
     assert decisao._vazamentos(sessao, []) == 1
+    trilha.registrar(sessao, "ferramenta_executada", "sistema", dados={"execucao": "de-outra-area", "erro": "titular 529.982.247-25"})
+    assert decisao._vazamentos(sessao, []) == 1   # o evento de uma execução só conta para a área dela
 
 
 def _sandbox_escalado(sessao, area: str, n: int) -> None:
@@ -67,6 +69,8 @@ def test_sem_piloto_nao_ha_decisao_e_com_piloto_os_numeros_sustentam(api, sessao
     assert d["qualidade"]["versoes"][0]["nota"] < d["qualidade"]["versoes"][-1]["nota"]
     assert d["fluxo"]["fluxo"]["passos"] and d["fluxo"]["fluxo"]["delta_min"] > 0
 
-    _sandbox_escalado(sessao, "risco", 10)   # mesmo recorte da tela de Uso: as metas não mudam
+    from app.audit import trilha
+    trilha.registrar(sessao, "ferramenta_executada", "carla", dados={"execucao": "uma-do-rh", "erro": "titular 529.982.247-25"})
+    _sandbox_escalado(sessao, "risco", 10)   # mesmo recorte da tela de Uso; e o vazamento no RH não reprova o piloto
     depois = api.get(V1 + "/decisao", headers=como("helena")).json()
     assert [a["metas"] for a in depois["areas"]] == [a["metas"] for a in d["areas"]]
