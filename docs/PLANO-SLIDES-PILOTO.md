@@ -56,7 +56,7 @@ Regras para quem executa:
 | A01 | Deck final como linha de base do gerador | plano do piloto `done` | done |
 | A02 | Big Idea, storyboard e títulos-conclusão | A01 | done |
 | A03 | Referências de mercado verificadas | A01 | done |
-| A04 | Fluxos AS IS × TO BE nos slides de caso | A02 | todo |
+| A04 | Fluxos AS IS × TO BE nos slides de caso | A02 | done |
 | A05 | Precificação explicada em cascata | A02 | todo |
 | A06 | Payback redesenhado (foco no base) | A02 | todo |
 | A07 | Valor potencial com números | A02 | todo |
@@ -160,11 +160,15 @@ slide de "Da ideia à execução" em 3 passos numerados.
 
 **Bloqueado por:** A02
 
-**Status:** todo
+**Status:** done
 
-- [ ] O visual do slide é o mesmo da tela (quem viu a demo reconhece).
-- [ ] Minutos e delta com origem; no slide, só o selo; a explicação vai nas notas.
-- [ ] No máximo 8 passos por raia, texto ≤ 6 palavras por passo.
+- [x] O visual do slide é o mesmo da tela (quem viu a demo reconhece).
+- [x] Minutos e delta com origem; no slide, só o selo; a explicação vai nas notas.
+- [x] No máximo 8 passos por raia, texto ≤ 6 palavras por passo.
+
+Notas da execução: redesenho fiel de `FluxoAntesDepois.tsx`, com os dados de `entregaveis/gerador/fluxos.json`
+(`exportar_fluxos.py` pede ao sistema, com o piloto simulado ligado). RH = roteiro da Carla; Suporte = roteiro principal
+da Marina. O caso do Power BI não tem processo nem minutos no protótipo e foi para o Anexo G.
 
 # A05: Precificação explicada em cascata
 

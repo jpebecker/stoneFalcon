@@ -1,0 +1,193 @@
+{
+ "marina": {
+  "processo": "Resposta a dúvidas de lojistas",
+  "fluxo": {
+   "passos": [
+    {
+     "id": "ler",
+     "titulo": "Lê o chamado do lojista",
+     "quem": "Atendente",
+     "sistema": "Helpdesk",
+     "minutos": 1,
+     "origem": "hipotese",
+     "minutos_medido": 0.9,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "cadastro",
+     "titulo": "Abre o cadastro no backoffice",
+     "quem": "Atendente",
+     "sistema": "Backoffice",
+     "minutos": 1,
+     "origem": "hipotese",
+     "minutos_medido": 0.9,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "politica",
+     "titulo": "Procura a política na wiki",
+     "quem": "Atendente",
+     "sistema": "Wiki",
+     "minutos": 2,
+     "origem": "hipotese",
+     "minutos_medido": 1.8,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "redigir",
+     "titulo": "Redige a resposta",
+     "quem": "Atendente",
+     "sistema": "Helpdesk",
+     "minutos": 2,
+     "origem": "hipotese",
+     "minutos_medido": 1.8,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "revisar",
+     "titulo": "Revisa o tom",
+     "quem": "Atendente",
+     "sistema": "Helpdesk",
+     "minutos": 1,
+     "origem": "hipotese",
+     "minutos_medido": 0.9,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    },
+    {
+     "id": "responder",
+     "titulo": "Responde",
+     "quem": "Atendente",
+     "sistema": "Helpdesk",
+     "minutos": 1,
+     "origem": "hipotese",
+     "minutos_medido": 0.9,
+     "amostras": 20,
+     "origem_medida": "simulado"
+    }
+   ],
+   "as_is_declarado_min": 8,
+   "blocos": [
+    {
+     "id": "cadastro",
+     "tipo": "dados",
+     "titulo": "Consultar cadastro do lojista",
+     "substitui": [
+      "cadastro"
+     ]
+    },
+    {
+     "id": "politica",
+     "tipo": "dados",
+     "titulo": "Buscar a política aplicável",
+     "substitui": [
+      "politica"
+     ]
+    },
+    {
+     "id": "resposta",
+     "tipo": "agente",
+     "titulo": "Redigir a resposta ao lojista",
+     "substitui": [
+      "redigir",
+      "revisar"
+     ]
+    }
+   ],
+   "as_is_min": 7.2,
+   "to_be_min": 1.36,
+   "delta_min": 5.84,
+   "delta_pct": 0.811,
+   "origem_as_is": "simulado",
+   "origem_to_be": "estimado (agente) + hipótese (conferência humana)"
+  }
+ },
+ "carla": {
+  "processo": "Orientação de férias e benefícios",
+  "fluxo": {
+   "passos": [
+    {
+     "id": "pergunta",
+     "titulo": "Recebe a pergunta",
+     "quem": "Analista de RH",
+     "sistema": "E-mail",
+     "minutos": 1,
+     "origem": "hipotese",
+     "minutos_medido": null,
+     "amostras": 0,
+     "origem_medida": null
+    },
+    {
+     "id": "ficha",
+     "titulo": "Abre a ficha do colaborador",
+     "quem": "Analista de RH",
+     "sistema": "Cadastro de colaboradores",
+     "minutos": 3,
+     "origem": "hipotese",
+     "minutos_medido": null,
+     "amostras": 0,
+     "origem_medida": null
+    },
+    {
+     "id": "politica",
+     "titulo": "Consulta a política de RH",
+     "quem": "Analista de RH",
+     "sistema": "Wiki",
+     "minutos": 4,
+     "origem": "hipotese",
+     "minutos_medido": null,
+     "amostras": 0,
+     "origem_medida": null
+    },
+    {
+     "id": "responder",
+     "titulo": "Responde",
+     "quem": "Analista de RH",
+     "sistema": "E-mail",
+     "minutos": 2,
+     "origem": "hipotese",
+     "minutos_medido": null,
+     "amostras": 0,
+     "origem_medida": null
+    }
+   ],
+   "as_is_declarado_min": 10,
+   "blocos": [
+    {
+     "id": "ficha",
+     "tipo": "dados",
+     "titulo": "Consultar ficha do colaborador",
+     "substitui": [
+      "ficha"
+     ]
+    },
+    {
+     "id": "politica",
+     "tipo": "dados",
+     "titulo": "Buscar a política de RH",
+     "substitui": [
+      "politica"
+     ]
+    },
+    {
+     "id": "resposta",
+     "tipo": "agente",
+     "titulo": "Responder ao colaborador",
+     "substitui": [
+      "responder"
+     ]
+    }
+   ],
+   "as_is_min": 10.0,
+   "to_be_min": 0.96,
+   "delta_min": 9.04,
+   "delta_pct": 0.9039,
+   "origem_as_is": "hipótese",
+   "origem_to_be": "estimado (agente) + hipótese (conferência humana)"
+  }
+ }
+}

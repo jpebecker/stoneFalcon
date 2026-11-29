@@ -47,9 +47,9 @@ A escala só vem se as metas passarem. No mês 9, o board decide olhando uma tel
 | **Meio: a solução e a prova** | | | | | |
 | 6 | Low-code genérico solta a criação; o StoneFalcon também a controla | Controle | 6 | A02 | 0:20 |
 | 7 | Cada módulo ajuda quem usa e protege quem responde | Ambos | 7 | A08 | 0:25 |
-| 8 | A pessoa da área cria e publica um agente em três passos (demo) | Autonomia | 9 | A04 | 1:15 |
-| 9 | No RH, o agente orienta o recorrente e devolve a exceção a uma pessoa | Autonomia | 10 | A04 | 0:20 |
-| 10 | No suporte, nenhum acesso muda sem aprovação humana | Controle | 11 | A04 | 0:20 |
+| 8 | A pessoa da área cria e publica um agente em três passos (demo) | Autonomia | 9 | — | 1:15 |
+| 9 | No RH, uma resposta pode cair de 10 min para cerca de 1 min | Autonomia | 10 | — | 0:20 |
+| 10 | No suporte, responder um lojista pode cair de 7,2 para 1,4 min | Autonomia | 11 | — | 0:20 |
 | 11 | A segurança vem de fábrica: o criador não configura nada | Controle | 12 | A02 | 0:20 |
 | 12 | Todo resultado mostra em que o agente se baseou | Controle | novo | A09 | 0:20 |
 | 13 | A plataforma pega o agente ruim e o dono corrige | Controle | novo | A09 | 0:25 |
@@ -115,6 +115,8 @@ Saem do corpo dos slides e vão para as notas:
   que "o mercado adota agentes".
 - Número de mercado passa por `REF()`, com URL, data de publicação e data de conferência (Anexo B).
 - Todo número no slide continua passando por `N()`.
+- A04: os slides 9 e 10 mostram o fluxograma do sistema (`exportar_fluxos.py`, piloto simulado). O caso do Power BI,
+  que não existe no protótipo e não tem minutos, foi para o Anexo G.
 
 ## Decisões aprovadas
 

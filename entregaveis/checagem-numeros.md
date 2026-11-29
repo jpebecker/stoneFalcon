@@ -1,6 +1,6 @@
 # Checagem dos números da apresentação
 
-Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck aponta para uma célula da planilha `analise-financeira.xlsx` ou, quando é de mercado, para a fonte original.
+Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck aponta para uma célula da planilha `analise-financeira.xlsx`, para a fonte original, quando é de mercado, ou para `fluxos.json`, quando vem do sistema.
 
 | Slide | Texto no slide | Número | Célula de origem | Calculado em |
 |---|---|---|---|---|
@@ -8,6 +8,25 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 | 4 | 362 | Incidentes de IA documentados | https://hai.stanford.edu/ai-index/2026-ai-index-report | publicado em 13/04/2026, conferido em 28/11/2026 |
 | 4 | 40% | Previsão: mais de 40% dos projetos de IA agêntica cancelados até o fim de 2027 | https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027 | publicado em 25/06/2025, conferido em 28/11/2026 |
 | 4 | 233 | Incidentes de IA documentados em 2024 | https://hai.stanford.edu/ai-index/2026-ai-index-report | publicado em 13/04/2026, conferido em 28/11/2026 |
+| 9 | 10 | Orientação de férias e benefícios: as_is_min | fluxos.json: carla.fluxo.as_is_min | hipótese |
+| 9 | 1 | Orientação de férias e benefícios: to_be_min | fluxos.json: carla.fluxo.to_be_min | estimado (agente) + hipótese (conferência humana) |
+| 9 | 1 min | Recebe a pergunta | fluxos.json: carla.fluxo.passos.pergunta | hipótese |
+| 9 | 3 min | Abre a ficha do colaborador | fluxos.json: carla.fluxo.passos.ficha | hipótese |
+| 9 | 4 min | Consulta a política de RH | fluxos.json: carla.fluxo.passos.politica | hipótese |
+| 9 | 2 min | Responde | fluxos.json: carla.fluxo.passos.responder | hipótese |
+| 9 | 9 | Orientação de férias e benefícios: delta_min | fluxos.json: carla.fluxo.delta_min | estimado (agente) + hipótese (conferência humana) |
+| 9 | 90% | Tempo liberado | fluxos.json: carla.fluxo.delta_pct | estimado (agente) + hipótese (conferência humana) |
+| 10 | 7,2 | Resposta a dúvidas de lojistas: as_is_min | fluxos.json: marina.fluxo.as_is_min | simulado |
+| 10 | 1,4 | Resposta a dúvidas de lojistas: to_be_min | fluxos.json: marina.fluxo.to_be_min | estimado (agente) + hipótese (conferência humana) |
+| 10 | 8 | Resposta a dúvidas de lojistas: as_is_declarado_min | fluxos.json: marina.fluxo.as_is_declarado_min | simulado |
+| 10 | declarado 1 → 0,9 min | Lê o chamado do lojista | fluxos.json: marina.fluxo.passos.ler | simulado |
+| 10 | declarado 1 → 0,9 min | Abre o cadastro no backoffice | fluxos.json: marina.fluxo.passos.cadastro | simulado |
+| 10 | declarado 2 → 1,8 min | Procura a política na wiki | fluxos.json: marina.fluxo.passos.politica | simulado |
+| 10 | declarado 2 → 1,8 min | Redige a resposta | fluxos.json: marina.fluxo.passos.redigir | simulado |
+| 10 | declarado 1 → 0,9 min | Revisa o tom | fluxos.json: marina.fluxo.passos.revisar | simulado |
+| 10 | declarado 1 → 0,9 min | Responde | fluxos.json: marina.fluxo.passos.responder | simulado |
+| 10 | 5,8 | Resposta a dúvidas de lojistas: delta_min | fluxos.json: marina.fluxo.delta_min | estimado (agente) + hipótese (conferência humana) |
+| 10 | 81% | Tempo liberado | fluxos.json: marina.fluxo.delta_pct | estimado (agente) + hipótese (conferência humana) |
 | 12 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
 | 14 | R$ 0,99 mi | Investimento total | Resumo para slides!C7 | Motor (Base) |
 | 14 | R$ 690 mil | Investimento inicial (desenvolvimento + implantação + 15%) | Resumo para slides!C5 | Investimento (CAPEX)!D14 |

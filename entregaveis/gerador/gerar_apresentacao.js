@@ -1,5 +1,5 @@
 // F9: gera entregaveis/apresentacao.pptx a partir de resumo.json (aba "Resumo para slides" do Excel).
-// Uso:  node gerar_apresentacao.js   (antes: recalcular.py e exportar_resumo.py)
+// Uso:  node gerar_apresentacao.js   (antes: recalcular.py, exportar_resumo.py e, se o fluxo do sistema mudou, exportar_fluxos.py)
 // Todo número do deck passa por N(), que registra a célula de origem em entregaveis/checagem-numeros.md.
 const fs = require("fs");
 const path = require("path");
@@ -100,7 +100,7 @@ pres.defineSlideMaster({
 });
 
 const TOTAL = 19;      // slides principais (ordem em docs/STORYBOARD.md; sobe quando A03–A10 entrarem)
-const N_ANEXOS = 6;    // numerados à parte (A1…), fora da contagem principal
+const N_ANEXOS = 7;    // numerados à parte (A1…), fora da contagem principal
 function novo(master, secao, titulo) {
   slideAtual += 1;
   const s = pres.addSlide({ masterName: master, sectionTitle: secao });
@@ -125,6 +125,71 @@ function cartao(s, x, y, w, h, cor = C.background2, nome) {
 function circulo(s, x, y, d, rotulo, cor = C.accent1) {
   s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: cor }, line: { color: cor } });
   s.addText(rotulo, { isTextBox: true, x, y, w: d, h: d, align: "center", valign: "middle", fontSize: 16, bold: true, color: C.background1, margin: 0 });
+}
+const FLUXOS = JSON.parse(fs.readFileSync(path.join(AQUI, "fluxos.json"), "utf8"));
+const min = (v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 });   // igual ao num() da tela
+function usoFluxo(chave, caminho, txtSlide, rotulo, origem) {
+  usos.push({ slide: slideAtual, chave: chave + "." + caminho, txt: txtSlide, rotulo, celula: "fluxos.json: " + chave + ".fluxo." + caminho, origem });
+  return txtSlide;
+}
+function FL(chave, campo) {   // número do fluxo do sistema, com a origem que a própria tela mostra
+  const f = FLUXOS[chave].fluxo;
+  return usoFluxo(chave, campo, min(f[campo]), FLUXOS[chave].processo + ": " + campo, campo.startsWith("as_is") ? f.origem_as_is : f.origem_to_be);
+}
+const SELOS = { simulado: ["FDF1D8", "9A5B00"], "hipótese": ["FDF1D8", "9A5B00"], estimado: ["E5EDFC", "275EC4"], medido: ["E2F3EB", "0B6342"], novo: ["E5EDFC", "275EC4"], humano: ["FFFFFF", "46564F"] };
+function selo(s, x, y, w, texto, tipo) {
+  const [fundo, c] = SELOS[tipo];
+  s.addText(texto, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.1, x, y, w, h: 0.21, fill: { color: fundo },
+    line: { color: tipo === "humano" ? HEX.linha : fundo }, fontSize: 9, bold: true, color: c, align: "center", valign: "middle", margin: 0 });
+}
+function fluxograma(s, chave) {
+  const f = FLUXOS[chave].fluxo;
+  const curta = (o) => o.replace(/ \([^)]*\)/g, "");   // no slide só o selo; a explicação vai nas notas
+  const tipo = (o) => curta(o).split(" ")[0];
+  const esq = 0.6, dir = 7.6, col = 5.1, topo = 2.25, alt = 4.1;
+  const n = f.passos.length, m = f.blocos.length;
+  const meio = (i, total) => topo + ((i + 0.5) * alt) / total;
+  txt(s, "AS IS · hoje: " + FL(chave, "as_is_min") + " min", { x: esq, y: 1.52, w: 2.6, h: 0.3, fontSize: 15, bold: true });
+  selo(s, esq + 2.65, 1.54, 1.0, curta(f.origem_as_is), tipo(f.origem_as_is));
+  txt(s, "TO BE: " + FL(chave, "to_be_min") + " min", { x: dir, y: 1.52, w: 1.9, h: 0.3, fontSize: 15, bold: true, color: C.text2 });
+  selo(s, dir + 1.95, 1.54, 1.65, curta(f.origem_to_be), tipo(f.origem_to_be));
+  if (f.as_is_declarado_min !== f.as_is_min) {
+    txt(s, "declarado " + FL(chave, "as_is_declarado_min") + " min → " + f.origem_as_is + " " + min(f.as_is_min) + " min: ROI recalculado para " + (f.as_is_min < f.as_is_declarado_min ? "baixo" : "cima"),
+      { x: esq, y: 1.88, w: 7, h: 0.26, fontSize: 11, bold: true, color: "9A5B00" });
+  }
+  // ligações (curvas) entre o passo de hoje e o bloco que o substitui
+  f.blocos.forEach((b, j) => b.substitui.forEach((pid) => {
+    const i = f.passos.findIndex((p) => p.id === pid);
+    if (i < 0) return;
+    const w = dir - esq - col, y1 = meio(i, n) - topo, y2 = meio(j, m) - topo;
+    s.addShape("custGeom", { x: esq + col, y: topo, w, h: alt, fill: { color: HEX.branco, transparency: 100 }, line: { color: HEX.pedra, width: 1.5 },
+      points: [{ x: 0, y: y1, moveTo: true }, { x: w, y: y2, curve: { type: "cubic", x1: w / 2, y1, x2: w / 2, y2 } }] });
+  }));
+  const cartaoFluxo = (x, y, h, fundo, borda) => s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: col, h, fill: { color: fundo }, line: { color: borda, width: 1 }, rectRadius: 0.07 });
+  const hp = Math.min(alt / n - 0.08, 0.9);
+  f.passos.forEach((p, i) => {
+    const y = meio(i, n) - hp / 2, base = "passos." + p.id;
+    cartaoFluxo(esq, y, hp, "F6F5F1", HEX.linha);
+    txt(s, p.titulo, { x: esq + 0.15, y: y + hp / 2 - 0.26, w: col - 0.3, h: 0.25, fontSize: 13, bold: true });
+    const medido = p.minutos_medido;
+    const origem = medido === null ? "hipótese" : p.origem_medida;
+    const tempo = medido === null || medido === p.minutos ? min(medido ?? p.minutos) + " min" : "declarado " + min(p.minutos) + " → " + min(medido) + " min";
+    usoFluxo(chave, base, tempo, p.titulo, origem);
+    txt(s, tempo, { x: esq + 0.15, y: y + hp / 2 + 0.03, w: 1.75, h: 0.21, fontSize: 10, color: C.accent3 });
+    selo(s, esq + 1.95, y + hp / 2 + 0.02, 0.85, origem, origem);
+    if (!f.blocos.some((b) => b.substitui.includes(p.id))) selo(s, esq + 2.9, y + hp / 2 + 0.02, 1.15, "continua humano", "humano");
+  });
+  const NOMES = { dados: ["▤", "Dados"], agente: ["✦", "Agente"] };
+  f.blocos.forEach((b, j) => {
+    const h = 0.85, y = meio(j, m) - h / 2, [icone, nome] = NOMES[b.tipo] || ["•", b.tipo];
+    cartaoFluxo(dir, y, h, "E2F3EB", "8CCBB0");
+    txt(s, icone + " " + b.titulo, { x: dir + 0.15, y: y + 0.15, w: col - 0.3, h: 0.28, fontSize: 13, bold: true });
+    txt(s, nome, { x: dir + 0.15, y: y + 0.51, w: 0.8, h: 0.21, fontSize: 10, color: C.accent3 });
+    if (!b.substitui.length) selo(s, dir + 1.0, y + 0.5, 1.1, "novo controle", "novo");
+  });
+  const delta = FL(chave, "delta_min") + " min por tarefa a menos · " + usoFluxo(chave, "delta_pct", F.pct(f.delta_pct), "Tempo liberado", f.origem_to_be) + " do tempo liberado";
+  txt(s, delta, { x: esq, y: 6.52, w: 5.1, h: 0.3, fontSize: 14, bold: true, color: C.text2 });
+  selo(s, esq + 5.2, 6.55, 1.65, "estimado + hipótese", "estimado");
 }
 function marca(s, x, y, t) {   // ícone do StoneFalcon (o mesmo da extensão)
   s.addImage({ path: path.join(AQUI, "..", "..", "extensao", "icones", "icone128.png"), x, y, w: t, h: t, altText: "Ícone do StoneFalcon" });
@@ -275,9 +340,9 @@ pres.addSection({ title: "Demonstração" });
   const s = novo("CONTEUDO", "Demonstração", "A pessoa da área cria e publica um agente em três passos");
   imagem(s, "01-estudio-canvas.png", 0.6, 1.65, 7.6, "Estúdio do StoneFalcon com o canvas do agente de troca de maquininha");
   s.addShape(pres.shapes.LINE, { x: 8.95, y: 3.3, w: 0, h: 2.6, line: { color: HEX.linha, width: 2 } });
-  const passos = [["1", "Marina cria um agente", "Descreve a troca de maquininha; o Estúdio monta o fluxo, mostra risco médio e custo por execução; ela testa e publica"],
-    ["2", "Rafael confirma a ação sensível", "A triagem de chargebacks roda dois passos juntos, sobe ao Sonnet na análise e para pedindo confirmação para reter repasses"],
-    ["3", "O alerta chega ao dono", "Um sistema cai; a execução escala para humano com o motivo; o sino acende e a nota de saúde cai"]];
+  const passos = [["1", "Descreve", "Marina conta a troca de maquininha em português, sem código"],
+    ["2", "Testa", "Roda no sandbox e vê o fluxo, o risco e o custo"],
+    ["3", "Publica", "O agente entra no catálogo governado, pronto para executar"]];
   passos.forEach(([n, t, d], i) => {
     const y = 3.02 + i * 1.32;
     circulo(s, 8.67, y, 0.56, n, i === 1 ? C.accent2 : C.accent1);
@@ -289,24 +354,20 @@ pres.addSection({ title: "Demonstração" });
 
 // Caso RH
 {
-  const s = novo("CONTEUDO", "Demonstração", [{ text: "No RH, o agente orienta o recorrente e devolve a exceção a uma pessoa", options: { fontSize: 27 } }]);   // uma linha: há subtítulo
-  subtitulo(s, "Carla cria um agente para orientar colaboradores sobre dúvidas recorrentes");
-  s.addImage({ path: path.join(TELAS, "fluxo-rh.png"), x: 0.53, y: 1.77, w: 12.27, h: 12.27 * 583 / 1536, altText: "Fluxo do RH: Carla descreve a rotina, seleciona ferramentas autorizadas, testa e publica. No atendimento, a dúvida passa por políticas e dados autorizados e mascaramento; sem informação suficiente, vai ao RH" });
-  txt(s, "casos sem informação suficiente seguem para o RH.", { x: 9.9, y: 6.15, w: 2.7, h: 0.55, fontSize: 14, bold: true, color: C.accent2 });
-  s.addNotes("[0:20] A Carla cria o agente sem código. Ele orienta o que é recorrente. Quando falta informação, o caso segue para uma pessoa do RH.");
+  const s = novo("CONTEUDO", "Demonstração", () => [{ text: "No RH, uma resposta pode cair de " + FL("carla", "as_is_min") + " min para cerca de " + FL("carla", "to_be_min") + " min", options: { fontSize: 28 } }]);
+  fluxograma(s, "carla");
+  s.addNotes("[0:20] O caso da Carla, no RH. Hoje são quatro passos; os " + FL("carla", "as_is_min") + " minutos são a hipótese declarada, ainda sem medição. Com o agente, a ficha, a política e a resposta viram três blocos; receber a pergunta continua humano. O depois é estimado do desenho do agente, mais a conferência humana, que é hipótese.");
 }
 
-// Caso Suporte
+// Caso Suporte (o caso principal da Marina)
 {
-  const s = novo("CONTEUDO", "Demonstração", "No suporte, nenhum acesso muda sem aprovação humana");
-  subtitulo(s, "Marina precisa consultar o Power BI antes de uma reunião");
-  s.addImage({ path: path.join(TELAS, "fluxo-suporte.png"), x: 0.67, y: 1.5, w: 10.3, h: 10.3 * 381 / 730, altText: "Fluxo do suporte: erro relatado no Teams, contexto coletado, chamado no Jira; correção automatizável só com aprovação humana, senão o suporte trata; ao funcionar, encerra no Jira e notifica" });
-  txt(s, "Alterações de acesso dependem de autorização e aprovação humana.", { x: 11.15, y: 5.55, w: 1.75, h: 1.2, fontSize: 13, bold: true, color: C.accent2 });
-  s.addNotes("[0:20] O agente coleta o contexto e registra o chamado. Mudança de acesso só com autorização e aprovação humana.");
+  const s = novo("CONTEUDO", "Demonstração", () => [{ text: "No suporte, responder um lojista pode cair de " + FL("marina", "as_is_min") + " para " + FL("marina", "to_be_min") + " min", options: { fontSize: 28 } }]);
+  fluxograma(s, "marina");
+  s.addNotes("[0:20] O caso da Marina. A área declarou " + FL("marina", "as_is_declarado_min") + " minutos; o piloto simulado mede " + FL("marina", "as_is_min") + ", e o retorno é recalculado para baixo. O depois é estimado do desenho do agente, mais a conferência humana, que é hipótese. Os números são os da tela Antes e depois.");
 }
 
-pres.addSection({ title: "Controle" });
 // Governança e segurança
+pres.addSection({ title: "Controle" });
 {
   const s = novo("CONTEUDO", "Controle", "A segurança vem de fábrica: o criador não configura nada");
   const h = imagem(s, "02-execucao-acao-sensivel.png", 0.6, 1.65, 6.6, "Execução da triagem de chargebacks aguardando confirmação para reter repasses");
@@ -604,6 +665,15 @@ pres.addSection({ title: "Anexos" });
   s.addNotes("Anexo para perguntas. Adoção é o principal risco; o piloto com metas existe para isso. Em produção somamos DLP e SSO.");
 }
 
+// Anexo G
+{
+  const s = novo("CONTEUDO", "Anexos", [{ text: "Anexo G · No suporte, nenhum acesso muda sem aprovação humana", options: { fontSize: 28 } }]);
+  subtitulo(s, "Marina precisa consultar o Power BI antes de uma reunião");
+  s.addImage({ path: path.join(TELAS, "fluxo-suporte.png"), x: 0.67, y: 1.5, w: 10.3, h: 10.3 * 381 / 730, altText: "Fluxo do suporte: erro relatado no Teams, contexto coletado, chamado no Jira; correção automatizável só com aprovação humana, senão o suporte trata; ao funcionar, encerra no Jira e notifica" });
+  txt(s, "Alterações de acesso dependem de autorização e aprovação humana.", { x: 11.15, y: 5.55, w: 1.75, h: 1.2, fontSize: 13, bold: true, color: C.accent2 });
+  s.addNotes("Anexo para perguntas. Fluxo proposto, não implementado no protótipo: mudança de acesso só com autorização e aprovação humana.");
+}
+
 // ---------- gravar ----------
 if (slideAtual !== TOTAL + N_ANEXOS) throw new Error("Contador: " + slideAtual + " slides, esperados " + (TOTAL + N_ANEXOS));
 (async () => {
@@ -613,7 +683,7 @@ if (slideAtual !== TOTAL + N_ANEXOS) throw new Error("Contador: " + slideAtual +
     await applyTheme(SAIDA, THEME);
   }
   const linhas = ["# Checagem dos números da apresentação", "",
-    "Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck aponta para uma célula da planilha `analise-financeira.xlsx` ou, quando é de mercado, para a fonte original.", "",
+    "Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck aponta para uma célula da planilha `analise-financeira.xlsx`, para a fonte original, quando é de mercado, ou para `fluxos.json`, quando vem do sistema.", "",
     "| Slide | Texto no slide | Número | Célula de origem | Calculado em |", "|---|---|---|---|---|"];
   const vistos = new Set();
   usos.forEach((u) => {
