@@ -76,7 +76,7 @@ no plano dos slides.
 | S10 | Tela de decisão do mês 9 (C-Level, storytelling com dados) | S02, S09 | done |
 | S11 | Roteiros, pitch e versão 8.4.0 | S08, S10 | done |
 | **Documentação** | | | |
-| D01 | README e LEIA-ME com o sistema novo e prints | S11 | todo |
+| D01 | README e LEIA-ME com o sistema novo e prints | S11 | done |
 | D02 | ARCHITECTURE, REQUIREMENTS, DESIGN e AGENTS | S11 | todo |
 | D03 | Guias de onboarding, treinamento e integração | S07, S08 | todo |
 | D04 | Validação automática das docs | D01, D02, D03 | todo |
@@ -304,11 +304,11 @@ Tabela de personas atualizada (o cartão "Medir" agora é fluxograma).
 
 **Bloqueado por:** S11
 
-**Status:** todo
+**Status:** done
 
-- [ ] Toda funcionalidade citada existe e foi vista no navegador na 8.4.0.
-- [ ] Versão, contagem de testes e números (payback, VPL, TIR) iguais aos atuais.
-- [ ] Prints referenciados existem.
+- [x] Toda funcionalidade citada existe e foi vista no navegador na 8.4.0.
+- [x] Versão, contagem de testes e números (payback, VPL, TIR) iguais aos atuais.
+- [x] Prints referenciados existem.
 
 # D02: ARCHITECTURE, REQUIREMENTS, DESIGN e AGENTS
 
