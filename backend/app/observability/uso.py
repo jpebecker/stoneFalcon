@@ -54,6 +54,17 @@ def _donos(s: Session) -> dict:
     return {x.id: x for tabela in (am.Agente, pm.Processo) for x in s.exec(select(tabela))}
 
 
+def execucoes(s: Session, horas: float) -> list[rm.Execucao]:
+    """As execuções que podem contar como uso: de um agente ou processo que existe (o teste de sandbox não tem dono)."""
+    donos = _donos(s)
+    return [e for e in metricas.execucoes(s, horas=horas) if (e.dono_id or e.agente_id) in donos]
+
+
+def agendadas(s: Session) -> set[str]:
+    """As execuções que uma rotina disparou sozinha: custam, mas ninguém usou nada."""
+    return set(s.exec(select(RotinaExecucao.execucao_id).where(RotinaExecucao.origem == "agenda")))
+
+
 def _tem_cota(s: Session, d) -> bool:
     """Orçamento que de fato corta: processos e agentes publicados que rodam sozinhos (o do trabalhador não é consumido)."""
     if d.estado != am.PUBLICADO:
@@ -79,16 +90,15 @@ def resumo(s: Session, p: Persona, dias: int = 30) -> dict:
     escopo = "empresa" if p.tem(GESTOR_IA) else "area" if p.tem(CRIADOR) else "proprio"
     donos = _donos(s)
     n = min(MAX_SEMANAS, ceil(dias / 7))
-    todas = [e for e in metricas.execucoes(s, horas=24 * max(dias, 7 * n))
-             if (e.dono_id or e.agente_id) in donos and visibilidade.pode_ver(s, p, e)]
+    todas = [e for e in execucoes(s, 24 * max(dias, 7 * n)) if visibilidade.pode_ver(s, p, e)]
     corte = (agora() - timedelta(days=dias)).isoformat()
     execs = [e for e in todas if e.inicio >= corte]
-    agendadas = set(s.exec(select(RotinaExecucao.execucao_id).where(RotinaExecucao.origem == "agenda")))
+    rotinas = agendadas(s)
 
     areas = []
     ids = list(areas_da_demo()) if escopo == "empresa" else [p.area] if escopo == "area" else []
     for area in ids:
-        serie = semanas(todas, agendadas, area, ELEGIVEIS.get(area, 0), n)
+        serie = semanas(todas, rotinas, area, ELEGIVEIS.get(area, 0), n)
         da_area = [e for e in execs if e.area == area]
         cotas = [d for d in donos.values() if d.area == area and _tem_cota(s, d)]
         areas.append({"area": area, "nome": nome_da_area(area), "elegiveis": ELEGIVEIS.get(area, 0), "semanas": serie,

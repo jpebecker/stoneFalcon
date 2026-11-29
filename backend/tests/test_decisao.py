@@ -36,7 +36,20 @@ def test_vazamento_conta_dado_em_claro_e_ignora_ids(sessao):
     assert decisao._vazamentos(sessao, []) == 1
 
 
-def test_sem_piloto_nao_ha_decisao_e_com_piloto_os_numeros_sustentam(api):
+def _sandbox_escalado(sessao, area: str, n: int) -> None:
+    """Testes de sandbox que escalaram, de n pessoas da área: não são uso nem entram na meta de escalada."""
+    from sqlmodel import select
+    from app.core.relogio import agora
+    from app.runtime import modelos as rm
+    base = sessao.exec(select(rm.Execucao).where(rm.Execucao.area == area)).first()
+    for i in range(n):
+        sessao.add(rm.Execucao(**{**base.model_dump(), "id": "sandbox%05d" % i, "agente_id": "sandbox", "dono_tipo": "agente",
+                                  "dono_id": "sandbox", "persona": "teste-%s-%d" % (area, i), "status": rm.ESCALADA, "demo": False,
+                                  "inicio": agora().isoformat()}))
+    sessao.commit()
+
+
+def test_sem_piloto_nao_ha_decisao_e_com_piloto_os_numeros_sustentam(api, sessao):
     dados_ficticios.zerar()
     executor.zerar_limites()
     assert api.post(V1 + "/demo/reiniciar", headers=como("helena")).status_code == 200
@@ -53,3 +66,7 @@ def test_sem_piloto_nao_ha_decisao_e_com_piloto_os_numeros_sustentam(api):
     assert d["titulo_metas"] == "Atendimento cumpre as 4 metas; Prevenção a Fraudes cumpre 3 de 4 metas"
     assert d["qualidade"]["versoes"][0]["nota"] < d["qualidade"]["versoes"][-1]["nota"]
     assert d["fluxo"]["fluxo"]["passos"] and d["fluxo"]["fluxo"]["delta_min"] > 0
+
+    _sandbox_escalado(sessao, "risco", 10)   # mesmo recorte da tela de Uso: as metas não mudam
+    depois = api.get(V1 + "/decisao", headers=como("helena")).json()
+    assert [a["metas"] for a in depois["areas"]] == [a["metas"] for a in d["areas"]]

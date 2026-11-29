@@ -20,7 +20,7 @@ from ..roteiros.catalogo import ROTEIROS
 from ..runtime import modelos as rm
 from ..seed import selo
 from ..tools.dados_ficticios import ELEGIVEIS
-from . import metricas, qualidade, uso
+from . import qualidade, uso
 
 BIG_IDEA = "A Stone pode democratizar a IA sem descentralizar o controle"
 AREAS = ("atendimento", "risco")          # o piloto
@@ -167,9 +167,9 @@ def montar(s: Session) -> dict:
     piloto = selo.piloto(s)
     if not piloto:
         return {"piloto": None, "big_idea": BIG_IDEA}
-    todas = metricas.execucoes(s, horas=24 * 7 * SEMANAS)
-    recentes = metricas.execucoes(s, horas=24 * JANELA_DIAS)
-    agendadas: set[str] = set()
+    todas = uso.execucoes(s, 24 * 7 * SEMANAS)   # o mesmo recorte da tela de Uso: sem sandbox, e rotina agendada não é pessoa ativa
+    recentes = uso.execucoes(s, 24 * JANELA_DIAS)
+    agendadas = uso.agendadas(s)
     vazados = _vazamentos(s, [e for e in todas if e.area in AREAS])
     areas, series = [], []
     for area in AREAS:
