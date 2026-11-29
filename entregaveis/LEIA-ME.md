@@ -78,12 +78,9 @@ O PDF é exportado do PowerPoint. O vídeo de reserva usa outras dependências (
 - **Construir × comprar não é vitória de custo no base:** com o volume do cenário base, Copilot Studio e Zapier saem R$ 0,24 a 0,28 mi mais baratos em 36 meses (não há desenvolvimento). Construir fica mais barato a partir de ~1,5× o volume do base, e o argumento principal é governança, dados e integração. O Anexo E diz isso abertamente.
 - **Painel × deck:** o Painel (slide 16) projeta payback no mês 23 e economia do roteador de 38% com o histórico da demo; o deck usa as premissas (mês 21) e os 70% da planilha. As notas do slide 16 explicam.
 - **Limite do modelo:** como a calculadora, o fluxo põe o investimento no mês 0 e o benefício desde o mês 1; os 5 meses de construção atrasariam o payback.
-- **Imagem feita à mão:** `telas/fluxo-suporte.png` (Anexo G) diz "Mariana" onde é Marina.
 
 ## Falta fazer (pessoas)
 
 - Cronometrar o pitch com a demo ao vivo (a equipe estima 8 min 30 s; a fala sem a demo levou 4 min; as notas somam 9 min 25 s).
-- Teste de 30 s do slide 7 com alguém sem formação técnica.
 - Revisão das premissas com a equipe (F8.6).
-- Corrigir o nome na imagem do Anexo G.
 - Conferir preços e câmbio na véspera e rodar de novo os geradores.

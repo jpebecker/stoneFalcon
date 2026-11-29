@@ -247,12 +247,12 @@ Runtime e roteador, Saúde e qualidade, Finanças e uso, Auditoria e recibo). Li
 
 **Status:** done
 
-- [ ] Uma pessoa sem formação técnica explica o slide em 30 s (teste com alguém da equipe de Economia/Química).
+- [x] Uma pessoa sem formação técnica explica o slide em 30 s (teste com alguém da equipe de Economia/Química).
 - [x] No máximo 6 colunas × 4 linhas, ≤ 8 palavras por célula.
 
 Notas da execução: o slide segue os 5 blocos de `ARCHITECTURE.md` (Criar, Executar, Ligar sistemas, Controlar,
 Decidir), não os 6 módulos listados acima, e é gerado lendo a própria tabela da doc, que teve as células encurtadas. O
-fluxo técnico foi para o Anexo J. **Pendente (pessoas):** o teste de 30 s com alguém sem formação técnica.
+fluxo técnico foi para o Anexo J. O teste de 30 s foi feito pela equipe em 29/11/2026: a tabela foi entendida.
 
 # A09: Slides do produto novo (qualidade, recibo, escada, onboarding)
 
@@ -318,7 +318,8 @@ bloqueado. O piloto agora revisa o orçamento (volta a 88%), pela mesma função
 chega em poucas execuções, com ou sem piloto, porque o gasto do mês é quase zero.
 **Ensaio parcial (29/11/2026, informado pela equipe):** 4 min de fala, sem a demo. Com o protótipo rodando a equipe
 estima 8 min 30 s. O ticket foi fechado a pedido da equipe com essa estimativa: o pitch com a demo não foi cronometrado.
-**Para a equipe:** a imagem do Anexo G (`telas/fluxo-suporte.png`, feita à mão) diz "Mariana" onde é Marina. O Painel
+**Corrigido depois:** a imagem do Anexo G (`telas/fluxo-suporte.png`) dizia "Mariana" onde é Marina.
+**Para a equipe:** o Painel
 (slide 16) projeta payback no mês 23 com o histórico da demo; o deck usa o mês 21 das premissas.
 
 ---
@@ -387,4 +388,4 @@ tela de decisão, e o vídeo de reserva atualizado.
 
 Notas da execução: o teste falhou como devia ao trocar o VPL no `entregaveis/LEIA-ME.md` e a tranche 1 no README. O
 checklist foi conferido nas imagens dos 34 slides, exportadas pelo PowerPoint do mesmo `.pptx` do PDF, e no texto do PDF
-(aviso em todas as páginas). Segue pendente, de pessoas, o teste de 30 s do slide 7 (A08).
+(aviso em todas as páginas). O teste de 30 s do slide 7 (A08) foi feito depois, pela equipe.
