@@ -65,7 +65,7 @@ Regras para quem executa:
 | A10 | Tela de decisão e o pedido | A05, A07 | done |
 | A11 | Regerar, conferir e ensaiar | A03, A04, A06, A08, A09, A10 | todo |
 | **Ajustes de documentação** | | | |
-| DS01 | LEIA-ME dos entregáveis e ENSAIO-GERAL | A11 | todo |
+| DS01 | LEIA-ME dos entregáveis e ENSAIO-GERAL | A11 | done |
 | DS02 | Docs que citam o deck, os números ou as fontes | A03, A05, A08, A10 | todo |
 | DS03 | Validação dos números do deck nas docs | DS01, DS02 | todo |
 
@@ -334,11 +334,11 @@ tela de decisão, e o vídeo de reserva atualizado.
 
 **Bloqueado por:** A11
 
-**Status:** todo
+**Status:** done
 
-- [ ] Ordem dos slides no ENSAIO = ordem do deck gerado; tempos somam 8–10 min.
-- [ ] Falas sem número que não esteja no deck.
-- [ ] `docs/STORYBOARD.md` linkado do ENSAIO e do LEIA-ME dos entregáveis.
+- [x] Ordem dos slides no ENSAIO = ordem do deck gerado; tempos somam 8–10 min.
+- [x] Falas sem número que não esteja no deck.
+- [x] `docs/STORYBOARD.md` linkado do ENSAIO e do LEIA-ME dos entregáveis.
 
 # DS02: Docs que citam o deck, os números ou as fontes
 
