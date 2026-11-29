@@ -79,7 +79,7 @@ no plano dos slides.
 | D01 | README e LEIA-ME com o sistema novo e prints | S11 | done |
 | D02 | ARCHITECTURE, REQUIREMENTS, DESIGN e AGENTS | S11 | done |
 | D03 | Guias de onboarding, treinamento e integração | S07, S08 | done |
-| D04 | Validação automática das docs | D01, D02, D03 | todo |
+| D04 | Validação automática das docs | D01, D02, D03 | done |
 
 Fronteira inicial: **S01, S04, S05, S06, S07**.
 
@@ -350,15 +350,15 @@ O plano dos slides estende este teste (DS03) com os números do deck e dos entre
 
 **Bloqueado por:** D01, D02, D03
 
-**Status:** todo
+**Status:** done
 
-- [ ] Teste verde e falhando de propósito quando se quebra um link (conferido uma vez).
-- [ ] Checklist manual abaixo preenchido.
+- [x] Teste verde e falhando de propósito quando se quebra um link (conferido uma vez).
+- [x] Checklist manual abaixo preenchido.
 
 ### Checklist manual final
 
-- [ ] Cada item da tabela "Feedback → tickets" tem entrega visível no sistema e nas docs.
-- [ ] Os seis roteiros e o pitch rodam sem chave e sem internet.
-- [ ] Tela de decisão e `REQUIREMENTS.md` usam as mesmas metas de saída.
-- [ ] Aviso de protótipo acadêmico e "não é um produto da Stone" mantidos.
-- [ ] `PLANO-SLIDES-PILOTO.md` liberado: A01 pode começar.
+- [x] Cada item da tabela "Feedback → tickets" tem entrega visível no sistema e nas docs.
+- [x] Os seis roteiros e o pitch rodam sem chave e sem internet. (Conferido no D04 por `test_roteiros.py` e `test_pitch.py`; o código não mudou desde a conferência no navegador do S11, que não cobriu os passos da extensão.)
+- [x] Tela de decisão e `REQUIREMENTS.md` usam as mesmas metas de saída.
+- [x] Aviso de protótipo acadêmico e "não é um produto da Stone" mantidos.
+- [x] `PLANO-SLIDES-PILOTO.md` liberado: A01 pode começar.
