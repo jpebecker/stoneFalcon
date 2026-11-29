@@ -67,7 +67,7 @@ Regras para quem executa:
 | **Ajustes de documentação** | | | |
 | DS01 | LEIA-ME dos entregáveis e ENSAIO-GERAL | A11 | done |
 | DS02 | Docs que citam o deck, os números ou as fontes | A03, A05, A08, A10 | done |
-| DS03 | Validação dos números do deck nas docs | DS01, DS02 | todo |
+| DS03 | Validação dos números do deck nas docs | DS01, DS02 | done |
 
 Fronteira inicial: **A01**.
 
@@ -370,15 +370,19 @@ tela de decisão, e o vídeo de reserva atualizado.
 
 **Bloqueado por:** DS01, DS02
 
-**Status:** todo
+**Status:** done
 
-- [ ] Teste verde e falhando de propósito quando se muda um número no LEIA-ME (conferido uma vez).
-- [ ] Checklist manual abaixo preenchido.
+- [x] Teste verde e falhando de propósito quando se muda um número no LEIA-ME (conferido uma vez).
+- [x] Checklist manual abaixo preenchido.
 
 ### Checklist manual final
 
-- [ ] Cada item da tabela "Feedback → tickets" tem entrega visível no deck e nas docs.
-- [ ] Deck, tela de decisão e `REQUIREMENTS.md` usam as mesmas metas de saída.
-- [ ] Nenhuma referência de mercado sem fonte no Anexo B.
-- [ ] PDF exportado conferido página a página; contador correto.
-- [ ] Aviso de protótipo acadêmico e "não é um produto da Stone" mantidos.
+- [x] Cada item da tabela "Feedback → tickets" tem entrega visível no deck e nas docs.
+- [x] Deck, tela de decisão e `REQUIREMENTS.md` usam as mesmas metas de saída.
+- [x] Nenhuma referência de mercado sem fonte no Anexo B.
+- [x] PDF exportado conferido página a página; contador correto.
+- [x] Aviso de protótipo acadêmico e "não é um produto da Stone" mantidos.
+
+Notas da execução: o teste falhou como devia ao trocar o VPL no `entregaveis/LEIA-ME.md` e a tranche 1 no README. O
+checklist foi conferido nas imagens dos 34 slides, exportadas pelo PowerPoint do mesmo `.pptx` do PDF, e no texto do PDF
+(aviso em todas as páginas). Seguem pendentes, de pessoas: o ensaio cronometrado (A11) e o teste de 30 s do slide 7 (A08).

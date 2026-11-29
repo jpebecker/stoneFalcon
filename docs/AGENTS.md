@@ -68,7 +68,7 @@ python scripts/verifica_versao.py
 python scripts/fumaca_iniciar.py
 ```
 
-- **Back:** `pytest` em `backend/tests`, em modo simulado, sem chave nem internet (`conftest.py` já força isso). Todo comportamento novo do back ganha teste. `tests/test_docs.py` quebra se um link ou imagem relativa dos `*.md` (raiz, `docs/`, `entregaveis/`) não existir, ou se o README e o LEIA-ME não contarem a versão de `versao.py`.
+- **Back:** `pytest` em `backend/tests`, em modo simulado, sem chave nem internet (`conftest.py` já força isso). Todo comportamento novo do back ganha teste. `tests/test_docs.py` quebra se um link ou imagem relativa dos `*.md` (raiz, `docs/`, `entregaveis/`) não existir, ou se o README e o LEIA-ME não contarem a versão de `versao.py`; também se os números do pedido e do cenário base no README e em `entregaveis/LEIA-ME.md` não baterem com a calculadora e o `resumo.json`, ou se faltar uma tela usada pelo deck.
 - **Front:** não há testes automatizados. Os critérios de tela se cumprem com `npm run build` (checagem de tipos + compilação) **mais** verificação no navegador: suba back e front, exercite os estados da tela (inclusive repouso, ativo e foco quando houver) e junte uma captura de tela ao PR.
 - **Extensão:** `scripts/verifica_extensao.py` confere o manifesto e os arquivos citados.
 - **Versão:** a fonte única é `backend/app/core/versao.py`; `manifest.json`, `pyproject.toml` e `package.json` repetem o número e `scripts/verifica_versao.py` falha se divergirem. Mudar a versão só quando o plano pedir.
