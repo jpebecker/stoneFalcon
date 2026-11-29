@@ -48,3 +48,22 @@ def test_plugin_de_degrau_4_em_processo_de_risco_alto_exige_aprovacao_humana(api
     com = {**fluxo, "blocos": [{"id": "ok", "tipo": "aprovacao", "titulo": "Alguém confirma"}, {**ler, "depende_de": ["ok"]}]}
     _ok(api.put("%s/processos/%s" % (V1, pid), json={"blueprint": com}, headers=como("rafael")))
     _ok(api.post("%s/processos/%s/publicar" % (V1, pid), headers=como("rafael")))
+
+
+def test_plugin_interno_de_antes_da_escada_volta_com_o_degrau_sugerido():
+    """Um pedido publicado na 8.3 não tem degrau na spec: na partida ele volta pelo que a descrição diz, não como pedido humano."""
+    from app.plugins import interno
+    from app.plugins.catalogo import PLUGINS
+    from app.plugins.modelos import PedidoPluginInterno
+    from app.tools.catalogo import CATALOGO
+    p = PedidoPluginInterno(id="antigo0001", solicitante="rafael", area="risco", ferramenta_mercado="Acme",
+                            descricao_publica="O Acme tem API REST para consultar casos.", finalidade="Consultar casos.",
+                            spec={"nome": "Casos antigos", "classificacao": "interna", "areas": ["risco"],
+                                  "ferramentas": [{"id": "ler", "nome": "Ler caso", "acao": "leitura"}]},
+                            criado_em="2026-10-01T00:00:00", atualizado_em="2026-10-01T00:00:00")
+    pid = interno.registrar_plugin(p)
+    try:
+        assert PLUGINS[pid].degrau == 1
+    finally:
+        for f in PLUGINS.pop(pid).ferramentas:
+            CATALOGO.pop(f.id, None)

@@ -442,7 +442,8 @@ def registrar_plugin(p: PedidoPluginInterno) -> str:
     for e in esps:
         CATALOGO[e.id] = e
     PLUGINS[plugin_id] = Plugin(plugin_id, spec["nome"], spec.get("categoria", "outros"), "Plugin interno",
-                                spec.get("resumo", ""), False, tuple(esps), False, True, degrau=spec.get("degrau", 4))
+                                spec.get("resumo", ""), False, tuple(esps), False, True,
+                                degrau=spec.get("degrau") or degraus.sugerir(p.descricao_publica, p.finalidade))   # pedido de antes da 8.4: sem degrau
     return plugin_id
 
 
