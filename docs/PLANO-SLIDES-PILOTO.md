@@ -234,8 +234,7 @@ número grande, uma frase e o contexto.
 - [x] A correção declarado × medido aparece como prova de honestidade (uma linha), não como ressalva.
 
 Notas da execução: as horas e o ganho são o mês (30 dias) de Finanças nas áreas do piloto, e o fluxograma é o de maior
-ganho da tela de decisão; `exportar_fluxos.py` grava tudo em `fluxos.json`. O histórico da demo pula fins de semana a
-partir da data de hoje, então o número muda um pouco conforme o dia: reexportar na véspera (A11).
+ganho da tela de decisão; `exportar_fluxos.py` grava tudo em `fluxos.json`.
 
 # A08: Arquitetura em tabela de blocos
 
@@ -287,10 +286,12 @@ decidir a tranche 2**, e o slide do pedido traz as metas de saída idênticas à
 - [x] Metas do slide = metas da tela = metas do `REQUIREMENTS.md` (conferido em DS02 e DS03).
 - [x] Big Idea retorna no último slide (fecha o arco).
 
-Notas da execução: o slide 21 usa o print 28 do S11 (capturado num sábado). **Defeito encontrado, em aberto:** a escalada
-de Prevenção a Fraudes muda com o dia da semana, porque `seed/historico.py` pula fins de semana a partir de hoje. De
-domingo a quinta a tela diz "não escalar"; sexta e sábado, "estender 1 mês" (o que o print mostra), e
-`tests/test_decisao.py` falha nos outros dias. Resolver antes do A11.
+Notas da execução: **corrigido depois:** a escalada de Prevenção a Fraudes mudava com o dia da semana. O histórico da
+demo (`seed/historico.py`) passou a contar dias úteis, e o dia ruim da triagem foi recalibrado (20% de escalada). O
+resultado é o mesmo nos sete dias: Fraudes 7%, "estender 1 mês". Os prints 22 a 28 foram recapturados num banco
+temporário.
+
+---
 
 # A11: Regerar, conferir e ensaiar
 

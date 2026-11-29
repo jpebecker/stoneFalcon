@@ -30,8 +30,8 @@ Gerado por `entregaveis/gerador/gerar_apresentacao.js`. Cada número do deck apo
 | 13 | 43 | Triagem de chargebacks: nota da v1 | fluxos.json: qualidade.versoes | simulado |
 | 13 | 87 | Triagem de chargebacks: nota da v2 | fluxos.json: qualidade.versoes | simulado |
 | 16 | 70% | Economia do roteador (mix de agentes da demo) | Resumo para slides!C13 | Tokens!E31 |
-| 17 | 162 | Horas liberadas em 30 dias | fluxos.json: piloto.horas_liberadas | simulado |
-| 17 | R$ 3,7 mil | Tempo liberado que vira ganho, em 30 dias | fluxos.json: piloto.ganho_brl | simulado |
+| 17 | 147 | Horas liberadas em 30 dias | fluxos.json: piloto.horas_liberadas | simulado |
+| 17 | R$ 3,3 mil | Tempo liberado que vira ganho, em 30 dias | fluxos.json: piloto.ganho_brl | simulado |
 | 17 | 62 | Pessoas elegíveis no piloto | fluxos.json: piloto.elegiveis | simulado |
 | 17 | 6.000 | Colaboradores com acesso | Premissas!D18 | Documento da equipe |
 | 17 | 22 | Triagem de chargebacks: as_is_min | fluxos.json: piloto.fluxo.as_is_min | simulado |

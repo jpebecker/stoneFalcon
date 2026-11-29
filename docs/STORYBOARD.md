@@ -61,7 +61,7 @@ A escala só vem se as metas passarem. No mês 9, o board decide olhando uma tel
 | 14 | Todo sistema tem um caminho de entrada, com risco e aprovador | Controle | novo | A09 | 0:20 |
 | 15 | Quem nunca programou aprende fazendo, com guia na tela | Autonomia | novo | A09 | 0:20 |
 | 16 | A própria plataforma mede os cinco indicadores, por agente e por área | Controle | 16 | A02 | 0:20 |
-| 17 | No piloto, duas áreas liberam 163 horas de trabalho por mês | Autonomia | 19 | A07 | 0:30 |
+| 17 | No piloto, duas áreas liberam 147 horas de trabalho por mês | Autonomia | 19 | A07 | 0:30 |
 | **Fim: o pedido** | | | | | |
 | 18 | O pedido paga a construção e três meses de prova | Controle | 13 | A05 | 0:30 |
 | 19 | O investimento se paga no mês 21, com folga na adoção | Controle | 14 | A06 | 0:30 |

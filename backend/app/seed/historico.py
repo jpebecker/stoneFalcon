@@ -40,6 +40,8 @@ def _tokens_do_custo(chave: str, custo_usd: float) -> tuple[int, int]:
 
 
 DURACAO_MIN_MS, DURACAO_MAX_MS = 4000, 7500   # máx/mín = 1,9: abaixo do fator da regra de lentidão (alertas.LENTIDAO_FATOR)
+DIAS_RUINS = (4, 5)   # dias úteis atrás em que o sistema de chargebacks falhou
+RUIM_CHANCE = 0.20   # chance de escalar num dia ruim (calibrada: Prevenção a Fraudes fica na meta de escalada do piloto)
 VOLUME_DIA = {"atendimento": 22, "risco": 9, "pessoas": 12, "logistica": 10, "engenharia": 5, "gestao": 2}   # execuções por dia útil
 
 
@@ -65,6 +67,10 @@ def gerar(s: Session, dias: int = 30, semente: int = 7, apenas: set[str] | None 
     rnd = random.Random(semente)
     hoje = agora()
     criadas = []
+    # Conta dias úteis, não corridos: o mesmo cenário em qualquer dia da semana. 19 úteis cabem em 27 dias corridos, então as
+    # janelas de 28 e 30 dias pegam sempre todos, a qualquer hora.
+    recentes = [x for x in (hoje - timedelta(days=d) for d in range(1, dias + 1)) if x.weekday() < 5][:dias * 19 // 30]
+    uteis = list(enumerate(recentes, 1))[::-1]   # do mais antigo ao mais novo
     # v8: o histórico é dos PROCESSOS; cada passo guarda o agente trabalhador que rodou nele, para o detalhe por agente
     donos: list[tuple] = []
     em_processo: set[str] = set()
@@ -86,17 +92,14 @@ def gerar(s: Session, dias: int = 30, semente: int = 7, apenas: set[str] | None 
         pessoas = [p.id for p in PERSONAS.values() if p.area == a.area] or [a.dono]
         modelos_usados = [x["modelo_chave"] for x in est.por_passo.values() if x.get("modelo_chave")]
         chave = "forte" if "forte" in modelos_usados else "rapido"
-        for d in range(dias, 0, -1):
-            dia = hoje - timedelta(days=d)
-            if dia.weekday() >= 5:
-                continue
-            ruim = a.area == "risco" and d in (6, 7)
+        for k, dia in uteis:   # k: quantos dias úteis atrás (1 = o mais recente)
+            ruim = a.area == "risco" and k in DIAS_RUINS
             for _ in range(max(1, int(VOLUME_DIA.get(a.area, 8) * rnd.uniform(0.7, 1.3)))):
                 inicio = dia.replace(hour=rnd.randint(8, 18), minute=rnd.randint(0, 59), second=rnd.randint(0, 59))
                 sorteio = rnd.random()
-                if ruim and sorteio < 0.45:
+                if ruim and sorteio < RUIM_CHANCE:
                     status, motivo = rm.ESCALADA, "Levantar contestações da semana: O sistema respondeu com erro 500."
-                elif sorteio < 0.06 and d > 7:   # a última semana é saudável (as 10 últimas execuções de um processo de pouco volume cobrem dias): a demo começa sem alerta, e só as regras de alertas_demo.py o estragam
+                elif sorteio < 0.06 and k > 5:   # a última semana é saudável (as 10 últimas execuções de um processo de pouco volume cobrem dias): a demo começa sem alerta, e só as regras de alertas_demo.py o estragam
                     status, motivo = rm.ESCALADA, "O agente não concluiu em 6 tentativas."
                 else:
                     status, motivo = rm.CONCLUIDA, None
