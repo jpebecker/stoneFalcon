@@ -311,8 +311,10 @@ cronometrado.
 Notas da execução: PDF em `entregaveis/apresentacao.pdf` (34 páginas, conferidas). Os prints dos slides 8, 11 e 16 eram da
 versão 7.0 e foram recapturados (`capturar_telas.py deck`). O roteiro da demo nas notas foi corrigido e percorrido na
 tela. Sem registro de origem ficam só numeração de passos, anos, datas, "n8n" e o horizonte de 36 meses.
-**Pendente:** o ensaio cronometrado (as notas somam 9 min 25 s) e o vídeo de reserva (`gravar_gifs.py` precisa do
-Playwright, que não está instalado).
+O vídeo de reserva foi regravado (13 GIFs em `entregaveis/gifs/`, fora do Git; os da demo são o 02 e o 04; os antigos
+estão em `gifs/anteriores/`). **Pendente:** o ensaio cronometrado (as notas somam 9 min 25 s).
+**Defeito em aberto:** com o piloto simulado, “Resposta a dúvidas de lojistas” passa do orçamento do mês (102%) e a
+execução é bloqueada. Não afeta o roteiro da demo das notas.
 **Para a equipe:** a imagem do Anexo G (`telas/fluxo-suporte.png`, feita à mão) diz "Mariana" onde é Marina. O Painel
 (slide 16) projeta payback no mês 23 com o histórico da demo; o deck usa o mês 21 das premissas.
 
