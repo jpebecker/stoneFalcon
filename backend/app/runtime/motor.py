@@ -468,9 +468,8 @@ def _fechar(s: Session, amb: _Ambiente, inicio: float) -> m.Execucao:
     selo = {}
     if exe.status != m.AGUARDANDO:   # só a conclusão leva o hash do recibo: uma execução pausada ainda vai mudar
         from . import recibo
-        s.refresh(exe)   # o hash sai do registro como ele ficou no banco
+        # o hash sai do registro como ele ficou no banco (recarregado logo acima, depois do commit)
         selo = {"recibo_hash": recibo.calcular(exe, [e for e in recibo.eventos_da(s, exe.id) if e.tipo in recibo.APROVACOES])}
-        s.refresh(exe)
     trilha.registrar(s, _EVENTO[exe.status], amb.pessoa.id, agente_id=amb.dono.id or None, dono_tipo=amb.dono.tipo, dados={
         **selo, "execucao": exe.id, "versao": exe.versao, "motivo": exe.motivo, "custo_usd": exe.custo_usd,
         "chamadas_modelo": exe.chamadas_modelo, "pendencia": exe.pendencia,

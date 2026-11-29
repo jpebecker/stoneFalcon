@@ -18,7 +18,7 @@ from ..processos import modelos as pm
 from ..roteiros import medicao
 from ..roteiros.catalogo import ROTEIROS
 from ..runtime import modelos as rm
-from ..seed import selo
+from ..seed import catalogo, selo
 from ..tools.dados_ficticios import ELEGIVEIS
 from . import qualidade, uso
 
@@ -86,7 +86,7 @@ def _vazamentos(s: Session, execs: list[rm.Execucao]) -> int:
                for x in guardrails.mascarar(ID_DA_PLATAFORMA.sub("id", json.dumps(v, ensure_ascii=False)))[2])
 
 
-def _metas_da_area(s: Session, area: str, execs: list[rm.Execucao], recentes: list[rm.Execucao], serie: list[dict],
+def _metas_da_area(s: Session, recentes: list[rm.Execucao], serie: list[dict],
                    vazados: int) -> list[dict]:
     adocao = serie[-1]["adocao"]
     fechadas = [e for e in recentes if e.status != rm.AGUARDANDO]
@@ -139,7 +139,7 @@ def _titulo_metas(areas: list[dict]) -> str:
 
 def _qualidade(s: Session) -> dict | None:
     """A história da correção: a nota por versão do processo da triagem."""
-    p = s.exec(select(pm.Processo).where(pm.Processo.nome == "Triagem de chargebacks")).first()
+    p = s.exec(select(pm.Processo).where(pm.Processo.nome == catalogo.NOME_PROCESSO["triagem"])).first()
     versoes = qualidade.resumo(s, p)["por_versao"] if p else []
     if len(versoes) < 2:
         return None
@@ -177,7 +177,7 @@ def montar(s: Session) -> dict:
     for area in AREAS:
         serie = uso.semanas(todas, agendadas, area, ELEGIVEIS[area], SEMANAS)
         vazados = _vazamentos(s, [e for e in todas if e.area == area])   # por área: um vazamento no RH não reprova o piloto
-        metas = _metas_da_area(s, area, todas, [e for e in recentes if e.area == area], serie, vazados)
+        metas = _metas_da_area(s, [e for e in recentes if e.area == area], serie, vazados)
         areas.append({"area": area, "nome": nome_da_area(area), "metas": metas, "recomendacao": recomendar(nome_da_area(area), metas)})
         series.append({"nome": nome_da_area(area), "pontos": [x["adocao"] for x in serie]})
     prontas = [a["nome"] for a in areas if a["recomendacao"]["acao"] == "escalar"]

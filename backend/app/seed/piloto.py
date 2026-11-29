@@ -53,7 +53,7 @@ ATIVOS = {
 }
 AVALIACOES_V1 = (9, 11)      # (boas, ruins) -> abre qualidade_baixa
 AVALIACOES_V2 = (11, 1)      # -> fecha
-REVISOES_DO_DONO = 3         # quantas de cada lote são do dono
+REVISOES_DO_DONO = 3         # a cada len(lote) // 3 votos, um é revisão do dono: 4 no lote da v1 (20), 3 no da v2 (12)
 MEDIDO_TROCA = {"cadastro": 1.5, "regra": 1.5, "estoque": 1.5, "chamado": 2.5, "avisar_lojista": 1.5, "avisar_canal": 0.5}
 AMOSTRAS = 20
 MEDIDO_FATOR = {"marina": 0.9, "rafael": 0.88}   # nas áreas do piloto a amostra mede um pouco menos que o declarado (premissa)
